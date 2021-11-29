@@ -1,0 +1,3 @@
+[submodule "Plugins/HorizonRPG"]
+	path = Plugins/HorizonRPG
+	url = https://hsgame@dev.azure.com/hsgame/UEHorizonPlugin/_git/HorizonRPG
