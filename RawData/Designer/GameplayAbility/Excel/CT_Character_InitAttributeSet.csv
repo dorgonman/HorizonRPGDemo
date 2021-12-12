@@ -1,0 +1,4 @@
+,1,2,3
+Default.HorizonAbilityAttributeSet.Health,100,200,300
+Default.HorizonAbilityAttributeSet.MaxHealth,100,200,300
+BP_Player.HorizonAbilityAttributeSet.MaxHealth,200,300,400
