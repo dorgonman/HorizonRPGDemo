@@ -12,3 +12,5 @@ Saved
 *.suo
 *.xcodeproj
 *.xcworkspace
+/Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemo.Automation.csproj.props
+/Build/Script/HorizonRPGDemo.Automation/obj/
