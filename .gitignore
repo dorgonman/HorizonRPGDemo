@@ -14,3 +14,6 @@ Saved
 *.xcworkspace
 /Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemo.Automation.csproj.props
 /Build/Script/HorizonRPGDemo.Automation/obj/
+/Build/Android/FileOpenOrder/CookerOpenOrder.log
+/Build/Android/FileOpenOrder/EditorOpenOrder.log
+/Releases/
