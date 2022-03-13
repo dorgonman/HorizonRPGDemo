@@ -1,13 +1,16 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "4.27",
+	"EngineAssociation": "{EE855327-43AC-1D14-DF71-35B0B1FF36A9}",
 	"Category": "",
 	"Description": "",
 	"Modules": [
 		{
 			"Name": "HorizonRPGDemo",
 			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"HorizonAbility"
+			]
 		}
 	]
 }

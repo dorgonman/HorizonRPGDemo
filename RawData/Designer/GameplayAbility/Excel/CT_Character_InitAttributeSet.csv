@@ -1,4 +1,12 @@
 ,1,2,3
-Default.HorizonAbilityAttributeSet.Health,100,200,300
-Default.HorizonAbilityAttributeSet.MaxHealth,100,200,300
-BP_Player.HorizonAbilityAttributeSet.MaxHealth,200,300,400
+Default.HorizonRPGAttributeSet.Health,100,200,300
+Default.HorizonRPGAttributeSet.MaxHealth,100,200,300
+BP_HeroCharacter.HorizonRPGAttributeSet.Health,200,300,400
+BP_HeroCharacter.HorizonRPGAttributeSet.MaxHealth,200,300,400
+BP_HeroCharacter.HorizonRPGAttributeSet.Mana,30,40,50
+BP_HeroCharacter.HorizonRPGAttributeSet.MaxMana,30,40,50
+BP_HeroCharacter.HorizonRPGAttributeSet.Stamia,50,60,70
+BP_HeroCharacter.HorizonRPGAttributeSet.MaxStamia,50,60,70
+BP_HeroCharacter.HorizonRPGAttributeSet.AttackPower,10,15,20
+BP_HeroCharacter.HorizonRPGAttributeSet.Defense,3,5,7
+BP_HeroCharacter.HorizonRPGAttributeSet.Speed,30,40,50

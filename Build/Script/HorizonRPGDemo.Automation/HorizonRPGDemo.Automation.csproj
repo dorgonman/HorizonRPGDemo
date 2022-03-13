@@ -76,7 +76,7 @@
       <Project>{767b4f85-ab56-4b00-a033-04c7600acc3d}</Project>
       <Name>Gauntlet.Automation</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\..\Engine\Source\Programs\DotNETCommon\DotNETUtilities\DotNETUtilities.csproj">
+    <ProjectReference Include="..\..\..\..\..\UnrealEngine\Engine\Source\Programs\DotNETCommon\DotNETUtilities\DotNETUtilities.csproj">
       <Project>{5d7d66e8-8c76-4af9-b3ec-2ef03421d730}</Project>
       <Name>DotNETUtilities</Name>
     </ProjectReference>
