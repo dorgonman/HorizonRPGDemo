@@ -9,6 +9,6 @@ public class HorizonRPGDemoEditorTarget : TargetRules
 	{
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V2;
-		ExtraModuleNames.AddRange( new string[] { "HorizonRPGDemo" } );
+		ExtraModuleNames.AddRange( new string[] { "HorizonRPGDemo", "HorizonRPGDemoEditor" } );
 	}
 }

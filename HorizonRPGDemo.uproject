@@ -12,6 +12,11 @@
 				"HorizonAbility",
 				"GameplayAbilities"
 			]
+		},
+		{
+			"Name": "HorizonRPGDemoEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
 		}
 	]
 }
