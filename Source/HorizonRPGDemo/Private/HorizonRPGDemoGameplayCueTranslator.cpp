@@ -37,16 +37,16 @@ void UHorizonRPGDemoGameplayCueTranslator::GetTranslationNameSpawns_Character(in
 			tmpStr.ParseIntoArray(folderNameList, TEXT("/"));
 
 			FGameplayCueTranslationNameSwap nameSwap;
-			nameSwap.FromName = FName(TEXT("Character"));
+			nameSwap.FromName = FName(TEXT("_Base"));
 			if(folderNameList.Num() >= 2)
 			{
-				nameSwap.ToNames.Add(FName(TEXT("Character")));
+	/*			nameSwap.ToNames.Add(FName(TEXT("Character")));*/
 				nameSwap.ToNames.Add(*folderNameList[0]);
 				nameSwap.ToNames.Add(*folderNameList[1]);
 			}
 			else
 			{
-				nameSwap.ToNames.Add(FName(TEXT("Character")));
+				//nameSwap.ToNames.Add(FName(TEXT("Character")));
 				nameSwap.ToNames.Add(*name);
 			}
 #if WITH_EDITOR
