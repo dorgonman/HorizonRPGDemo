@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.0",
+	"EngineAssociation": "../../UnrealEngine",
 	"Category": "",
 	"Description": "",
 	"Modules": [
@@ -17,6 +17,12 @@
 			"Name": "HorizonRPGDemoEditor",
 			"Type": "Editor",
 			"LoadingPhase": "PostEngineInit"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "MotionWarping",
+			"Enabled": true
 		}
 	]
 }
