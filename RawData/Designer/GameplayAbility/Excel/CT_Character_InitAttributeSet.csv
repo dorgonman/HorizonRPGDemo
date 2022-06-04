@@ -20,7 +20,8 @@ Default.HorizonRPGAttributeSet.MaxArmor,3,5,7
 Default.HorizonRPGAttributeSet.Armor,3,5,7
 Default.HorizonRPGAttributeSet.MaxShield,10,9,8
 Default.HorizonRPGAttributeSet.Shield,10,9,8
-Default.HorizonRPGAttributeSet.ShieldRegenRate,0.1,0.2,0.3
+Default.HorizonRPGAttributeSet.ShieldRegenRate,2,2,2
+Default.HorizonRPGAttributeSet.ShieldRegenAmount,1,1,1
 Default.HorizonRPGAttributeSet.ArmorPenetrationRatio,0.1,0.2,0.3
 Default.HorizonRPGAttributeSet.MagicPenetration,0.1,0.2,0.3
 Default.HorizonRPGAttributeSet.MagicResistance,0.05,0.1,0.15
