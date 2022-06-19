@@ -1,0 +1,21 @@
+#!/bin/sh
+
+
+
+pushd .nuget
+./install_game_package_from_local.sh
+result_game=$?
+popd
+
+echo result_game: $result_game
+
+if [ $result_game -eq 1 ]
+then
+        result=1
+else
+        result=0
+fi
+
+
+echo result: ${result}
+exit $result
