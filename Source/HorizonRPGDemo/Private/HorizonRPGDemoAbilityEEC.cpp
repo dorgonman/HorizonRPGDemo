@@ -9,7 +9,7 @@
 struct FHorizonRPGDemoDamageStatics
 {
 	DECLARE_ATTRIBUTE_CAPTUREDEF(Defense);
-	DECLARE_ATTRIBUTE_CAPTUREDEF(OutgoingPhysicalDamage);
+	DECLARE_ATTRIBUTE_CAPTUREDEF(IncomingPhysicalDamage);
 
 	FHorizonRPGDemoDamageStatics()
 	{
@@ -18,7 +18,7 @@ struct FHorizonRPGDemoDamageStatics
 		// We're not capturing anything from the Source in this example, but there could be like AttackPower attributes that you might want.
 
 		// Capture optional Damage set on the damage GE as a CalculationModifier under the ExecutionCalculation
-		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGAttributeSet, OutgoingPhysicalDamage, Source, true);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGAttributeSet, IncomingPhysicalDamage, Source, true);
 
 		// Capture the Target's Armor. Don't snapshot.
 		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGAttributeSet, Defense, Target, false);
@@ -33,7 +33,7 @@ static const FHorizonRPGDemoDamageStatics& DamageStatics()
 
 UHorizonRPGDemoAbilityEEC::UHorizonRPGDemoAbilityEEC()
 {
-	RelevantAttributesToCapture.Add(DamageStatics().OutgoingPhysicalDamageDef);
+	RelevantAttributesToCapture.Add(DamageStatics().IncomingPhysicalDamageDef);
 	RelevantAttributesToCapture.Add(DamageStatics().DefenseDef);
 }
 
@@ -58,13 +58,13 @@ void UHorizonRPGDemoAbilityEEC::Execute_Implementation(const FGameplayEffectCust
 
 	float damage = 0.0f;
 	// Capture optional damage value set on the damage GE as a CalculationModifier under the ExecutionCalculation
-	InExecutionParams.AttemptCalculateCapturedAttributeMagnitude(DamageStatics().OutgoingPhysicalDamageDef, EvaluationParameters, damage);
+	InExecutionParams.AttemptCalculateCapturedAttributeMagnitude(DamageStatics().IncomingPhysicalDamageDef, EvaluationParameters, damage);
 
 
 	if (damage > 0.f)
 	{
 		// Set the Target's damage meta attribute
-		OutExecutionOutput.AddOutputModifier(FGameplayModifierEvaluatedData(DamageStatics().OutgoingPhysicalDamageProperty, EGameplayModOp::Additive, damage));
+		OutExecutionOutput.AddOutputModifier(FGameplayModifierEvaluatedData(DamageStatics().IncomingPhysicalDamageProperty, EGameplayModOp::Additive, damage));
 	}
 }
 

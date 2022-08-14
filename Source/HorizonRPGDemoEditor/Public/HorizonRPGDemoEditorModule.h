@@ -2,6 +2,8 @@
 
 #pragma once
 
+// Core
+#include "Containers/UnrealString.h"
 #include "CoreMinimal.h"
 #include "Modules/ModuleManager.h"
 
@@ -13,6 +15,5 @@ public:
 	void StartupModule() override;
 	void ShutdownModule() override;
 private:
-	UFUNCTION()
 	FString GetGameplayCueAssetPath(FString InGameplayCueTagName);
 };

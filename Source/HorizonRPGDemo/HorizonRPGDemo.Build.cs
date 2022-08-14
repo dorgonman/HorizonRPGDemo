@@ -10,7 +10,7 @@ public class HorizonRPGDemo : ModuleRules
 	
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "GameplayAbilities" });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
 
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonRPG" });

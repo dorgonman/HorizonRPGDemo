@@ -18,3 +18,5 @@ Saved
 /Build/Android/FileOpenOrder/EditorOpenOrder.log
 /Releases/
 /*.nuspec
+/Build/Windows/FileOpenOrder/CookerOpenOrder.log
+/Build/Windows/FileOpenOrder/EditorOpenOrder.log
