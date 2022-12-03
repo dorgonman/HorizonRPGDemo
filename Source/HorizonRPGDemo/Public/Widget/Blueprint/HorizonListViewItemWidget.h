@@ -45,6 +45,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void SynchronizeProperties() override;
 
+
+	virtual bool IsHovered() const override;
+
 	UFUNCTION(BlueprintNativeEvent, Category = "HorizonPlugin|UI|TileView")
 	void OnSynchronizeProperties();
 	virtual void OnSynchronizeProperties_Implementation() {};

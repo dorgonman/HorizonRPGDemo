@@ -45,6 +45,17 @@ void UHorizonTileView::Tick(float DeltaTime)
 	
 }
 
+void UHorizonTileView::RemoveItemAndKeepSelectedIndex(UObject* InItem)
+{
+	int32 currentSelectedIndex = GetIndexForItem(GetSelectedItem());
+	RemoveItem(InItem);
+	if(currentSelectedIndex >= GetNumItems())
+	{
+		currentSelectedIndex = GetNumItems() - 1;
+	}
+	SetSelectedIndex(currentSelectedIndex);
+}
+
 void UHorizonTileView::OnWidgetRebuilt()
 {
 	Super::OnWidgetRebuilt();
@@ -86,6 +97,11 @@ void UHorizonTileView::NavigateToAndSelectIndex(int32 InIndex)
 	ScrollIndexIntoView(InIndex);
 	NavigateToIndex(InIndex);
 	RequestedItemSelectionIndex = InIndex;
+	if(RequestedItemSelectionIndex < 0)
+	{
+		// Remove PreviousSelectedItem from selection
+		SetItemSelection(PreviousSelectedItem.Get(), false);
+	}
 
 }
 
@@ -214,6 +230,11 @@ void UHorizonTileView::InitListItem()
 UHorizonListViewItemWidget* UHorizonTileView::BP_GetEntryWidgetFromItem(UObject* InItem)
 {
 	return GetEntryWidgetFromItem<UHorizonListViewItemWidget>(InItem);
+}
+
+int32 UHorizonTileView::GetSelectedItemIndex()
+{
+	return GetIndexForItem(GetSelectedItem());
 }
 
 #if WITH_EDITOR

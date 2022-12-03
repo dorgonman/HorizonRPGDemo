@@ -42,6 +42,10 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 #endif //  FTickableGameObject override
+
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
+	virtual void RemoveItemAndKeepSelectedIndex(UObject* InItem);
 protected:
 	//~ Begin UWidget Interface
 	virtual void OnWidgetRebuilt() override;
@@ -74,6 +78,11 @@ public:
 	virtual void InitListItem();
 	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|UI|TileView", meta = (DisplayName = "GetEntryWidgetFromItem"))
 	virtual UHorizonListViewItemWidget* BP_GetEntryWidgetFromItem(UObject* InItem);
+
+	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|UI|TileView")
+	virtual int32 GetSelectedItemIndex();
+
+
 #if WITH_EDITOR
 public:
 	//~ Begin UObject Interface

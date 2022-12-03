@@ -63,6 +63,18 @@ void UHorizonListViewItemWidget::SynchronizeProperties()
 	OnSynchronizeProperties();
 }
 
+bool UHorizonListViewItemWidget::IsHovered() const
+{
+	bool bResult = Super::IsHovered();
+	if(Button_ClickArea)
+	{
+		TSharedPtr<SWidget> safeWidget = Button_ClickArea->GetCachedWidget();
+		TOptional<EFocusCause> focusCause = safeWidget.IsValid() ? safeWidget->HasAnyUserFocus() : NullOpt;
+		bResult = focusCause.IsSet() ? true : false;
+	}
+	return bResult;
+}
+
 void UHorizonListViewItemWidget::OnListItemObjectHovered_Implementation()
 {
 
