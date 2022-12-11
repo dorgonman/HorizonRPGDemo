@@ -154,6 +154,8 @@ UUserWidget& UHorizonTileView::OnGenerateEntryWidgetInternal(UObject* InItem,
 		}
 	}
 #endif
+	OnGenerateEntryWidgetEvent.Broadcast(&entryWidget);
+	OnGenerateEntryWidgetEventNative.Broadcast(&entryWidget);
 	return entryWidget;
 }
 

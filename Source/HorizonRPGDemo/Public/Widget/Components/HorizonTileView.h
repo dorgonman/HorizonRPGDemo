@@ -29,6 +29,13 @@ class HORIZONRPGDEMO_API UHorizonTileView : public UTileView, public FTickableGa
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnItemEvent, UObject*, InItem);
 	DECLARE_MULTICAST_DELEGATE_OneParam(FOnItemEventNative, UObject*);
 
+
+	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGenerateEntryWidget, UUserWidget*, InUserWidget);
+	DECLARE_MULTICAST_DELEGATE_OneParam(FOnGenerateEntryWidgetNative, UUserWidget*);
+
+
+	//
+
 	UHorizonTileView(const FObjectInitializer& ObjectInitializer);
 public:
 	virtual void HandleListEntryHovered(UUserWidget& EntryWidget) override;
@@ -121,6 +128,10 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FOnItemEvent OnItemClickedEvent;
 	FOnItemEventNative OnItemClickedEventNative;
+
+	UPROPERTY(BlueprintAssignable)
+	FOnGenerateEntryWidget OnGenerateEntryWidgetEvent;
+	FOnGenerateEntryWidgetNative OnGenerateEntryWidgetEventNative;
 private:
 	TWeakObjectPtr<UObject> PreviousSelectedItem;
 	int32 RequestedItemSelectionIndex = -1;
