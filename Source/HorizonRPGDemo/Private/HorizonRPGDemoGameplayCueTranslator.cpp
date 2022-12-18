@@ -31,7 +31,7 @@ void UHorizonRPGDemoGameplayCueTranslator::GetTranslationNameSpawns_Character(in
 			FString name = item.AssetName.ToString();
 			name.RemoveFromStart(TEXT("BP_"));
 
-			FString tmpStr = item.ObjectPath.ToString();
+			FString tmpStr = item.GetObjectPathString();
 			tmpStr.RemoveFromStart(searchPath);
 			TArray<FString> folderNameList;
 			tmpStr.ParseIntoArray(folderNameList, TEXT("/"));

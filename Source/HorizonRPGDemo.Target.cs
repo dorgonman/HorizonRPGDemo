@@ -10,5 +10,6 @@ public class HorizonRPGDemoTarget : TargetRules
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.V2;
 		ExtraModuleNames.AddRange( new string[] { "HorizonRPGDemo" } );
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_1;
 	}
 }
