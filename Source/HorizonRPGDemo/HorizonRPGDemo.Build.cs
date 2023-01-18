@@ -8,7 +8,17 @@ public class HorizonRPGDemo : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "GameplayAbilities" });
+		PublicDependencyModuleNames.AddRange(new string[] { 
+			"Core", 
+			"CoreUObject", 
+			"Engine", 
+			"GameplayAbilities", 
+			"InputCore", 
+			"StructUtils",
+		});
+		PublicDependencyModuleNames.AddRange(new string[] { 
+			"HorizonGameItem",
+		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
 
