@@ -81,8 +81,15 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void RerouteItemClicked(UObject* InItem);
 
+	// InitListItem and RequestRefresh
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
+	virtual void RequestListRefresh();
+
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void InitListItem();
+
+
+
 	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|UI|TileView", meta = (DisplayName = "GetEntryWidgetFromItem"))
 	virtual UHorizonListViewItemWidget* BP_GetEntryWidgetFromItem(UObject* InItem);
 

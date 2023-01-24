@@ -223,6 +223,12 @@ void UHorizonTileView::RerouteItemClicked(UObject* InItem)
 }
 
 
+void UHorizonTileView::RequestListRefresh()
+{
+	InitListItem();
+	RequestRefresh();
+}
+
 void UHorizonTileView::InitListItem()
 {
 	OnInitListItemEvent.Broadcast(this);
