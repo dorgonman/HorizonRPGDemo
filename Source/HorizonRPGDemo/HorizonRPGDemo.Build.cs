@@ -12,7 +12,8 @@ public class HorizonRPGDemo : ModuleRules
 			"Core", 
 			"CoreUObject", 
 			"Engine", 
-			"GameplayAbilities", 
+			"GameplayAbilities",
+			"GameplayTags",
 			"InputCore", 
 			"StructUtils",
 		});
