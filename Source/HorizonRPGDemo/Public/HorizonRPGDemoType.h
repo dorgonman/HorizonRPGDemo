@@ -1,7 +1,13 @@
 #pragma once
 
+// HorizonGameItem
 #include "DataTable/HorizonGameItemTableRow.h"
 #include "DataTable/HorizonGameItemTableRowFragment.h"
+
+// HorizonInventory
+#include "DataTable/HorizonInventoryTableRowFragment.h"
+
+// HorizonRPG
 #include "HorizonRPGDemoType.generated.h"
 
 
@@ -26,5 +32,13 @@ public:
 	FHorizonRPGDemoGameItemTableRow()
 	{
 		CustomDataFragment.InitializeAs(FHorizonRPGDemoGameItemTableRowFragment::StaticStruct());
+
+
+		InventoryDataFragments.Add(
+			FInstancedStruct(FHorizonInventoryItemTableRowFragment_SlotBased::StaticStruct()));
+		InventoryDataFragments.Add(
+			FInstancedStruct(FHorizonInventoryItemTableRowFragment_GridBased::StaticStruct()));
+		InventoryDataFragments.Add(
+			FInstancedStruct(FHorizonInventoryItemTableRowFragment_WeightBased::StaticStruct()));
 	};
 };

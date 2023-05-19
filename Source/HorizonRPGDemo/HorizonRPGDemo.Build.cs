@@ -19,6 +19,7 @@ public class HorizonRPGDemo : ModuleRules
 		});
 		PublicDependencyModuleNames.AddRange(new string[] { 
 			"HorizonGameItem",
+			"HorizonInventory",
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
