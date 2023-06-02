@@ -2,10 +2,8 @@
 
 
 #include "Widget/Blueprint/HorizonListViewItemWidget.h"
+#include "HorizonRPGDemoPrivate.h"
 #include "Widget/Components/HorizonTileView.h"
-
-// UMG
-#include "Components/Button.h"
 
 
 
@@ -15,7 +13,11 @@
 UHorizonListViewItemWidget::UHorizonListViewItemWidget(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
+#if UE_VERSION_OLDER_THAN(5,2,0)
 	bIsFocusable = true;
+#else
+	SetIsFocusable(true);
+#endif
 }
 
 void UHorizonListViewItemWidget::NativeOnInitialized()
@@ -37,7 +39,11 @@ FReply UHorizonListViewItemWidget::NativeOnFocusReceived(const FGeometry& InGeom
 {
 	FReply reply = Super::NativeOnFocusReceived(InGeometry, InFocusEvent);
 
-	if(Button_ClickArea && Button_ClickArea->IsFocusable)
+#if UE_VERSION_OLDER_THAN(5,2,0)
+	if (Button_ClickArea && Button_ClickArea->IsFocusable)
+#else
+	if (Button_ClickArea && Button_ClickArea->GetIsFocusable())
+#endif
 	{
 		Button_ClickArea->SetFocus();
 		reply = FReply::Handled();

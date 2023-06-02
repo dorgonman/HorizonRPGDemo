@@ -39,6 +39,8 @@
 #include "Algo/AnyOf.h"
 #include "Algo/Reverse.h"
 #include "Logging/LogMacros.h"
+#include "Misc/App.h"
+#include "Misc/EngineVersionComparison.h"
 #include "Modules/ModuleManager.h"
 
 // GameplayAbilities
@@ -60,4 +62,7 @@
 
 
 
-
+// UMG
+#include "Components/Button.h"
+#include "Components/Image.h"
+#include "Components/TextBlock.h"

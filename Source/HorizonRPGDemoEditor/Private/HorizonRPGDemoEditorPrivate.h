@@ -16,6 +16,7 @@
 #include "Logging/LogMacros.h"
 #include "Modules/ModuleManager.h"
 #include "Containers/UnrealString.h"
+#include "Misc/App.h"
 
 
 // GameplayTags

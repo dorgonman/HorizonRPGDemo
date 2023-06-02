@@ -36,8 +36,8 @@ UCLASS()
 class HORIZONRPGDEMO_API UHorizonListViewItemWidget : public UUserWidget, public IUserObjectListEntry
 {
 	GENERATED_BODY()
-	UHorizonListViewItemWidget(const FObjectInitializer& ObjectInitializer);
 public:
+	UHorizonListViewItemWidget(const FObjectInitializer& ObjectInitializer);
 	virtual void NativeOnInitialized() override;
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 	virtual void NativeOnListItemObjectSet(UObject* InListItemObject) override;

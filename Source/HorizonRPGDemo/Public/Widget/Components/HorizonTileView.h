@@ -28,16 +28,8 @@ class HORIZONRPGDEMO_API UHorizonTileView : public UTileView, public FTickableGa
 
 	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnItemEvent, UObject*, InItem);
 	DECLARE_MULTICAST_DELEGATE_OneParam(FOnItemEventNative, UObject*);
-
-
-	DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGenerateEntryWidget, UUserWidget*, InUserWidget);
-	DECLARE_MULTICAST_DELEGATE_OneParam(FOnGenerateEntryWidgetNative, UUserWidget*);
-
-
-	//
-
-	UHorizonTileView(const FObjectInitializer& ObjectInitializer);
 public:
+	UHorizonTileView(const FObjectInitializer& ObjectInitializer);
 	virtual void HandleListEntryHovered(UUserWidget& EntryWidget) override;
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void SynchronizeProperties() override;
@@ -53,6 +45,9 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void RemoveItemAndKeepSelectedIndex(UObject* InItem);
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
+	virtual int32 GetSelectedIndex() const;
 protected:
 	//~ Begin UWidget Interface
 	virtual void OnWidgetRebuilt() override;
@@ -84,19 +79,10 @@ public:
 	// InitListItem and RequestRefresh
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void RequestListRefresh();
-
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void InitListItem();
-
-
-
 	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|UI|TileView", meta = (DisplayName = "GetEntryWidgetFromItem"))
 	virtual UHorizonListViewItemWidget* BP_GetEntryWidgetFromItem(UObject* InItem);
-
-	UFUNCTION(BlueprintPure, Category = "HorizonPlugin|UI|TileView")
-	virtual int32 GetSelectedItemIndex();
-
-
 #if WITH_EDITOR
 public:
 	//~ Begin UObject Interface
@@ -135,10 +121,6 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FOnItemEvent OnItemClickedEvent;
 	FOnItemEventNative OnItemClickedEventNative;
-
-	UPROPERTY(BlueprintAssignable)
-	FOnGenerateEntryWidget OnGenerateEntryWidgetEvent;
-	FOnGenerateEntryWidgetNative OnGenerateEntryWidgetEventNative;
 private:
 	TWeakObjectPtr<UObject> PreviousSelectedItem;
 	int32 RequestedItemSelectionIndex = -1;
