@@ -42,6 +42,7 @@ public:
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 	virtual void NativeOnListItemObjectSet(UObject* InListItemObject) override;
 
+
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")
 	virtual void SynchronizeProperties() override;
 

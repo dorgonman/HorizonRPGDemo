@@ -1,1 +1,1 @@
-{ "BuildConfig":"Shipping", "GameVersion":"0.1.0.124", "Revision":124, "BranchName":"RefactorSlotBasedInventoryPart3" }
+{ "BuildConfig":"Debug", "GameVersion":"0.1.0.171", "Revision":171, "BranchName":"dorgon/GridBasedInventory" }

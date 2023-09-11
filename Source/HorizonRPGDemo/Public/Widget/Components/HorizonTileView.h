@@ -15,6 +15,15 @@
 // HorizonUI
 #include "HorizonTileView.generated.h"
 
+
+UENUM(BlueprintType)
+enum class EHorizonTileViewRefreshBehavior : uint8
+{
+	None,
+	ScrollToTop,
+	ScrollToBottom,
+};
+
 /**
  * 
  */
@@ -121,6 +130,9 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FOnItemEvent OnItemClickedEvent;
 	FOnItemEventNative OnItemClickedEventNative;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HorizonPlugin|UI|TileView")
+	EHorizonTileViewRefreshBehavior RefreshBehavior = EHorizonTileViewRefreshBehavior::ScrollToBottom;
 private:
 	TWeakObjectPtr<UObject> PreviousSelectedItem;
 	int32 RequestedItemSelectionIndex = -1;

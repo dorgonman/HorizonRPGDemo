@@ -15,7 +15,18 @@ void UHorizonTileView::SynchronizeProperties()
 {
 	Super::SynchronizeProperties();
 	RequestRefresh();
-	ScrollToBottom();
+	switch (RefreshBehavior)
+	{
+	case EHorizonTileViewRefreshBehavior::ScrollToTop:
+		ScrollToTop();
+		break;
+	case EHorizonTileViewRefreshBehavior::ScrollToBottom:
+		ScrollToBottom();
+		break;
+	default:
+		break;
+	}
+
 }
 
 
@@ -99,13 +110,17 @@ void UHorizonTileView::HandleListEntryHovered(UUserWidget& EntryWidget)
 
 void UHorizonTileView::NavigateToAndSelectIndex(int32 InIndex)
 {
-	ScrollIndexIntoView(InIndex);
-	NavigateToIndex(InIndex);
 	RequestedItemSelectionIndex = InIndex;
 	if(RequestedItemSelectionIndex < 0)
 	{
 		// Remove PreviousSelectedItem from selection
 		SetItemSelection(PreviousSelectedItem.Get(), false);
+	}
+	else
+	{
+		ScrollIndexIntoView(InIndex);
+		NavigateToIndex(InIndex);
+		
 	}
 
 }

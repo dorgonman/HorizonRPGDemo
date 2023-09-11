@@ -11,7 +11,7 @@
 #include "HorizonRPGDemoType.generated.h"
 
 
-USTRUCT()
+USTRUCT(meta = (DisplayName = "RPGDemoCustomization"))
 struct HORIZONRPGDEMO_API FHorizonRPGDemoGameItemTableRowFragment : public FHorizonGameItemTableRowFragment
 {
 	GENERATED_BODY()
@@ -33,12 +33,9 @@ public:
 	{
 		CustomDataFragment.InitializeAs(FHorizonRPGDemoGameItemTableRowFragment::StaticStruct());
 
-
-		InventoryDataFragments.Add(
-			FInstancedStruct(FHorizonInventoryItemTableRowFragment_SlotBased::StaticStruct()));
-		InventoryDataFragments.Add(
-			FInstancedStruct(FHorizonInventoryItemTableRowFragment_GridBased::StaticStruct()));
-		InventoryDataFragments.Add(
-			FInstancedStruct(FHorizonInventoryItemTableRowFragment_WeightBased::StaticStruct()));
+		//InventoryDataFragments.Add(
+		//	FInstancedStruct(FHorizonInventoryItemTableRowFragment_GridBased::StaticStruct()));
+		//InventoryDataFragments.Add(
+		//	FInstancedStruct(FHorizonInventoryItemTableRowFragment_WeightBased::StaticStruct()));
 	};
 };
