@@ -8,7 +8,7 @@ public class HorizonRPGDemoEditorTarget : TargetRules
 	public HorizonRPGDemoEditorTarget( TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Editor;
-		DefaultBuildSettings = BuildSettingsVersion.V2;
+		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		ExtraModuleNames.AddRange( new string[] { "HorizonRPGDemo", "HorizonRPGDemoEditor" } );
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
 	}
