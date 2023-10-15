@@ -28,3 +28,32 @@ float UHorizonRPGDemoLibrary::GetItemPrice(const FInstancedStruct& InInstancedSt
 
 	return result;
 }
+
+bool UHorizonRPGDemoLibrary::IsChunkInstalled(int32 InChunkID, bool bIsPersistentDownloadDir)
+{
+
+#if WITH_EDITOR
+	return true;
+#else
+	bool bResult = false;
+	FString platformName = FPlatformProperties::PlatformName();
+
+	if (platformName == TEXT("WindowsNoEditor"))
+	{
+		platformName = TEXT("Windows");
+	}
+	FString pakFilePath;
+	if(bIsPersistentDownloadDir)
+	{
+		pakFilePath = FString::Printf(TEXT("%s/PakCache/pakchunk%d-%s"),
+			*FPaths::ProjectPersistentDownloadDir(), InChunkID, *platformName);
+	}
+	else
+	{
+		pakFilePath = FString::Printf(TEXT("%s/Paks/pakchunk%d-%s.pak"),
+			*FPaths::ProjectContentDir(), InChunkID, *platformName);
+	}
+	bResult = FPlatformFileManager::Get().GetPlatformFile().FileExists(*pakFilePath);
+	return bResult;
+#endif
+}

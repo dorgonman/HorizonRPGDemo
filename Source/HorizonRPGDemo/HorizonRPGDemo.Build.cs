@@ -24,8 +24,13 @@ public class HorizonRPGDemo : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
 
+        if (Target.bBuildEditor)
+        {
+            PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperToolSettings" });
+        }
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonRPG" });
+
+		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonRPG", "HorizonInventoryGridBased" });
 
 	}
 }

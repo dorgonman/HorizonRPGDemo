@@ -31,4 +31,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
 	static float GetItemPrice(const FInstancedStruct& InInstancedStruct);
 
+
+	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
+	static bool IsChunkInstalled(int32 InChunkID, bool bIsPersistentDownloadDir);
+
 };
