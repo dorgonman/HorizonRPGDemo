@@ -17,12 +17,19 @@ public class HorizonRPGDemo : ModuleRules
 			"InputCore", 
 			"StructUtils",
 		});
-		PublicDependencyModuleNames.AddRange(new string[] { 
-			"HorizonGameItem",
+		PublicDependencyModuleNames.AddRange(new string[] {
+            "HorizonRPGBase",
+            "HorizonGameItem",
 			"HorizonInventory",
-		});
+			"HorizonInventoryGridBased",
+			"HorizonInventorySlotBased",
+        });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
+        PrivateDependencyModuleNames.AddRange(new string[] {
+            "HorizonEquipItem"
+        });
+
+        PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
 
         if (Target.bBuildEditor)
         {

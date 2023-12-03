@@ -35,4 +35,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
 	static bool IsChunkInstalled(int32 InChunkID, bool bIsPersistentDownloadDir);
 
+
+	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|RPGDemo|Library", meta = (WorldContext = "InWorldContextObject"))
+	static void SeamlessTravelToMap(UObject* InWorldContextObject, const TSoftObjectPtr<UWorld> InLevel, bool bInAbsolute = false);
+	
+
 };

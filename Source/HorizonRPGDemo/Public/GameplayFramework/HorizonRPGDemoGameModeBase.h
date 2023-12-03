@@ -13,5 +13,6 @@ UCLASS()
 class HORIZONRPGDEMO_API AHorizonRPGDemoGameModeBase : public AGameModeBase
 {
 	GENERATED_BODY()
-	
+public:
+	AHorizonRPGDemoGameModeBase();
 };

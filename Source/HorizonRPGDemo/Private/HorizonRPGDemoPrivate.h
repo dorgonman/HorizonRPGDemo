@@ -66,3 +66,19 @@
 #include "Components/Button.h"
 #include "Components/Image.h"
 #include "Components/TextBlock.h"
+
+
+// HorizonRPGBase
+#include "Serialization/HorizonRPGBaseArchive.h"
+
+
+// HorizonInventorySlotBased
+#include "HorizonInventorySlotBasedLibrary.h"
+#include "Component/HorizonInventorySlotBasedManagerComponent.h"
+
+// HorizonInventoryGridBased
+#include "HorizonInventoryGridBasedLibrary.h"
+#include "Component/HorizonInventoryGridBasedManagerComponent.h"
+
+// HorizonEquipItem
+#include "HorizonEquipItemLibrary.h"

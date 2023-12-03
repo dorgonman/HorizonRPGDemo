@@ -57,3 +57,16 @@ bool UHorizonRPGDemoLibrary::IsChunkInstalled(int32 InChunkID, bool bIsPersisten
 	return bResult;
 #endif
 }
+
+void UHorizonRPGDemoLibrary::SeamlessTravelToMap(UObject* InWorldContextObject,
+				const TSoftObjectPtr<UWorld> InLevel, bool bInAbsolute /*= false*/)
+{
+
+	FString levelName = FPackageName::ObjectPathToPackageName(InLevel.ToString());
+	levelName = UWorld::RemovePIEPrefix(levelName);
+	auto pWorld = GEngine->GetWorldFromContextObject(InWorldContextObject, EGetWorldErrorMode::LogAndReturnNull);
+	if (pWorld)
+	{
+		pWorld->SeamlessTravel(levelName, bInAbsolute);
+	}
+}
