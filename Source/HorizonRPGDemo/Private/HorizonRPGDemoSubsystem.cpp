@@ -5,6 +5,12 @@
 #include "Blueprint/UserWidget.h"
 #include "Widget/HorizonInventoryGridBasedPanelWidget.h"
 
+// Engine.Engine
+#include "UnrealClient.h"
+
+// Engine.CoreUObject
+#include "UObject/UObjectIterator.h"
+
 void UHorizonRPGDemoSubsystem::Initialize(FSubsystemCollectionBase& InCollection)
 {
 	Super::Initialize(InCollection);

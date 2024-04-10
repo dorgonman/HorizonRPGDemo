@@ -1,4 +1,4 @@
-,1,2,3,5,10
+RowName,1,2,3,5,10
 Default.HorizonRPGAttributeSet.MaxHealth,100,200,300,500,1000
 Default.HorizonRPGAttributeSet.HealthRegenRate,10,9,8,7,1
 Default.HorizonRPGAttributeSet.HealthRegenAmount,1,1,1,2,6

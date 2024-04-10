@@ -2,7 +2,17 @@
 
 
 #include "HorizonRPGDemoLibrary.h"
+
+// StructUtils
 #include "InstancedStruct.h"
+
+// CoreUObject
+#include "Misc/PackageName.h"
+
+// Engine
+#include "Engine/Engine.h"
+#include "Engine/World.h"
+
 
 bool UHorizonRPGDemoLibrary::GetItemFragment(const FInstancedStruct& InInstancedStruct, FHorizonRPGDemoGameItemTableRowFragment& OutFragment)
 {

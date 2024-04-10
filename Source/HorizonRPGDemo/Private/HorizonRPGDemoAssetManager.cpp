@@ -8,6 +8,9 @@
 #include "Settings/ProjectPackagingSettings.h"
 #endif // WITH_EDITOR
 
+// Core
+#include "Misc/App.h"
+
 #if WITH_EDITOR
 bool UHorizonRPGDemoAssetManager::GetPackageChunkIds(FName InPackageName,
 	const class ITargetPlatform* InTargetPlatform, TArrayView<const int32> InExistingChunkList, 

@@ -1,0 +1,83 @@
+@startuml
+
+' frame UnrealEngine #Green {
+'     node UGSClient2 #Red [
+'     UGSClient
+'     <$ugs_client{scale=0.2}>
+'     ]
+' }
+
+
+frame HorizonRPGPlugin #Green {
+   node HorizonRPGBaseModule #Red [
+      HorizonRPGBase
+      HorizonAnimation
+      HorizonAnimationEditor
+    ]
+frame HorizonRPGFeature #YellowGreen {
+
+   node HorizonAbilityModule #Red [
+      HorizonAbility
+      HorizonAbilityEditor
+    ]
+   ' node HorizonAIModule #Red [
+   '    HorizonAI
+   '  ]
+
+   ' node HorizonAnimationModule #Red [
+
+   '  ]
+
+   node HorizonEquipItemModule #Red [
+      HorizonEquipItem
+    ]
+
+   node HorizonGameItemModule #Red [
+      HorizonGameItem
+      HorizonGameItemEditor
+    ]
+
+
+   node HorizonInventoryModule #Red [
+      HorizonInventory
+      HorizonInventoryEditor
+      HorizonInventoryGridBased
+      HorizonInventorySlotBased
+    ]
+
+
+
+
+}
+
+   node HorizonRPGModule #Red [
+      HorizonRPG
+      HorizonRPGEditor
+    ]
+   HorizonAbilityModule -Up-> HorizonRPGBaseModule
+   ' HorizonAbilityModule -Up-> HorizonAnimationModule
+
+   ' HorizonAIModule -Left-> HorizonRPGBaseModule
+
+   HorizonGameItemModule -Up-> HorizonRPGBaseModule
+   HorizonGameItemModule -Up-> HorizonAbilityModule
+   ' HorizonGameItemModule -Up-> HorizonAnimationModule
+
+
+   HorizonEquipItemModule -Right-> HorizonGameItemModule
+   HorizonEquipItemModule -Up-> HorizonRPGBaseModule
+   ' HorizonEquipItemModule -Up-> HorizonAnimationModule
+
+
+   HorizonInventoryModule -Up-> HorizonGameItemModule
+   HorizonInventoryModule -Up-> HorizonRPGBaseModule
+   HorizonInventoryModule -Up-> HorizonEquipItemModule
+
+   HorizonRPGModule --> HorizonRPGFeature
+   HorizonRPGModule -Right-> HorizonRPGBaseModule
+}
+
+
+
+
+@enduml

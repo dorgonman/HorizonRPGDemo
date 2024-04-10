@@ -29,7 +29,7 @@ public class HorizonRPGDemo : ModuleRules
             "HorizonEquipItem"
         });
 
-        PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
 
         if (Target.bBuildEditor)
         {
@@ -37,7 +37,11 @@ public class HorizonRPGDemo : ModuleRules
         }
 
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonRPG", "HorizonInventoryGridBased" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonAI",
+															 "HorizonRPG", 
+															 "HorizonInventoryGridBased" });
+
+
 
 	}
 }
