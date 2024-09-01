@@ -1,6 +1,7 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 using UnrealBuildTool;
+using UnrealBuildTool.Rules;
 
 public class HorizonRPGDemo : ModuleRules
 {
@@ -12,10 +13,8 @@ public class HorizonRPGDemo : ModuleRules
 			"Core", 
 			"CoreUObject", 
 			"Engine", 
-			"GameplayAbilities",
 			"GameplayTags",
 			"InputCore", 
-			"StructUtils",
 		});
 		PublicDependencyModuleNames.AddRange(new string[] {
             "HorizonRPGBase",
@@ -29,7 +28,7 @@ public class HorizonRPGDemo : ModuleRules
             "HorizonEquipItem"
         });
 
-		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG", "StructUtils" });
 
         if (Target.bBuildEditor)
         {
@@ -42,6 +41,5 @@ public class HorizonRPGDemo : ModuleRules
 															 "HorizonInventoryGridBased" });
 
 
-
-	}
+    }
 }

@@ -298,7 +298,7 @@ void UHorizonTileView::CalculateItemSize()
 
 void UHorizonTileView::OnRefreshDesignerItems()
 {
-	RefreshDesignerItems<UObject*>(ListItems, [this]() {
+	RefreshDesignerItems<TObjectPtr<UObject>>(ListItems, [this]() {
 		UObject* pObj = NewObject<UHorizonListViewItemObject>(this);
 		return pObj;
 	});
