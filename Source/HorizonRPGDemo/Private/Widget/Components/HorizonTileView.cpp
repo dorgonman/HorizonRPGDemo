@@ -4,6 +4,8 @@
 #include "Widget/Components/HorizonTileView.h"
 #include "Widget/Blueprint/HorizonListViewItemWidget.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonTileView)
+
 
 UHorizonTileView::UHorizonTileView(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)

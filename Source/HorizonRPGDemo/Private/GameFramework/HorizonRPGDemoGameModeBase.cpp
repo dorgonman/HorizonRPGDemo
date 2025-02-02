@@ -4,3 +4,4 @@
 #include "GameFramework/HorizonRPGDemoGameModeBase.h"
 #include "HorizonRPGDemoPrivate.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoGameModeBase)

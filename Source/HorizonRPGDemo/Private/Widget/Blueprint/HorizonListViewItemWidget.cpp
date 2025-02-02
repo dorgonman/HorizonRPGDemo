@@ -5,7 +5,7 @@
 #include "HorizonRPGDemoPrivate.h"
 #include "Widget/Components/HorizonTileView.h"
 
-
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonListViewItemWidget)
 
 
 

@@ -10,18 +10,20 @@ public class HorizonRPGDemo : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
 		PublicDependencyModuleNames.AddRange(new string[] { 
+            "AIModule",
 			"Core", 
 			"CoreUObject", 
 			"Engine", 
 			"GameplayTags",
-			"InputCore", 
-		});
+			"InputCore",
+        });
 		PublicDependencyModuleNames.AddRange(new string[] {
-            "HorizonRPGBase",
             "HorizonGameItem",
-			"HorizonInventory",
-			"HorizonInventoryGridBased",
-			"HorizonInventorySlotBased",
+            "HorizonInventory",
+            "HorizonInventoryGridBased",
+            "HorizonInventorySlotBased",
+            "HorizonRPG",
+            "HorizonRPGBase",
         });
 
         PrivateDependencyModuleNames.AddRange(new string[] {
@@ -37,6 +39,7 @@ public class HorizonRPGDemo : ModuleRules
 
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "HorizonAI",
+                                                             "HorizonAbility",
 															 "HorizonRPG", 
 															 "HorizonInventoryGridBased" });
 

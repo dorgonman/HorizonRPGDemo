@@ -3,8 +3,9 @@
 
 #include "HorizonRPGDemoAbilityEEC.h"
 #include "HorizonRPGDemoPrivate.h"
-#include "HorizonRPGAttributeSet.h"
+#include "HorizonRPGDemoAttributeSet.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoAbilityEEC)
 
 struct FHorizonRPGDemoDamageStatics
 {
@@ -18,10 +19,10 @@ struct FHorizonRPGDemoDamageStatics
 		// We're not capturing anything from the Source in this example, but there could be like AttackPower attributes that you might want.
 
 		// Capture optional Damage set on the damage GE as a CalculationModifier under the ExecutionCalculation
-		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGAttributeSet, IncomingPhysicalDamage, Source, true);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGDemoAttributeSet, IncomingPhysicalDamage, Source, true);
 
 		// Capture the Target's Armor. Don't snapshot.
-		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGAttributeSet, Defense, Target, false);
+		DEFINE_ATTRIBUTE_CAPTUREDEF(UHorizonRPGDemoAttributeSet, Defense, Target, false);
 	}
 };
 static const FHorizonRPGDemoDamageStatics& DamageStatics()

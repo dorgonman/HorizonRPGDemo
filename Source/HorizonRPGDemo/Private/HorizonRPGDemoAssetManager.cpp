@@ -11,6 +11,8 @@
 // Core
 #include "Misc/App.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoAssetManager)
+
 #if WITH_EDITOR
 bool UHorizonRPGDemoAssetManager::GetPackageChunkIds(FName InPackageName,
 	const class ITargetPlatform* InTargetPlatform, TArrayView<const int32> InExistingChunkList, 

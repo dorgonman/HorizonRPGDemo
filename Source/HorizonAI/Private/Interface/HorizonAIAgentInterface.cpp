@@ -3,4 +3,6 @@
 
 #include "Interface/HorizonAIAgentInterface.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonAIAgentInterface)
+
 // Add default functionality here for any IHorizonAIAgentInterface functions that are not pure virtual.

@@ -4,6 +4,7 @@
 #include "EnvQuery/HorizonAIEnvQueryComponent.h"
 #include "HorizonAIPrivate.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonAIEnvQueryComponent)
 
 // Sets default values for this component's properties
 UHorizonAIEnvQueryComponent::UHorizonAIEnvQueryComponent()

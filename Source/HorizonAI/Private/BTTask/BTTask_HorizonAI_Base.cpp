@@ -4,6 +4,8 @@
 #include "BTTask/BTTask_HorizonAI_Base.h"
 #include "HorizonAIPrivate.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(BTTask_HorizonAI_Base)
+
 UBTTask_HorizonAI_Base::UBTTask_HorizonAI_Base()
 {
 	//INIT_TASK_NODE_NOTIFY_FLAGS();

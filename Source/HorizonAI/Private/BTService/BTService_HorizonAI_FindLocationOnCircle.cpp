@@ -5,7 +5,7 @@
 #include "HorizonAIPrivate.h"
 
 
-
+#include UE_INLINE_GENERATED_CPP_BY_NAME(BTService_HorizonAI_FindLocationOnCircle)
 
 
 UBTService_HorizonAI_FindLocationOnCircle::UBTService_HorizonAI_FindLocationOnCircle()

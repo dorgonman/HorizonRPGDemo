@@ -7,6 +7,8 @@
 #include "GameFramework/GameStateBase.h"
 #include "GameFramework/Character.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoGameplayCueTranslator)
+
 
 static TMap<FName, int32> GSwapIndexMap;
 

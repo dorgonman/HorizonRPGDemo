@@ -22,5 +22,6 @@
 			"Name": "HorizonRPGDemoFeature",
 			"Enabled": true
 		}
-	]
+	],
+	"EditorCustomVirtualPath": "_Demo/GameFeature"
 }

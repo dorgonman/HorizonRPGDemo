@@ -5,7 +5,7 @@
 #include "HorizonAIPrivate.h"
 
 
-
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonAIEnvQueryTest_TeamAttitude)
 
 
 UHorizonAIEnvQueryTest_TeamAttitude::UHorizonAIEnvQueryTest_TeamAttitude()

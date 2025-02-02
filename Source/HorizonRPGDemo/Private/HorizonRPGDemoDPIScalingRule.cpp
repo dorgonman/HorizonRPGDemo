@@ -4,6 +4,8 @@
 #include "HorizonRPGDemoDPIScalingRule.h"
 #include "Engine/UserInterfaceSettings.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoDPIScalingRule)
+
 float UHorizonRPGDemoDPIScalingRule::GetDPIScaleBasedOnSize(FIntPoint Size) const
 {
 	if (Size.X > 0 && Size.Y > 0)

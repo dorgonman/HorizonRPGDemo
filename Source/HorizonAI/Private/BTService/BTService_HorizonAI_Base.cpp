@@ -4,6 +4,8 @@
 #include "BTService/BTService_HorizonAI_Base.h"
 #include "HorizonAIPrivate.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(BTService_HorizonAI_Base)
+
 UBTService_HorizonAI_Base::UBTService_HorizonAI_Base()
 {
 	UClass* pStopAtClass = UBTService_HorizonAI_Base::StaticClass();

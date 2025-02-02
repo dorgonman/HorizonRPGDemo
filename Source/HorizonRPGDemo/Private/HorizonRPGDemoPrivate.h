@@ -6,34 +6,33 @@
 
 
 // Engine
-#include "UnrealEngine.h"
-#include "Engine/EngineTypes.h"
+#include "Animation/AnimInstance.h"
+#include "Components/InputComponent.h"
+#include "Components/SphereComponent.h"
+#include "DrawDebugHelpers.h"
 #include "Engine/AssetManager.h"
+#include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
+#include "Engine/EngineTypes.h"
 #include "Engine/ObjectLibrary.h"
-#include "Kismet/GameplayStatics.h"
-#include "Kismet/KismetSystemLibrary.h"
-#include "Kismet/KismetMathLibrary.h"
+#include "GameFramework/Character.h"
 #include "GameFramework/Controller.h"
-#include "GameFramework/PlayerInput.h"
+#include "GameFramework/DamageType.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/GameSession.h"
 #include "GameFramework/GameStateBase.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerInput.h"
 #include "GameFramework/PlayerState.h"
 #include "GameFramework/ProjectileMovementComponent.h"
-#include "GameFramework/Pawn.h"
-#include "GameFramework/DamageType.h"
-#include "Components/InputComponent.h"
-#include "Components/SphereComponent.h"
-#include "GameFramework/Character.h"
-#include "Animation/AnimInstance.h"
-#include "Particles/ParticleSystemComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetMathLibrary.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "Net/UnrealNetwork.h"
+#include "Particles/ParticleSystemComponent.h"
 #include "TimerManager.h"
+#include "UnrealEngine.h"
 #include "WorldCollision.h"
-#include "DrawDebugHelpers.h"
-
-
 
 // Core
 #include "Algo/AnyOf.h"
@@ -42,6 +41,10 @@
 #include "Misc/App.h"
 #include "Misc/EngineVersionComparison.h"
 #include "Modules/ModuleManager.h"
+
+
+// AIModule
+#include "AIController.h"
 
 // GameplayAbilities
 #include "Abilities/GameplayAbility.h"
@@ -71,6 +74,10 @@
 // HorizonRPGBase
 #include "Serialization/HorizonRPGBaseArchive.h"
 
+// HorizonAbility
+#include "HorizonAbilityCharacter.h"
+#include "HorizonAbilitySetting.h"
+#include "HorizonAbilitySystemComponent.h"
 
 // HorizonInventorySlotBased
 #include "HorizonInventorySlotBasedLibrary.h"
@@ -82,3 +89,6 @@
 
 // HorizonEquipItem
 #include "HorizonEquipItemLibrary.h"
+
+// HorizonRPG
+#include "HorizonRPGSetting.h"

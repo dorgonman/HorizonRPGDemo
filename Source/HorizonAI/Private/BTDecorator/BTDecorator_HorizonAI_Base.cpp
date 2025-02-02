@@ -4,6 +4,8 @@
 #include "BTDecorator/BTDecorator_HorizonAI_Base.h"
 #include "HorizonAIPrivate.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(BTDecorator_HorizonAI_Base)
+
 UBTDecorator_HorizonAI_Base::UBTDecorator_HorizonAI_Base()
 {
 	//INIT_DECORATOR_NODE_NOTIFY_FLAGS();

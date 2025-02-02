@@ -16,5 +16,6 @@
 	"IsExperimentalVersion": false,
 	"Installed": false,
 	"ExplicitlyLoaded": true,
-	"BuiltInInitialFeatureState": "Active"
+	"BuiltInInitialFeatureState": "Active",
+	"EditorCustomVirtualPath": "_Demo/GameFeature"
 }
