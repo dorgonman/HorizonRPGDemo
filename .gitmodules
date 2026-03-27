@@ -1,9 +1,9 @@
 [submodule "Plugins/HorizonRPG"]
 	path = Plugins/HorizonRPG
 	url = https://hsgame@dev.azure.com/hsgame/UEHorizonPlugin/_git/HorizonRPG
-[submodule "ue_ci_scripts"]
-	path = ue_ci_scripts
-	url = https://hsgame@dev.azure.com/hsgame/EpicGames/_git/ue_ci_scripts
-[submodule "horizon_ci_scripts"]
-	path = horizon_ci_scripts
-	url = https://hsgame@dev.azure.com/hsgame/EpicGames/_git/horizon_ci_scripts
+[submodule "Build/Base"]
+	path = Build/Base
+	url = https://kanohorizonia@dev.azure.com/kanohorizonia/EpicGames/_git/KanoUnrealBuildTool
+[submodule "Build/Base"]
+	path = Build/Base
+	url = https://kanohorizonia@dev.azure.com/kanohorizonia/EpicGames/_git/KanoUnrealBuildTool
