@@ -1,0 +1,69 @@
+[meta]
+version = 1
+generated_at = "2026-03-24T16:59:47.519462+00:00"
+
+[[meta.sources]]
+kind = "system_defaults"
+path = ""
+exists = false
+
+[[meta.sources]]
+kind = "defaults"
+path = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog\\_shared\\defaults.toml"
+exists = false
+
+[[meta.sources]]
+kind = "project_config"
+path = "D:\\_work\\_Horizon\\HorizonRPGDemo\\.kano\\backlog_config.toml"
+exists = true
+mtime = 1770821818.0972843
+
+[meta.inputs]
+product = "HorizonRPGDemo"
+agent = "system"
+
+[context]
+project_root = "D:\\_work\\_Horizon\\HorizonRPGDemo"
+backlog_root = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog"
+product_root = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog\\products\\HorizonRPGDemo"
+product_name = "HorizonRPGDemo"
+is_sandbox = false
+
+[config]
+skill_developer = false
+persona = "developer"
+auto_refresh = true
+
+[config.log]
+verbosity = "info"
+debug = false
+
+[config.analysis.llm]
+enabled = false
+
+[config.chunking]
+target_tokens = 512
+max_tokens = 2048
+
+[config.tokenizer]
+adapter = "auto"
+model = "text-embedding-3-small"
+
+[config.embedding]
+provider = "noop"
+model = "noop-embedding"
+dimension = 1536
+
+[config.vector]
+enabled = true
+backend = "sqlite"
+collection = "backlog"
+metric = "cosine"
+path = ".kano/cache/backlog/vector"
+
+[config.cache]
+root = ".kano/cache/backlog"
+
+[config.product]
+name = "HorizonRPGDemo"
+prefix = "HR"
