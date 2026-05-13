@@ -1,7 +1,6 @@
-// .jenkins/Release/Jenkinsfile — release publish entrypoint for HorizonRPGDemo.
+// .jenkins/Release/Publish.Jenkinsfile — release publish entrypoint.
+// Consumes upstream artifacts, syncs public GitHub mirror, publishes NuGet,
+// and builds/publishes the public GitHub Pages site.
 @Library('jenkins-unreal-pipeline-library') _
 
-unrealReleaseDeployPipeline(
-    upstreamJob: 'HorizonPlugin/HorizonRPGDemo/Build/Development',
-    ugsBuildJob: 'HorizonPlugin/HorizonRPGDemo/Build/UGSBuild'
-)
+unrealReleaseDeployPipeline()
