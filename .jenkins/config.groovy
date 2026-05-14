@@ -1,4 +1,4 @@
-// HorizonUIPluginDemo — Jenkins Shared Library consumer configuration
+// HorizonRPGDemo — Jenkins Shared Library consumer configuration
 // This file is thin: project-specific values only. All orchestration lives in the shared library.
 
 def projectConfig() {
@@ -89,7 +89,7 @@ def projectConfig() {
         xsxAgentLabel:          'windows && unreal && autosdk',
         switch2AgentLabel:      'windows && unreal && autosdk',
 
-        deployWorkspace:        '',  // Auto-resolved if empty: "${sharedWorkspaceRoot}/HorizonPlugin/HorizonUIPluginDemo/Deploy"
+        deployWorkspace:        '',  // Auto-resolved if empty: "${sharedWorkspaceRoot}/HorizonPlugin/HorizonRPGDemo/Deploy"
         bRunBuildGraphAggregation: false,
 
         // === Test + Coverage ===
@@ -110,8 +110,15 @@ def projectConfig() {
         hordeToken:        '',  // Set via HORDE_TOKEN Jenkins parameter; empty here
         hordeGitStreamRepo: 'https://dev.azure.com/kanohorizonia/UEHorizonPlugin/_git/HorizonRPGDemo',  // Repo URL for Horde stream ID (without trailing .git)
 
-        // === Plugin-specific ===
+        // === Plugin Validation ===
+        // Plugin validation is opt-in in the shared library. This PluginDemo project enables it explicitly.
+        bValidatePlugins:   true,
         pluginName:         'HorizonRPG',
+        pluginValidationPaths: [
+            'Plugins/HorizonRPG/HorizonRPG.uplugin',
+        ],
+        pluginValidationIncludeRegex: '^Plugins/.*\\.uplugin$',
+        pluginValidationExcludeRegex: '^Plugins/Marketplace/',
 
         // === Consumer metadata ===
         projectName:        'HorizonRPGDemo',
