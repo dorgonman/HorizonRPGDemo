@@ -125,6 +125,9 @@ def projectConfig() {
         // === Consumer metadata ===
         projectName:        'HorizonRPGDemo',
         uprojectPath:       'HorizonRPGDemo.uproject',
+
+        // === Build timeout ===
+        build_timeout_hours: 48,
     ]
 }
 
