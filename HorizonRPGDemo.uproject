@@ -12,7 +12,8 @@
 				"HorizonAbility",
 				"GameplayAbilities",
 				"Engine",
-				"HorizonRPG"
+				"HorizonRPG",
+				"ChaosSolverEngine"
 			]
 		},
 		{
