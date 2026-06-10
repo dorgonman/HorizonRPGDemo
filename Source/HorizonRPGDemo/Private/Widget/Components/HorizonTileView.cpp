@@ -9,6 +9,7 @@
 
 UHorizonTileView::UHorizonTileView(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
+	, FTickableGameObject(ETickableTickType::Never)
 {
 	bIsFocusable = false;
 }
@@ -77,9 +78,17 @@ int32 UHorizonTileView::GetSelectedIndex() const
 void UHorizonTileView::OnWidgetRebuilt()
 {
 	Super::OnWidgetRebuilt();
+	SetTickableTickType(ETickableTickType::Conditional);
 	InitListItem();
 	SynchronizeProperties();
 
+}
+
+void UHorizonTileView::ReleaseSlateResources(bool bReleaseChildren)
+{
+	SetTickableTickType(ETickableTickType::Never);
+	RequestedItemSelectionIndex = -1;
+	Super::ReleaseSlateResources(bReleaseChildren);
 }
 
 

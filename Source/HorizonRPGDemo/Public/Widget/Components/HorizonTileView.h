@@ -60,6 +60,7 @@ public:
 protected:
 	//~ Begin UWidget Interface
 	virtual void OnWidgetRebuilt() override;
+	virtual void ReleaseSlateResources(bool bReleaseChildren) override;
 	//~ End UWidget Interface
 	virtual void OnSelectionChangedInternal(UObject* InFirstSelectedItem) override;
 	virtual void OnItemClickedInternal(UObject* InItem) override;
