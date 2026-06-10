@@ -31,6 +31,7 @@ public class HorizonRPGDemo : ModuleRules
         });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG", "StructUtils" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "ChaosSolverEngine" });
 
         if (Target.bBuildEditor)
         {
