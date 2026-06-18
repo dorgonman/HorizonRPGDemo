@@ -12,7 +12,7 @@ Introduction:
 
 HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for RPG development. At the core of this plugin are the Item System (HorizonGameItem), Ability System (HorizonAbility), and Inventory System (HorizonInventory). The interaction and customization with Unreal’s GameplayFramework are central to the entire architectural design.
 
-Within this plugin, all items are collectively referred to as GameItems. Each GameItem can trigger effects defined on the item itself through the UseItem function. These effects are managed by deeply integrating the engine’s built-in [GAS Plugin](https://docs.unrealengine.com/5.3/en-US/gameplay-ability-system-for-unreal-engine/) with DataTable mechanisms. For example, equipping a certain weapon allows our character to use related skills (GameplayAbility) and increase corresponding attack power (GameplayEffect); using a HealthPotion replenishes lost HP (GameplayEffect).
+Within this plugin, all items are collectively referred to as GameItems. Each GameItem can trigger effects defined on the item itself through the UseItem function. These effects are managed by deeply integrating the engine’s built-in [GAS Plugin](https://docs.unrealengine.com/5.8/en-US/gameplay-ability-system-for-unreal-engine/) with DataTable mechanisms. For example, equipping a certain weapon allows our character to use related skills (GameplayAbility) and increase corresponding attack power (GameplayEffect); using a HealthPotion replenishes lost HP (GameplayEffect).
 
 As mentioned, Gameplay Abilities and Gameplay Effects are the core of these GameItems. To integrate these features more deeply, HorizonAbility extends several core classes of the GAS Plugin, such as providing more convenient AttributeSet initialization and manipulation, additional GameplayEffect initialization methods, and a variety of implementations for GameplayAbilityTargetActor. It also offers more callbacks for customization and integration with EnhancedInput.
 
@@ -32,7 +32,7 @@ GridBased: Each ItemInstance occupies multiple slots.
 
 Note: 
 
-main branch may be unstable since it is in development, please switch to tags, for example: editor/5.2.0.1
+main branch may be unstable since it is in development, please switch to tags, for example: editor/5.8.0.1
 
 
 How to Run Demo Project before purchase:(Only for Win64 editor build, no source code)
@@ -43,7 +43,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 
 ----------------------------------------------
                HorizonRPGDemo
-                 5.3.0
+                 5.8.0
           	dorgonman@hotmail.com
 ----------------------------------------------
    
@@ -51,7 +51,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 System Requirements
 -----------------------
 
-Supported UnrealEngine version: 5.3-5.4
+Supported UnrealEngine version: 5.3-5.8
  
 
 -----------------------
