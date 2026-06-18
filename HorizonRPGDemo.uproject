@@ -41,6 +41,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "Fab",
+			"Enabled": false
+		},
+		{
 			"Name": "GameFeatures",
 			"Enabled": true
 		},
