@@ -4,7 +4,7 @@
 #include "HorizonRPGDemoLibrary.h"
 
 // StructUtils
-#include "InstancedStruct.h"
+#include "StructUtils/InstancedStruct.h"
 
 // CoreUObject
 #include "Misc/PackageName.h"

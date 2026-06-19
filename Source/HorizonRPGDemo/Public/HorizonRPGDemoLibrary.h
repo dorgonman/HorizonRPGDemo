@@ -9,7 +9,7 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 
 // StructUtils
-#include "InstancedStruct.h"
+#include "StructUtils/InstancedStruct.h"
 
 // HorizonRPGDemo
 #include "HorizonRPGDemoType.h"
