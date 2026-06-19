@@ -1,0 +1,30 @@
+{
+  "title": "HorizonRPGDemoTest Test Report",
+  "summary": "HorizonRPGDemoTest Test Report",
+  "stats": [
+    [
+      "Total tests",
+      "18"
+    ],
+    [
+      "Passed",
+      "15"
+    ],
+    [
+      "Warnings",
+      "3"
+    ],
+    [
+      "Failed",
+      "0"
+    ],
+    [
+      "Not run",
+      "0"
+    ],
+    [
+      "Duration (s)",
+      "2.767"
+    ]
+  ]
+}

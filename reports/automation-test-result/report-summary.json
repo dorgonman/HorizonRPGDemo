@@ -1,0 +1,16 @@
+{
+    "projectName": "HorizonRPGDemo",
+    "targetId": "Win64-Standalone",
+    "configuration": "Development",
+    "uatExitCode": 0,
+    "canonicalReportDir": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport",
+    "ueAutomationJUnitXml": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport/ue-automation-junit.xml",
+    "testsXml": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport/tests.xml",
+    "standaloneTestReportTar": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport/StandaloneTestReport.tar",
+    "publicStandaloneTestReportTar": "Build/HorizonRPGDemo-Win64-main-220-Development-StandaloneTestReport.tar",
+    "rawReportRoot": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport",
+    "rawResultDir": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport/Result",
+    "rawJUnitXml": "Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/StandaloneTestReport/Result/junit-report.xml",
+    "junitGenerated": true,
+    "compatibilityJUnitGenerated": true
+}

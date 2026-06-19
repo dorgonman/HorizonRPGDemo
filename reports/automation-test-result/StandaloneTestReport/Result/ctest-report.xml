@@ -1,0 +1,569 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Site BuildName="Windows" BuildStamp="0001.01.01-00.00.00" Generator="UE4_Automation_System" CompilerName="" CompilerVersion="" OSName="Windows" Hostname="PC-TiffanyHo" OSRelease="10" OSVersion="10.0.19045" OSPlatform="Windows" Is64Bits="1" VendorString="Intel64 Family 6 Model 158 Stepping 9, GenuineIntel" VendorID="Intel64 Family 6 Model 158 Stepping 9, GenuineIntel" FamilyID="" ModelID="" ProcessorCacheSize="" NumberOfLogicalCPU="8" NumberOfPhysicalCPU="" TotalVirtualMemory="" TotalPhysicalMemory="" LogicalProcessorsPerPhysical="" ProcessorClockFrequency="">
+  <Testing>
+    <StartDateTime>0001.01.01-00.00.00</StartDateTime>
+    <StartTestTime>0</StartTestTime>
+    <EndDateTime>0001.01.01-00.00.00</EndDateTime>
+    <EndTestTime>0</EndTestTime>
+    <ElapsedMinutes>0.00</ElapsedMinutes>
+    <TestList>
+      <Test>Plugin.HorizonRPG.EquipItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check EquipItem and Save/Load</Test>
+      <Test>Plugin.HorizonRPG.GameItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main./Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DTC_GameItem.DTC_GameItemCheck GetGameItemDefinitions</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check CanRotate returns true for multi-slot item, false for single-slot</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check FindFreeInventorySlotsDataList</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate fails cleanly when target slots are occupied, slots unchanged</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)</Test>
+      <Test>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate with RotateRight on non-square item round-trips</Test>
+      <Test>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem 1</Test>
+      <Test>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem More than available slot</Test>
+      <Test>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = false</Test>
+      <Test>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = true</Test>
+      <Test>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check Item(HealingPotion01) Stack and slot Operation</Test>
+      <Test>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check AccumulateGameItemGEAttributeDiff</Test>
+      <Test>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check Apply GAS Damage And UsePotion Item</Test>
+      <Test>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check EquipItem and bAllowRemoveEquipped</Test>
+    </TestList>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.EquipItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check EquipItem and Save/Load</Name>
+      <Path>Check EquipItem and Save/Load</Path>
+      <FullName>Plugin.HorizonRPG.EquipItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check EquipItem and Save/Load</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>1.7210566997528076</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>12</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Warning] LogAbilitySystem: Attempted to remove tag: Character.Player from tag count container, but it is not explicitly in the container! | Context: log
+[Warning] LogDataRegistry: ApplyPreregisterMap failed to register /HorizonRPGDemoDLC01/DT_Item_DLC01.DT_Item_DLC01 with DR_GameItem, there needs to be a meta source that handles registered assets with matching data | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Magic/StaffOfAncient/GE/GE_WeaponItem_Magic_StaffOfAncient.Default__GE_WeaponItem_Magic_StaffOfAncient_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Magic/StaffOfAncient/GE/GE_WeaponItem_Magic_StaffOfAncient.Default__GE_WeaponItem_Magic_StaffOfAncient_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Bow/LongBow/GE/GE_WeaponItem_Bow_LongBow.Default__GE_WeaponItem_Bow_LongBow_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Bow/LongBow/GE/GE_WeaponItem_Bow_LongBow.Default__GE_WeaponItem_Bow_LongBow_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute. | Context: log</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>1.7210566997528076</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.GameItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main./Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DTC_GameItem.DTC_GameItemCheck GetGameItemDefinitions</Name>
+      <Path>DTC_GameItemCheck GetGameItemDefinitions</Path>
+      <FullName>Plugin.HorizonRPG.GameItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main./Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DTC_GameItem.DTC_GameItemCheck GetGameItemDefinitions</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0576791986823082</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0576791986823082</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Name>
+      <Path>Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.14160029590129852</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>4</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Backpack/SmallBackpack/GE/GE_EquipItem_Misc_SmallBackpack.Default__GE_EquipItem_Misc_SmallBackpack_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Backpack/SmallBackpack/GE/GE_EquipItem_Misc_SmallBackpack.Default__GE_EquipItem_Misc_SmallBackpack_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.14160029590129852</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Name>
+      <Path>Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.05491400137543678</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.05491400137543678</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check CanRotate returns true for multi-slot item, false for single-slot</Name>
+      <Path>Check CanRotate returns true for multi-slot item, false for single-slot</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check CanRotate returns true for multi-slot item, false for single-slot</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.0419946014881134</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.0419946014881134</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check FindFreeInventorySlotsDataList</Name>
+      <Path>Check FindFreeInventorySlotsDataList</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check FindFreeInventorySlotsDataList</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.04111050069332123</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.04111050069332123</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate fails cleanly when target slots are occupied, slots unchanged</Name>
+      <Path>Check TryRotate fails cleanly when target slots are occupied, slots unchanged</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate fails cleanly when target slots are occupied, slots unchanged</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.10344789922237396</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.10344789922237396</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps</Name>
+      <Path>Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.17543449997901917</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.17543449997901917</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)</Name>
+      <Path>Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.024644996970891953</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.024644996970891953</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate with RotateRight on non-square item round-trips</Name>
+      <Path>Check TryRotate with RotateRight on non-square item round-trips</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate with RotateRight on non-square item round-trips</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.03347780182957649</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.03347780182957649</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem 1</Name>
+      <Path>Check AddItem 1</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem 1</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.07292839884757996</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.07292839884757996</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem More than available slot</Name>
+      <Path>Check AddItem More than available slot</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem More than available slot</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.02709680050611496</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.02709680050611496</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = false</Name>
+      <Path>Check AddItem to slot, bInPreferExistSlot = false</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = false</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.04172219708561897</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.04172219708561897</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = true</Name>
+      <Path>Check AddItem to slot, bInPreferExistSlot = true</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = true</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.032158900052309036</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.032158900052309036</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check Item(HealingPotion01) Stack and slot Operation</Name>
+      <Path>Check Item(HealingPotion01) Stack and slot Operation</Path>
+      <FullName>Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check Item(HealingPotion01) Stack and slot Operation</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.06550620496273041</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.06550620496273041</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check AccumulateGameItemGEAttributeDiff</Name>
+      <Path>Check AccumulateGameItemGEAttributeDiff</Path>
+      <FullName>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check AccumulateGameItemGEAttributeDiff</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.05643000081181526</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.05643000081181526</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check Apply GAS Damage And UsePotion Item</Name>
+      <Path>Check Apply GAS Damage And UsePotion Item</Path>
+      <FullName>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check Apply GAS Damage And UsePotion Item</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.018541600555181503</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value />
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.018541600555181503</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+    <Test Status="passed">
+      <Name>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check EquipItem and bAllowRemoveEquipped</Name>
+      <Path>Check EquipItem and bAllowRemoveEquipped</Path>
+      <FullName>Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check EquipItem and bAllowRemoveEquipped</FullName>
+      <Results>
+        <NamedMeasurement type="numeric/double" name="Execution Time">
+          <Value>0.057134099304676056</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="text/string" name="Completion Status">
+          <Value>passed</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Warnings">
+          <Value>4</Value>
+        </NamedMeasurement>
+        <NamedMeasurement type="numeric/int" name="Errors">
+          <Value>0</Value>
+        </NamedMeasurement>
+        <Measurement>
+          <Value>[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log
+[Warning] LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute. | Context: log</Value>
+        </Measurement>
+      </Results>
+      <Labels />
+      <Status>passed</Status>
+      <CompletionStatus>passed</CompletionStatus>
+      <ExecutionTime>0.057134099304676056</ExecutionTime>
+      <Command>Unreal Automation</Command>
+      <StartTime>2026-06-18T09:42:21Z</StartTime>
+      <EndTime>2026-06-18T09:42:21Z</EndTime>
+    </Test>
+  </Testing>
+</Site>

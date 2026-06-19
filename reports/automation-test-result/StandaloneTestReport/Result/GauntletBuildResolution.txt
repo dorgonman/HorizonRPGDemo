@@ -1,0 +1,29 @@
+gauntletBuildResolutionVersion=1
+timestamp=2026-06-18 17:41:15
+hostMachine=PC-TiffanyHo
+requestedBuildArg=-build=local
+normalizedBuildArg=-build=E:\EpicGames\Installed\UE_5.7\HorizonRPGDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
+normalizedBuildPath=E:\EpicGames\Installed\UE_5.7\HorizonRPGDemo\Intermediate\BuildUpstreamInput\GauntletBuildRoot
+selectedStandaloneBuildRoot=E:\EpicGames\Installed\UE_5.7/HorizonRPGDemo/Intermediate/BuildArtifacts/BuildPackage/Win64/main/0.1.0.220/Development/Standalone
+adapterRoot=E:\EpicGames\Installed\UE_5.7/HorizonRPGDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot
+adapterLink=E:\EpicGames\Installed\UE_5.7/HorizonRPGDemo/Intermediate/BuildUpstreamInput/GauntletBuildRoot/Windows
+adapterResolvedTarget=E:\EpicGames\Installed\UE_5.7\HorizonRPGDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\0.1.0.220\Development\Standalone
+targetPlatform=Win64
+configuration=Development
+buildKind=Standalone
+targetType=Game
+testTopology=GameStandalone
+editorPlatform=<disabled>
+clientPlatform=Win64
+serverPlatform=<disabled>
+artifactName=HorizonRPGDemoTest_Win64_Development_standalone-client0
+reportRoot=E:\EpicGames\Installed\UE_5.7\HorizonRPGDemo\Intermediate\BuildArtifacts\BuildPackage\Win64\main\0.1.0.220\Development\StandaloneTestReport
+testResultReportDirectory=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Intermediate\BuildGauntletTestReports\HorizonRPGDemoTest_Win64_Development_standalone-client0\AutomationReport
+qaRawLogDirectory=C:\Mount\s\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Intermediate\BuildGauntletTestReports
+notes=Device assignment/install target is resolved by Gauntlet runtime per platform and device pool.
+hostOsCaption=Microsoft Windows 10 ±M·~ª©
+hostOsVersion=10.0.19045
+hostMemoryGiB=31.96
+hostCpuName=Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz
+hostCpuLogicalCores=8
+hostGpuNames=NVIDIA GeForce RTX 3070

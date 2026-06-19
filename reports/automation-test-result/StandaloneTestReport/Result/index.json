@@ -1,0 +1,522 @@
+{
+	"devices": [
+		{
+			"deviceName": "redacted-device",
+			"instance": "redacted-instance",
+			"instanceName": "redacted-instance",
+			"platform": "Windows",
+			"oSVersion": "Windows (redacted)",
+			"model": "redacted-model",
+			"gPU": "redacted-gpu",
+			"cPUModel": "redacted-cpu",
+			"rAMInGB": "redacted",
+			"renderMode": "D3D12_SM5",
+			"rHI": "D3D12 (SM5)",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.06.18-09.41.49",
+	"succeeded": 15,
+	"succeededWithWarnings": 3,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 2.766879081726074,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "[redacted-path]",
+	"tests": [
+		{
+			"testDisplayName": "Check EquipItem and Save/Load",
+			"fullTestPath": "Plugin.HorizonRPG.EquipItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check EquipItem and Save/Load",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 1.7210566997528076,
+			"dateTime": "2026.06.18-09.41.43",
+			"entries": [
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: Attempted to remove tag: Character.Player from tag count container, but it is not explicitly in the container!",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.44"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogDataRegistry: ApplyPreregisterMap failed to register /HorizonRPGDemoDLC01/DT_Item_DLC01.DT_Item_DLC01 with DR_GameItem, there needs to be a meta source that handles registered assets with matching data",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.44"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Magic/StaffOfAncient/GE/GE_WeaponItem_Magic_StaffOfAncient.Default__GE_WeaponItem_Magic_StaffOfAncient_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Magic/StaffOfAncient/GE/GE_WeaponItem_Magic_StaffOfAncient.Default__GE_WeaponItem_Magic_StaffOfAncient_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Bow/LongBow/GE/GE_WeaponItem_Bow_LongBow.Default__GE_WeaponItem_Bow_LongBow_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Bow/LongBow/GE/GE_WeaponItem_Bow_LongBow.Default__GE_WeaponItem_Bow_LongBow_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/DragonSword/GE/GE_WeaponItem_Melee_DragonSword.Default__GE_WeaponItem_Melee_DragonSword_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.45"
+				}
+			],
+			"warnings": 12,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DTC_GameItemCheck GetGameItemDefinitions",
+			"fullTestPath": "Plugin.HorizonRPG.GameItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main./Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DTC_GameItem.DTC_GameItemCheck GetGameItemDefinitions",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.0576791986823082,
+			"dateTime": "2026.06.18-09.41.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Backpack_Small), bInPreferExistSlot = false, bAllowToFillSlotStack = false",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.14160029590129852,
+			"dateTime": "2026.06.18-09.41.46",
+			"entries": [
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Backpack/SmallBackpack/GE/GE_EquipItem_Misc_SmallBackpack.Default__GE_EquipItem_Misc_SmallBackpack_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.46"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.46"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Backpack/SmallBackpack/GE/GE_EquipItem_Misc_SmallBackpack.Default__GE_EquipItem_Misc_SmallBackpack_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.46"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.46"
+				}
+			],
+			"warnings": 4,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem(Magic_StaffOfAncient), bInPreferExistSlot = false, bAllowToFillSlotStack = false",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.05491400137543678,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check CanRotate returns true for multi-slot item, false for single-slot",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check CanRotate returns true for multi-slot item, false for single-slot",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.0419946014881134,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check FindFreeInventorySlotsDataList",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check FindFreeInventorySlotsDataList",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.04111050069332123,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check TryRotate fails cleanly when target slots are occupied, slots unchanged",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate fails cleanly when target slots are occupied, slots unchanged",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.10344789922237396,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on non-square item (Blade_BlackKnight Rect2x3) succeeds, footprint swaps",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.17543449997901917,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate on square item (Backpack_Small 2x2) returns true with empty OutNewSlotIDs (no-op)",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.024644996970891953,
+			"dateTime": "2026.06.18-09.41.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check TryRotate with RotateRight on non-square item round-trips",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.GridBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check TryRotate with RotateRight on non-square item round-trips",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.03347780182957649,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem 1",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem 1",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.07292839884757996,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem More than available slot",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem More than available slot",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.02709680050611496,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem to slot, bInPreferExistSlot = false",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = false",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.04172219708561897,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AddItem to slot, bInPreferExistSlot = true",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check AddItem to slot, bInPreferExistSlot = true",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.032158900052309036,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check Item(HealingPotion01) Stack and slot Operation",
+			"fullTestPath": "Plugin.HorizonRPG.Inventory.SlotBased./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.Check Item(HealingPotion01) Stack and slot Operation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.06550620496273041,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check AccumulateGameItemGEAttributeDiff",
+			"fullTestPath": "Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check AccumulateGameItemGEAttributeDiff",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.05643000081181526,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check Apply GAS Damage And UsePotion Item",
+			"fullTestPath": "Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check Apply GAS Damage And UsePotion Item",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.018541600555181503,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Check EquipItem and bAllowRemoveEquipped",
+			"fullTestPath": "Plugin.HorizonRPG.UseCase./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.SlotBased_InventoryManager Test.Check EquipItem and bAllowRemoveEquipped",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"64216D0443CB8892975FD4ACBD3FF072"
+			],
+			"duration": 0.057134099304676056,
+			"dateTime": "2026.06.18-09.41.48",
+			"entries": [
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.48"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.48"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.48"
+				},
+				{
+					"event": {
+						"type": "Warning",
+						"message": "LogAbilitySystem: /Game/_HorizonRPGDemo/_Subsystem/GameItem/_Equip/Weapon/Melee/BlackKnight/GE/GE_WeaponItem_Melee_BlackKnight.Default__GE_WeaponItem_Melee_BlackKnight_C has a null modifier attribute.",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.06.18-09.41.48"
+				}
+			],
+			"warnings": 4,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

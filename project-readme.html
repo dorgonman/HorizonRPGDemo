@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><title>project-readme</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM Plex Mono&amp;family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;display=swap"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:title" content="project-readme"/><meta property="og:description" content="Marketplace public feed: nuget.org Introduction: HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for ..."/><meta property="og:image" content="https://dorgonman.github.io/HorizonUIPluginDemo/static/og-image.png"/><meta property="og:width" content="1200"/><meta property="og:height" content="675"/><link rel="icon" href="./static/icon.png"/><meta name="description" content="Marketplace public feed: nuget.org Introduction: HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for ..."/><meta name="generator" content="Quartz"/><link href="./index.css" rel="stylesheet" type="text/css" spa-preserve/><script src="./prescript.js" type="application/javascript" spa-preserve></script><script type="application/javascript" spa-preserve>const fetchData = fetch("./static/contentIndex.json").then(data => data.json())</script></head><body data-slug="project-readme"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href=".">HorizonUIPluginDemo Release</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button" id="search-button"><p>Search</p><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg></button><div id="search-container"><div id="search-space"><input autocomplete="off" id="search-bar" name="search" type="text" aria-label="Search for something" placeholder="Search for something"/><div id="search-layout" data-preview="true"></div></div></div></div><button class="darkmode" id="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer desktop-only"><button type="button" id="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-tree="[]" aria-controls="explorer-content" aria-expanded="false"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-content"><ul class="overflow" id="explorer-ul"><li><div class="folder-outer open"><ul style="padding-left:0;" class="content" data-folderul><li><div class="folder-outer "><ul style="padding-left:0;" class="content" data-folderul></ul></div></li><li><a href="./testing" data-for="testing">Automation Test Results</a></li><li><a href="./coverage" data-for="coverage">Coverage Summary</a></li><li><a href="./project-readme" data-for="project-readme">project-readme</a></li><li><a href="./readme" data-for="readme">readme</a></li></ul></div></li><li id="explorer-end"></li></ul></div></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="./">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>project-readme</a></div></nav><h1 class="article-title">project-readme</h1><p show-comma="true" class="content-meta"><span>Jun 19, 2026</span><span>7 min read</span></p></div></div><article class="popover-hint"><p><a href="https://www.unrealengine.com/marketplace/en-US/product/horizon-rpg" class="external">Marketplace<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<p><a href="https://dev.azure.com/hsgame/UEHorizonPlugin/_build/latest?definitionId=54&amp;repoName=HorizonRPGDemo&amp;branchName=main" class="external"><img src="https://dev.azure.com/hsgame/UEHorizonPlugin/_apis/build/status/HorizonRPGDemo-Shipping-CI?repoName=HorizonRPGDemo&amp;branchName=main" alt="Build Status"/><svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<p>public feed: nuget.org</p>
+<p><a href="https://www.nuget.org/packages/HorizonRPGDemo/" class="external"><img src="https://img.shields.io/nuget/v/HorizonRPGDemo.svg" alt="nuget.org package in feed in "/><svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<p>Introduction:</p>
+<p>HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for RPG development. At the core of this plugin are the Item System (HorizonGameItem), Ability System (HorizonAbility), and Inventory System (HorizonInventory). The interaction and customization with Unreal’s GameplayFramework are central to the entire architectural design.</p>
+<p>Within this plugin, all items are collectively referred to as GameItems. Each GameItem can trigger effects defined on the item itself through the UseItem function. These effects are managed by deeply integrating the engine’s built-in <a href="https://docs.unrealengine.com/5.8/en-US/gameplay-ability-system-for-unreal-engine/" class="external">GAS Plugin<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> with DataTable mechanisms. For example, equipping a certain weapon allows our character to use related skills (GameplayAbility) and increase corresponding attack power (GameplayEffect); using a HealthPotion replenishes lost HP (GameplayEffect).</p>
+<p>As mentioned, Gameplay Abilities and Gameplay Effects are the core of these GameItems. To integrate these features more deeply, HorizonAbility extends several core classes of the GAS Plugin, such as providing more convenient AttributeSet initialization and manipulation, additional GameplayEffect initialization methods, and a variety of implementations for GameplayAbilityTargetActor. It also offers more callbacks for customization and integration with EnhancedInput.</p>
+<p>The following images illustrate the definition methods:</p>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_GameItem_GAS.png" alt="GameItemDataTable"/></p>
+<p>The Inventory System (HorizonInventory) is another highlight of this Plugin, In addition to the game item related definitions, how to manage the storage of ItemInstance is also another key point.</p>
+<p>Currently, this Plugin provides the following management methods:</p>
+<p>SlotBased: Each ItemInstance occupies one slot (Slot).
+<img src="./ScreenShot/HorizonRPG_Screenshot_Inventory_SlotBased.png" alt="SlotBasedInventory"/></p>
+<p>GridBased: Each ItemInstance occupies multiple slots.
+<img src="./ScreenShot/HorizonRPG_Screenshot_Inventory_GridBased.png" alt="GridBasedInventory"/></p>
+<p>Note:</p>
+<p>main branch may be unstable since it is in development, please switch to tags, for example: editor/5.8.0.1</p>
+<p>How to Run Demo Project before purchase:(Only for Win64 editor build, no source code)</p>
+<ol>
+<li>Double click install_game_package_from_nuget_org.cmd or install_game_package_from_nuget_org.sh, and check if UnrealEditor-*.dll are installed to Binaries\Win64 and Plugins\HorizonRPG\Binaries\Win64\</li>
+<li>Double click HorizonRPGDemo.uproject</li>
+</ol>
+<hr/>
+<pre><code>           HorizonRPGDemo
+             5.8.0
+      	dorgonman@hotmail.com
+</code></pre>
+<hr/>
+<hr/>
+<h2 id="system-requirements">System Requirements<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#system-requirements" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Supported UnrealEngine version: 5.3-5.8</p>
+<hr/>
+<h2 id="installation-guide">Installation Guide<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#installation-guide" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>If you want to use plugins in C++, you should add associated module to your project’s
+YOUR_PROJECT.Build.cs:
+PublicDependencyModuleNames.AddRange(new string[] {
+“HorizonAbility”,
+“HorizonAnimation”,
+“HorizonEquipItem”,
+“HorizonGameItem”,
+“HorizonInventory”,
+“HorizonRPG” ,
+“HorizonRPGBase”,
+});</p>
+<hr/>
+<h2 id="user-guide-introduction-horizonrpg-module">User Guide Introduction: HorizonRPG Module<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#user-guide-introduction-horizonrpg-module" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>In the Plugin, several modules are included:</p>
+<ol>
+<li>
+<p>HorizonAbility: This module extends the usability of the Game Ability System (GAS) and integrates with EnhancedInput. It provides enhancements for skill systems.</p>
+</li>
+<li>
+<p>HorizonGameItem: Designed to define each game item and how it interacts with the skill system. It offers solutions for inserting customized data based on project requirements.</p>
+</li>
+<li>
+<p>HorizonInventory: Focused on managing game items within the inventory system, including adding, deleting, and using items.</p>
+</li>
+<li>
+<p>HorizonEquipItem: An extension of the item system, this module is responsible for maintaining equipment states, triggering the skill system, and providing relevant callbacks for gameplay.</p>
+</li>
+<li>
+<p>HorizonAnimation: Facilitates user-designed animation features, such as selecting appropriate animations when equipping or unequipping items.</p>
+</li>
+<li>
+<p>HorizonRPG: As the main module of the plugin, it aims to provide integration and convenience features.</p>
+</li>
+<li>
+<p>HorizonRPGBase: Positioned at the top level of all modules, this module oversees the entire plugin architecture. It offers common functionality needed by all modules to assist in their integration.</p>
+</li>
+</ol>
+<p>The dependency relationships among these modules are illustrated in the diagram below:</p>
+<p><img src="./Document/Plantuml/HorizonRPG_ModuleDependency.png" alt="ModuleDependency"/></p>
+<hr/>
+<h2 id="user-guide-introduction-horizonrpggameframework">User Guide Introduction: HorizonRPG/GameFramework<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#user-guide-introduction-horizonrpggameframework" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Class Implemented in Plugins/HorizonRPG/Source/HorizonRPG/GameFramework, includes HorizonGameMode, HorizonRPGCharacter, HorizonRPGPawn, and HorizonRPGPlayerState,  these classes primarily serve to demonstrate how to integrate the various functionalities provided by the Plugin. They are not recommended for direct use in individual projects, as they are closely tied to game logic, and most game projects will require their own custom-designed versions. However, as a QuickStart template, these classes can still assist users in incorporating related features. For instance, HorizonRPGCharacter, in conjunction with HorizonRPGAttributeSet, showcases how to integrate the Ability system and implements common Callbacks for various performances. Below are some screenshots of the callbacks:</p>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_HorizonRPGCharacter_AttributeSetCallback.png" alt="AttributeSetCallback"/></p>
+<p>HorizonRPGCharacter also integrates the equipment system, demonstrating how to play corresponding animations when equipping and unequipping Equippable GameItem, and how to attach a GameItemActor to a predefined SkeletalMesh Socket for the equipment.</p>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_EquipItemManager_Animation.png" alt="EquipItemManagerAnimation"/></p>
+<hr/>
+<h2 id="user-guide-abilitysystem-initialize-attributeset-for-abilitysystem">User Guide AbilitySystem: Initialize AttributeSet for AbilitySystem<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#user-guide-abilitysystem-initialize-attributeset-for-abilitysystem" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>The HorizonAbilitySystemComponent implements several methods for initializing AttributeSets: MetaDataTable, CurveTable, and GameplayEffect.</p>
+<p>To check the initialized values at the start of the game, enter the following command in the Console Command:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>ShowDebug AbilitySystem</span></span></code></pre></figure>
+<ul>
+<li>MetaDataTable: Initialization of GameplayAttributeData through HorizonAbilitySystemComponent<span>→</span>InitAttributeSet_MetaDataTables is one of the built-in methods of the GAS Plugin. However, this approach is not highly recommended by the official documentation. This implementation is primarily for reference and testing purposes.</li>
+</ul>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_GAS_Init_MetaDataTable.png" alt="GASInit_MetaDataTable"/></p>
+<ul>
+<li>CurveTable: Initialization of GameplayAttributeData is performed through a globally set CurveTable, located in ProjectSettings<span>→</span>Horizon<span>→</span>Ability<span>→</span>GlobalAttributeSetDefaultsTableNames.</li>
+</ul>
+<p>CurveTables are generated by importing from an external CSV file. This demo project provides an example for initializing HorizonRPGAttributeSet, found at [RawData/Designer/GameplayAbility/Excel/CT_Character_InitAttributeSet.csv]
+(<a href="https://github.com/dorgonman/HorizonRPGDemo/blob/main/RawData/Designer/GameplayAbility/Excel/CT_Character_InitAttributeSet.csv" class="external">https://github.com/dorgonman/HorizonRPGDemo/blob/main/RawData/Designer/GameplayAbility/Excel/CT_Character_InitAttributeSet.csv<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a>).</p>
+<p>The first column is RowName followed by character levels. The format of RowName is {CharacterBlueprintName}.{AttributeSetName}.{AttributeDataName}. For example, the following two rows are defined:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">RowName</th><th style="text-align:right;">1</th><th style="text-align:right;">2</th><th style="text-align:right;">3</th><th style="text-align:right;">5</th><th style="text-align:right;">10</th></tr></thead><tbody><tr><td style="text-align:left;">Default.HorizonRPGAttributeSet.MaxHealth</td><td style="text-align:right;">100</td><td style="text-align:right;">200</td><td style="text-align:right;">300</td><td style="text-align:right;">500</td><td style="text-align:right;">1000</td></tr><tr><td style="text-align:left;">BP_QuickStartCharacter.HorizonRPGAttributeSet.MaxHealth</td><td style="text-align:right;">10</td><td style="text-align:right;">20</td><td style="text-align:right;">30</td><td style="text-align:right;">50</td><td style="text-align:right;">100</td></tr></tbody></table></div>
+<p>When initializing AttributeSet for the BP_QuickStartCharacter, if the character’s level is 1, its MaxHealth will first be set to 100 from Default, then adjusted to 10. If the level is 4, since the table does not define it, the values for levels 3 and 5 will be used for Curve Interpolation, resulting in a final value of 40. For levels 6-9, Curve Interpolation values will be used, as the table does not define them. This part of the implementation is carried out by HorizonAbilityAttributeSetInitter. Curve Interpolation can be Constant, Linear, or Cubic, selectable upon CSV import.</p>
+<ul>
+<li>GameplayEffect: Initialization of GameplayAttributeData is conducted through HorizonAbilitySystemComponent<span>→</span>InitAttributeSet_EffectDatas and InitAttributeSet_EffectList. The former allows us to statically specify the level of the GameEffect, while the latter dynamically uses the character’s level. For example, we initialize the Override_MaxMana GameEffect at level 3, and Override_MaxHealth grows with the character’s level. This level-dependent value curve can be achieved by referencing a CurveTable when designing the GameEffect. For instance, at level 3, our MaxMana will be set to 450.</li>
+</ul>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_GAS_Init_GameplayEffectWithCurveTableRef.png" alt="GameplayEffectWithCurveTableRef"/></p>
+<p>In summary, using GameplayEffect in conjunction with a reference CurveTable offers the highest flexibility among all methods, as it fully utilizes all the features of GameEffect when initialize AttributeSet. However, depending on the project’s circumstances, such as having a large number of characters, it might be easier to manage by simply using a CurveTable to spread all characters across a single Excel sheet, allowing the system to automatically find the required initialization values based on the character name and current level.</p>
+<hr/>
+<h2 id="user-guide-abilitysystem-managing-startup-abilities-and-effects">User Guide AbilitySystem: Managing Startup Abilities and Effects<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#user-guide-abilitysystem-managing-startup-abilities-and-effects" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>The HorizonAbilitySystemComponent provides two essential features: StartupAbility and StartupEffect. These features are applied at appropriate times after character spawed and are cleared upon character death. They are particularly useful for creating innate abilities and effects that characters possess from the start. Examples include skills like jumping or dodging (GameAbility) and automatic health regeneration over time (GameEffect).</p>
+<ol>
+<li>
+<p>StartupAbility:</p>
+<ul>
+<li>
+<p>StartupAbilityDatas: This invokes GiveAbility for abilities that are assigned at specific predefined levels.</p>
+</li>
+<li>
+<p>StartupAbilityList: This triggers GiveAbility by considering the character’s current level.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>StartupEffect:</p>
+<ul>
+<li>
+<p>StartupEffectDatas: This calls ApplyGameplayEffect for effects that are designated at certain predefined levels.</p>
+</li>
+<li>
+<p>StartupEffectList: This executes ApplyGameplayEffect by taking into account the character’s current level.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p><img src="./ScreenShot/HorizonRPG_Screenshot_StartupAbilityAndEffect.png" alt="GAS_StartupAbilityAndEffect"/></p>
+<p>Additionally, if your game incorporates a leveling system, you can invoke relevant operations during level-ups or level-downs. For example, when a character levels up, you can clear and reapply relevant abilities and effects, ensuring the character applied with GA and GE with Current CharacterLevel.  This implementation can be added to the character class itself, similar to the approach demonstrated in HorizonRPGCharacter:</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>void AHorizonRPGCharacter::DoLevelUpAction(const FHorizonAbilityEffectModCallbackData&amp; InCallbackData, int32 InOldLevel, int32 InNewLevel)</span></span>
+<span data-line><span>{</span></span>
+<span data-line><span>	ensure(InCallbackData.Target == this);</span></span>
+<span data-line><span>	if (InCallbackData.Target == this)</span></span>
+<span data-line><span>	{</span></span>
+<span data-line><span>		ClearStartupAbility();</span></span>
+<span data-line><span>		ApplyStartupAbility();</span></span>
+<span data-line> </span>
+<span data-line><span>		ClearStartupEffect();</span></span>
+<span data-line><span>		ApplyStartupEffect();</span></span>
+<span data-line><span>		BP_DoLevelUpAction(InCallbackData, InOldLevel, InNewLevel);</span></span>
+<span data-line><span>	}</span></span>
+<span data-line><span>}</span></span></code></pre></figure>
+<hr/>
+<h2 id="user-guide-4-horizonabilitysystemcomponent-and-enhancedinput">User Guide 4: HorizonAbilitySystemComponent and EnhancedInput<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#user-guide-4-horizonabilitysystemcomponent-and-enhancedinput" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div id="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false}"></div><button id="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div id="global-graph-outer"><div id="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" id="toc" class aria-controls="toc-content" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="toc-content" class><ul class="overflow"><li class="depth-0"><a href="#system-requirements" data-for="system-requirements">System Requirements</a></li><li class="depth-0"><a href="#installation-guide" data-for="installation-guide">Installation Guide</a></li><li class="depth-0"><a href="#user-guide-introduction-horizonrpg-module" data-for="user-guide-introduction-horizonrpg-module">User Guide Introduction: HorizonRPG Module</a></li><li class="depth-0"><a href="#user-guide-introduction-horizonrpggameframework" data-for="user-guide-introduction-horizonrpggameframework">User Guide Introduction: HorizonRPG/GameFramework</a></li><li class="depth-0"><a href="#user-guide-abilitysystem-initialize-attributeset-for-abilitysystem" data-for="user-guide-abilitysystem-initialize-attributeset-for-abilitysystem">User Guide AbilitySystem: Initialize AttributeSet for AbilitySystem</a></li><li class="depth-0"><a href="#user-guide-abilitysystem-managing-startup-abilities-and-effects" data-for="user-guide-abilitysystem-managing-startup-abilities-and-effects">User Guide AbilitySystem: Managing Startup Abilities and Effects</a></li><li class="depth-0"><a href="#user-guide-4-horizonabilitysystemcomponent-and-enhancedinput" data-for="user-guide-4-horizonabilitysystemcomponent-and-enhancedinput">User Guide 4: HorizonAbilitySystemComponent and EnhancedInput</a></li></ul></div></div><div class="backlinks"><h3>Backlinks</h3><ul class="overflow"><li><a href="./" class="internal">HorizonUIPluginDemo Technical Release</a></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.4.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script type="application/javascript">function c(){let t=this.parentElement;t.classList.toggle("is-collapsed");let l=t.classList.contains("is-collapsed")?this.scrollHeight:t.scrollHeight;t.style.maxHeight=l+"px";let o=t,e=t.parentElement;for(;e;){if(!e.classList.contains("callout"))return;let n=e.classList.contains("is-collapsed")?e.scrollHeight:e.scrollHeight+o.scrollHeight;e.style.maxHeight=n+"px",o=e,e=e.parentElement}}function i(){let t=document.getElementsByClassName("callout is-collapsible");for(let s of t){let l=s.firstElementChild;if(l){l.addEventListener("click",c),window.addCleanup(()=>l.removeEventListener("click",c));let e=s.classList.contains("is-collapsed")?l.scrollHeight:s.scrollHeight;s.style.maxHeight=e+"px"}}}document.addEventListener("nav",i);window.addEventListener("resize",i);
+</script><script type="module">
+          let mermaidImport = undefined
+          document.addEventListener('nav', async () => {
+            if (document.querySelector("code.mermaid")) {
+              mermaidImport ||= await import('https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.7.0/mermaid.esm.min.mjs')
+              const mermaid = mermaidImport.default
+              const darkMode = document.documentElement.getAttribute('saved-theme') === 'dark'
+              mermaid.initialize({
+                startOnLoad: false,
+                securityLevel: 'loose',
+                theme: darkMode ? 'dark' : 'default'
+              })
+
+              await mermaid.run({
+                querySelector: '.mermaid'
+              })
+            }
+          });
+          </script><script src="./postscript.js" type="module"></script></html>
