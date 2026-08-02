@@ -39,3 +39,5 @@ Saved
 /Plugins/ModuleGeneration
 /_kano/backlog/.cache/
 
+# Kano backlog cache and logs (derived data)
+_kano/backlog/_shared/logs/
