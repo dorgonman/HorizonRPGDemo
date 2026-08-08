@@ -16,7 +16,7 @@ collection = "backlog"
 metric = "cosine"
 
 # Added by kano-backlog admin init (2026-08-01 17:29:34Z, agent=codex)
-[products.HorizonRPG]
+[products.horizon-rpg]
 name = "HorizonRPG"
 prefix = "HRR"
-backlog_root = "_kano/backlog/products/HorizonRPG"
+backlog_root = "C:/Users/dorgo/.agents/skills/kano/_kano/backlog/products/horizon-rpg"
