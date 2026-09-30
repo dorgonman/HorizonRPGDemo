@@ -26,6 +26,18 @@ public class HorizonRPGDemoEditor : ModuleRules
 				"Engine",
 				"GameplayAbilitiesEditor",
 				"GameplayTags",
+				// Scoped Blueprint lifecycle audit/guard authoring; editor-only engine modules.
+				"UnrealEd",
+				"BlueprintGraph",
+				"KismetCompiler",
+				"HorizonGameItem",
+				// Public Demo GAS-backed equipment admission automation.
+				"GameplayAbilities",
+				"HorizonRPGDemo",
+				"HorizonInventory",
+				"HorizonInventorySlotBased",
+				"HorizonInventoryGridBased",
+				"HorizonEquipItem",
 			}
 			);
  		PublicDefinitions.Add("WITH_HORIZONRPGDEMOEDITOR=1");

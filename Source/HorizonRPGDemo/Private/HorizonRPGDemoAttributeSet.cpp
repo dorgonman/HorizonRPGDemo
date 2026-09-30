@@ -247,8 +247,9 @@ void UHorizonRPGDemoAttributeSet::PostAttributeChange(const FGameplayAttribute& 
 
         if (pInventoryManager)
         {
-            // Change SlotSize next tick, in case SlotSize are changed multiple time by multiple equipment in same frame 
-            pInventoryManager->RequestInventorySlotSizeChange(GetInventorySlotSize());
+			// The attribute has already changed. Controlled equipment requests admit
+			// capacity before the effect; other GAS changes are reconciliation only.
+			pInventoryManager->ObserveEffectiveInventorySlotSize(GetInventorySlotSize());
         }
 
     }
