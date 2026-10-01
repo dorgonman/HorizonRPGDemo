@@ -34,8 +34,15 @@ namespace UnrealGame
 		{
 			base.ApplyToConfig(AppConfig, ConfigRole, OtherRoles);
 
-			AppConfig.CommandLine += " -ExecCmds=\"" + ExecCmds + "\" -FORCELOGFLUSH";
-			AppConfig.CommandLine += AdditionalCommandLine;
+			string Additional = AdditionalCommandLine ?? string.Empty;
+			// Build/Base suite routing supplies its selected automation command here.
+			// Add the default only when the launch has no explicit ExecCmds.
+			if (Additional.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0
+				&& AppConfig.CommandLine.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0)
+			{
+				AppConfig.CommandLine += " -ExecCmds=\"" + ExecCmds + "\"";
+			}
+			AppConfig.CommandLine += " -FORCELOGFLUSH " + Additional;
 			
 	
 		}
