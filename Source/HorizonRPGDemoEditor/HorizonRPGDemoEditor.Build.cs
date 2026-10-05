@@ -28,6 +28,8 @@ public class HorizonRPGDemoEditor : ModuleRules
 				"GameplayTags",
 				// Scoped Blueprint lifecycle audit/guard authoring; editor-only engine modules.
 				"UnrealEd",
+				"InputCore",
+				"ApplicationCore",
 				"BlueprintGraph",
 				"KismetCompiler",
 				"HorizonGameItem",
@@ -37,6 +39,10 @@ public class HorizonRPGDemoEditor : ModuleRules
 				"HorizonInventory",
 				"HorizonInventorySlotBased",
 				"HorizonInventoryGridBased",
+				"HorizonInventoryWeightBased",
+				"DataRegistry",
+				"StructUtils",
+				"AssetRegistry",
 				"HorizonEquipItem",
 			}
 			);

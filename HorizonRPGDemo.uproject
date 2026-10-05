@@ -41,6 +41,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "DataRegistry",
+			"Enabled": true
+		},
+		{
 			"Name": "Fab",
 			"Enabled": false
 		},

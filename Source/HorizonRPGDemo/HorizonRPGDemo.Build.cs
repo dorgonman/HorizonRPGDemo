@@ -16,6 +16,7 @@ public class HorizonRPGDemo : ModuleRules
 			"Engine", 
 			"GameplayTags",
 			"InputCore",
+            "DataRegistry",
         });
 		PublicDependencyModuleNames.AddRange(new string[] {
             "HorizonGameItem",
@@ -27,7 +28,8 @@ public class HorizonRPGDemo : ModuleRules
         });
 
         PrivateDependencyModuleNames.AddRange(new string[] {
-            "HorizonEquipItem"
+            "HorizonEquipItem",
+            "HorizonInventoryWeightBased"
         });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsCore", "SlateCore", "Slate", "UMG", "StructUtils" });
@@ -35,7 +37,7 @@ public class HorizonRPGDemo : ModuleRules
 
         if (Target.bBuildEditor)
         {
-            PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperToolSettings" });
+            PrivateDependencyModuleNames.AddRange(new string[] { "DeveloperToolSettings", "UnrealEd", "ApplicationCore" });
         }
 
 

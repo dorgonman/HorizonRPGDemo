@@ -30,6 +30,29 @@ SlotBased: Each ItemInstance occupies one slot (Slot).
 GridBased: Each ItemInstance occupies multiple slots.
 ![GridBasedInventory](./ScreenShot/HorizonRPG_Screenshot_Inventory_GridBased.png)
 
+### Gameplay weight showcase
+
+Open `/Game/_HorizonRPGWeightDemo/Map/L_WeightDemo` and Play. The existing MainMenu startup defaults are retained.
+For a packaged build, launch `HorizonRPGDemo.exe /Game/_HorizonRPGWeightDemo/Map/L_WeightDemo`.
+
+The two panels show real inventories on separate actors, including current, maximum and remaining weight.
+Press **B** to transfer a filled 5.25 kg canvas bag into the target: its total becomes **5.75 / 6 kg**.
+Press **1** to attempt a 1 kg transfer and see `WeightCapacityExceeded` without changing either inventory.
+Press **Q** to transfer 0.25 kg and reach exactly **6 / 6 kg**, with zero remaining capacity.
+The same actions have mouse buttons. Select a row in either inventory and use **Enter / Transfer selected** to
+transfer it to the other inventory; change the amount with the +/- buttons or numpad keys. **R / Reset** reloads the map.
+
+Edit item definitions in `Data/DT_WeightDemoItems` and its saved `Data/DR_WeightDemoItems` registry under
+`/Game/_HorizonRPGWeightDemo`. Item mass and capacity use integral milligrams: **1 kg = 1,000,000 units**.
+The placed actors expose seed quantities, bag contents and budgets. `BP_WeightDemoHUD` exposes presentation defaults;
+`BP_WeightDemoGameMode` selects that HUD. Both weight totals and operation feedback come from the public inventory API.
+
+After compiling the Editor target, generate the five new showcase assets with
+`UnrealEditor-Cmd.exe HorizonRPGDemo.uproject -run=HorizonRPGDemoEditor.HorizonWeightDemoAssets -Apply -unattended -nop4 -NullRHI`.
+The commandlet refuses existing package files; without `-Apply`, it audits the saved assets. Run the audit in a fresh
+process after generation. The authored scenario test is `_Game.HorizonRPG.WeightDemo.AuthoredScenario` and is included
+by the existing full `Build/Script/win64/editor/test.sh` selector. The map and data directory have explicit cook entries.
+
 Note: 
 
 main branch may be unstable since it is in development, please switch to tags, for example: editor/5.8.0.1
