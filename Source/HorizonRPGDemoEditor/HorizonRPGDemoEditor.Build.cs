@@ -32,6 +32,11 @@ public class HorizonRPGDemoEditor : ModuleRules
 				"ApplicationCore",
 				"BlueprintGraph",
 				"KismetCompiler",
+				// Existing Grid widget-tree audit and scoped editor authoring.
+				"UMG",
+				"UMGEditor",
+				"Slate",
+				"SlateCore",
 				"HorizonGameItem",
 				// Public Demo GAS-backed equipment admission automation.
 				"GameplayAbilities",
