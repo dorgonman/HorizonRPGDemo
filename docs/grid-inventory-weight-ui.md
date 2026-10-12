@@ -106,3 +106,140 @@ The saved `BP_Demo_GameState` Warehouse Slot manager now configures the native G
 The original saved factory now creates a 2 kg Grid-compatible potion through public Add. A standalone test moved the same item Warehouse→Grid and Grid→Warehouse with one committed operation each, then restored the initial public projection. A separate nine-case public-operation matrix passed: exact 5 kg fit, overweight and spatial rejection, quantity 1/3 admission difference against a 4 kg baseline, filled-container acceptance and overweight rejection, and right/left public Blade rotation with stable weight. Each case restored its original projection and container graph. This evidence is headless public gameplay behavior, not real mouse input or rendered feedback. The rotation API exposes dirty callbacks without a canonical typed Rotate receipt.
 
 The separate manual Warehouse checklist in the task artifacts prepares seven public setup seeds in a fresh normal-entry world. Its setup is not an acceptance operation; full GUI outcomes, including the filled child subtree, must be observed after real input. Task 0026 still requires the full real-input matrix at two measured viewport/DPI settings, current packaged input smoke, scoped review, and exact final Demo publication/pin readback.
+
+## Passive recording after manual setup
+
+Use the existing `manual-warehouse-current-handoff09.md` normal MainMenu → New Game → RPGDemo_Main flow,
+seven public seeds and full human operation sequence at both measured display settings. This recorder adds
+evidence to that flow; it does not enter the map, send input or run the acceptance operations. Retain the actual
+`MeasuredViewport`, `ViewportUMGScale` and `WindowDPI` records and real screenshots. Requested resolutions alone
+do not prove distinct viewport/DPI settings. Setup and recorder success do not establish GUI acceptance.
+
+Use Root's current recorder-enabled binary/source manifest. Package07 is historical after the recorder source
+change; its executable/pak hashes cannot identify a new ObserverPackage. Root must bind that package's actual
+hashes before packaged operator execution. No new package success or normal-input pass is claimed here.
+
+Add `-HrrGridUIOperatorRecorder` to the existing fresh manual launch alongside `-HrrGridUIManualFixture` and its
+fresh `-HrrGridUIManualRun=<label>`. Keep the handoff's original entry, supported userdir and rendered launch;
+do not add ExecCmds, TestExit, unattended, NullRHI or automated quit. Run the existing console setup command:
+
+```text
+Automation RunTests _Manual.HorizonRPGDemo.GridWeightUI.ManualWarehouseFixture
+```
+
+Require its actual passing result and persisted `setup-result.txt` with all seven verified seeds. Only after
+successful persistence and setup-observer detachment does `StartAfterSetup` retain the passive recorder. There
+is no console start command. Require the separate `operator-session.txt` in that same fresh
+`Saved/Validation/HRR0026/Manual/<label>/` folder, including `SessionBegin` and `InitialCheckpoint` with
+`Complete=1`. Setup receipts are not operator-phase receipts. If setup or recorder admission, completeness or
+persistence fails, retain evidence and stop that run; do not substitute a headless driver or reuse its label.
+
+For each individual action, open the original console, begin a unique case, close the console, perform the real
+control, capture the rendered outcome, release held buttons, then reopen the console for the read-only end:
+
+```text
+Hrr.GridUI.Record begin scalar2-in
+```
+
+Require the command's `accepted=1` and persisted `BeginCase`/`BeforeCheckpoint` with `Complete=1` before acting.
+RIGHT-drag the recorded WarehousePotion2 across the real drag threshold to its fitting empty Grid anchor.
+Record the actual 5 kg footer, amount2 and custody, then:
+
+```text
+Hrr.GridUI.Record end scalar2-in executed observed_5kg_screenshot04
+```
+
+`executed` is only the operator's report that input was attempted. Use `unexecuted` when it was not performed:
+
+```text
+Hrr.GridUI.Record end scalar2-in unexecuted target_not_ready
+```
+
+Never issue both ends. IDs are unique within a session, 1–64 alphanumeric/hyphen/underscore characters; only one
+case can be open. Keep annotations concise, at most 512 characters. An annotation cannot supply a status,
+OperationId or fabricated receipt. Use a new case ID for any separately recorded preparation or later attempt.
+Require `accepted=1`, the persisted matching `EndCase` and its complete `AfterExplicitCheckpoint`. Begin/end
+acceptance requires complete checkpoints and successful current plus cumulative persistence. A failed or
+incomplete checkpoint may persist truthful rows with `accepted=0`; retain them and stop that run.
+
+Bracket every operation in the existing handoff, with a separate begin/end for each direction:
+
+| Case ID | Actual control and existing checkpoint |
+| --- | --- |
+| `scalar2-in`, `scalar2-out` | RIGHT-drag Potion2 into an empty Grid anchor, then back to its empty Slot: 3→5→3 kg. |
+| `p1-in`, `scalar-reject`, `p1-out` | RIGHT-drag Potion1 in, attempt Potion2 at 4 kg, then return Potion1. |
+| `blade-spatial-reject` | RIGHT-drag WarehouseBlade1 to the empty edge where geometry fails while mass fits. |
+| `filled-in`, `filled-out` | RIGHT-drag the same filled CanvasBag into the Grid and back: 3→4.25→3 kg. |
+| `p1-filled-in`, `filled-reject`, `p1-filled-out` | RIGHT-drag Potion1 in, attempt the bag, then return Potion1. |
+| `rotate-right` | Middle-click an occupied GridBlade1 cell, with Right released and no active drag: clockwise. |
+| `rotate-left` | Shift+Middle-click the same occupied item: counterclockwise, restoring its original shape. |
+| `drag-cancel` | Start a real right drag, press Escape while active, release Right; capture cancellation. |
+| `reopen` | Close/reopen through existing controls; capture retained footer, identities, quantities and placements. |
+
+For each table entry, use `Hrr.GridUI.Record begin <case-id>`, the actual described control, and
+`Hrr.GridUI.Record end <case-id> executed [annotation]`; use `unexecuted` instead when no input was attempted.
+Keep the original empty-target, identity, mass, source-quantity, filled-child and screenshot requirements.
+Record any needed normal UI/equipment or drag preparation separately. A plain right-click can drop an item;
+an occupied target can merge stacks. Neither substitutes for the specified empty-anchor drag.
+
+`operator-session.txt` contains escaped `OPERATOR` rows with `Sequence`, `Utc`, `Seconds`, `Frame`, `Case`,
+`Kind`, `Source` and `Payload`, in arrival order. Interpret their evidence precisely:
+
+| Observation | What it establishes |
+| --- | --- |
+| `InventoryCommitDelegate`, `EquipmentCommitDelegate` | Actual raw typed receipt and OperationId. |
+| `ReturnedInventoryResult` | Actual public result from its observing call site, including the focused harness. |
+| `LegacyUseEvent` | The actual legacy domain notification and reported success; it has no OperationId. |
+| `ContainerDirty`, `NetworkProjection` | Notifications only; neither is a canonical operation result. |
+| `BeforeCheckpoint`, `AfterExplicitCheckpoint` | Read-only public state at that time. |
+| `EndCase` | Attestation/counts and public-state comparison; never a canonical outcome. |
+
+Typed rows preserve their raw status/error fields, duplicate IDs and domain fanout in arrival order. Checkpoints
+include roots/children, item identities/amounts/custody/shapes, policies and weight queries. End fields
+`PublicStateComparable`, `PublicStateUnchanged` and `StateObservation` describe that comparison only.
+
+`StateObservation` is `Incomplete`, `UnchangedAtExplicitCheckpoint` or `ObservedStateChange`. Counts of zero and
+unchanged endpoints do not prove rejection, a no-op, rollback or that input was not executed. Preserve an actual
+returned typed rejection if an actual observing call site supplies it. The passive GUI observer does not
+intercept returned rejection results: absent such evidence, retain rendered feedback as text/screenshots and
+mark the typed outcome unobserved. Harness-returned results must not be relabeled as GUI receipts. Timestamp
+proximity and the case window do not prove input causality. Rows retain
+`OperatorInputObservation=UnobservedInput`, `CanonicalOutcome=NotInferred` and `GUIAcceptance=0`, even when the
+operator reports `executed`. An `unexecuted` attestation is distinct from that recorder observation limit.
+Rotation has `TypedRotateReceiptAvailable=0`: compare the actual shape/anchor/quantity/weight and observed dirty
+notifications; never invent a Rotate receipt. Captured UI text has `PaintVerified=0` and
+`TypedFeedbackAvailable=0`; genuine rendering and input still require the operator's separate evidence.
+
+The recorder holds weak references to original roots, seven known items and observed children. Begin/end
+refresh subscriptions. After normal close/reopen or child-scope changes, refresh recorder coverage explicitly:
+
+```text
+Hrr.GridUI.Record rebind
+```
+
+This refreshes observers, not product widget bindings or gameplay state. Newly discovered child coverage logs
+`CoveragePriorToCheckpoint=NotObserved`; no historical child receipts are synthesized. Retain missing/expired
+scope diagnostics rather than declaring custody preservation from shell mass alone. Callbacks capture raw
+receipts/notifications only; full state snapshots occur at explicit checkpoints, not during an operation.
+Require `accepted=1` and a persisted `RebindCheckpoint` with `Complete=1`; otherwise retain evidence and stop.
+
+After the final normal UI close, with no held button or lingering drag, flush and detach the recorder:
+
+```text
+Hrr.GridUI.Record stop
+```
+
+Explicit stop requires `accepted=1`, a persisted `StopCheckpoint` with `Complete=1` and `SessionStop`. It always
+detaches, even if completeness or flushing fails; it does not quit the world or perform gameplay cleanup.
+Actual world cleanup also detaches and flushes, but never queries dying objects. It records
+`StopCheckpointUnavailable|Reason=WorldCleanup|RetainedPriorCaptures=1|DyingObjectsQueried=0` and `SessionStop`
+instead of a new state snapshot. An unfinished case records `InterruptedCase`, not a completed outcome.
+Retain write errors, missing final records or `CaptureBoundExceeded` as incomplete evidence. Close normally and
+preserve the setup file, recorder file, engine log, measured display records, screenshots and operator notes
+for each fresh run.
+
+The focused automated checks are `_Validation.HorizonRPGDemo.GridWeightUI.OperatorRecorder.PublicOperations`
+and `_Validation.HorizonRPGDemo.GridWeightUI.OperatorRecorder.Lifecycle`. They exercise public-operation recording
+and recorder teardown under a `RecorderHarness` boundary with `GUIAcceptance=0`; they do not run the human
+handoff, establish normal GUI input, or replace `_Input` acceptance. Their actual build/runtime results and the
+future ObserverPackage manifest remain Root-owned evidence.

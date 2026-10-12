@@ -32,6 +32,7 @@
 #include "GameFramework/PlayerState.h"
 #include "GenericPlatform/GenericApplication.h"
 #include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
 #include "HorizonEquipItemLibrary.h"
 #include "HorizonEquipItemManagerComponent.h"
 #include "HorizonGameItem.h"
@@ -4186,6 +4187,582 @@ bool FHrr0026WarehousePublicOperationMatrix::RunTest(const FString&)
 
 // Artifact-only append before the existing WITH_DEV_AUTOMATION_TESTS closing guard.
 // Public setup only. No menu/input/transfer/consume/rotation or saved-property assignment.
+// Passive operator-phase evidence for the existing Warehouse test fixture.
+// This entire fragment remains inside WITH_DEV_AUTOMATION_TESTS.
+
+
+namespace HrrManualOperatorRecorder13
+{
+using HrrWarehousePublicOperations08::StructText;
+
+static bool ValidLabel(const FString& Value)
+{
+    if (Value.IsEmpty() || Value.Len() > 64) return false;
+    for (TCHAR Character : Value)
+        if (!FChar::IsAlnum(Character) && Character != TEXT('-') && Character != TEXT('_')) return false;
+    return true;
+}
+
+static FString Escape(FString Value)
+{
+    Value.ReplaceInline(TEXT("\\"), TEXT("\\\\"));
+    Value.ReplaceInline(TEXT("\r"), TEXT("\\r"));
+    Value.ReplaceInline(TEXT("\n"), TEXT("\\n"));
+    Value.ReplaceInline(TEXT("\t"), TEXT("\\t"));
+    Value.ReplaceInline(TEXT("|"), TEXT("\\p"));
+    return Value;
+}
+
+struct FSnapshot
+{
+    FString PublicState;
+    FString UIState;
+    bool bComplete = true;
+    int32 ManagerCount = 0;
+    int32 ItemCount = 0;
+};
+
+struct FCaseObservation
+{
+    FString Id;
+    FSnapshot Before, After;
+    int32 TypedResults = 0;
+    int32 DomainEvents = 0;
+    int32 Notifications = 0;
+    bool bClosed = false;
+};
+
+// Only text/value records and weak object references survive a capture call.
+// No receipt struct containing UObject pointers, manager/item, or widget is retained strongly.
+class FRecorder final
+{
+public:
+    ~FRecorder() { Stop(TEXT("RecorderDestruction")); }
+
+    bool Start(UWorld* InWorld, UHorizonInventoryGridBasedManagerComponent* InGrid,
+        UHorizonInventorySlotBasedManagerComponent* InSlot,
+        const TArray<TWeakObjectPtr<UHorizonInventoryItemInstance>>& InKnownItems, const FString& InOutput,
+        const TCHAR* Phase = TEXT("RecorderHarnessAfterDriverSetup"))
+    {
+        if (bStarted || !IsInGameThread() || !IsValid(InWorld) || !IsValid(InGrid) || !IsValid(InSlot) ||
+            InGrid->GetWorld() != InWorld || InSlot->GetWorld() != InWorld ||
+            !InGrid->IsRegistered() || !InSlot->IsRegistered() || InOutput.IsEmpty()) return false;
+        World = InWorld;
+        Grid = InGrid;
+        Slot = InSlot;
+        KnownItems = InKnownItems;
+        for (const auto& Item : KnownItems) KnownIds.Add(Item.IsValid() ? Item->GetInstanceId() : FGuid());
+        Output = InOutput;
+        bStarted = bActive = true;
+        CleanupHandle = FWorldDelegates::OnWorldCleanup.AddLambda(
+            [this](UWorld* CleanedWorld, bool, bool)
+            {
+                if (CleanedWorld == World.Get()) Stop(TEXT("WorldCleanup"));
+            });
+        if (!Rebind(false)) return false;
+        Initial = Capture();
+        Append(TEXT("SessionBegin"), TEXT("Recorder"),
+            FString(TEXT("Phase=")) + Phase + TEXT("|GUIAcceptance=0|InputObserved=0|SyntheticInput=0") +
+            TEXT("|Correlation=ObservationWindowOnly|TypedRotateReceiptAvailable=0"));
+        SnapshotRow(TEXT("InitialCheckpoint"), Initial);
+        if (!Flush()) { Stop(TEXT("InitialFlushFailed")); return false; }
+        if (!Initial.bComplete) { Stop(TEXT("InitialCheckpointIncomplete")); return false; }
+        return bActive;
+    }
+
+    bool BeginCase(const FString& Id)
+    {
+        if (!bActive || !IsInGameThread() || !ValidLabel(Id) || !Current.Id.IsEmpty() ||
+            ClosedIds.Contains(Id) || ClosedIds.Num() >= 64) return false;
+        if (!Rebind(false)) return false;
+        Current = FCaseObservation();
+        Current.Id = Id;
+        Current.Before = Capture();
+        Append(TEXT("BeginCase"), TEXT("OperatorCheckpoint"),
+            TEXT("InputObserved=0|GUIAcceptance=0|BeforeIsReadOnly=1"));
+        SnapshotRow(TEXT("BeforeCheckpoint"), Current.Before);
+        return Flush() && bActive && Current.Before.bComplete;
+    }
+
+    bool EndCase(const FString& Id, const FString& OperatorAttestation, const FString& Annotation)
+    {
+        if (!bActive || !IsInGameThread() || Current.Id != Id || Id.IsEmpty() ||
+            (OperatorAttestation != TEXT("executed") && OperatorAttestation != TEXT("unexecuted")) ||
+            Annotation.Len() > 512) return false;
+        if (!Rebind(false)) return false;
+        Current.After = Capture();
+        Current.bClosed = true;
+        SnapshotRow(TEXT("AfterExplicitCheckpoint"), Current.After);
+        const bool bComparable = Current.Before.bComplete && Current.After.bComplete;
+        const bool bUnchanged = bComparable && Current.Before.PublicState == Current.After.PublicState;
+        Append(TEXT("EndCase"), TEXT("OperatorCheckpoint"), FString::Printf(
+            TEXT("OperatorAttestation=%s|AnnotationOnly=%s|TypedResultsObserved=%d|DomainEventsObserved=%d")
+            TEXT("|NotificationsObserved=%d|PublicStateComparable=%d|PublicStateUnchanged=%d")
+            TEXT("|StateObservation=%s|OperatorInputObservation=UnobservedInput|GUIAcceptance=0")
+            TEXT("|CanonicalOutcome=NotInferred|TimestampCausality=NotInferred"),
+            *OperatorAttestation, *Annotation, Current.TypedResults, Current.DomainEvents, Current.Notifications,
+            int32(bComparable), int32(bUnchanged), !bComparable ? TEXT("Incomplete") :
+                bUnchanged ? TEXT("UnchangedAtExplicitCheckpoint") : TEXT("ObservedStateChange")));
+        ClosedIds.Add(Current.Id);
+        LastClosed = Current;
+        Current = FCaseObservation();
+        return Flush() && bActive && LastClosed.Before.bComplete && LastClosed.After.bComplete;
+    }
+
+    // Test/real observing call sites may supply only the actual returned public result.
+    // Console commands never accept status/error/OperationId or synthesize this record.
+    void RecordReturnedResult(const TCHAR* ObservingCallSite, const FHorizonInventoryOperationResult& Result)
+    {
+        ObserveTyped(TEXT("ReturnedInventoryResult"), ObservingCallSite, Result.OperationId, StructText(Result));
+    }
+
+    bool Rebind(bool bCheckpoint = true)
+    {
+        if (!bActive || !IsInGameThread()) return false;
+        TArray<TWeakObjectPtr<UHorizonInventoryBaseManagerComponent>> PreviouslyBound;
+        for (const auto& Binding : Bindings) PreviouslyBound.Add(Binding.Manager);
+        UnbindManagers();
+        TArray<UHorizonInventoryBaseManagerComponent*> Managers;
+        bool bComplete = true;
+        FString Diagnostics;
+        CollectGraph(Managers, bComplete, Diagnostics);
+        for (auto* Manager : Managers)
+        {
+            FBinding Binding;
+            Binding.Manager = Manager;
+            const TWeakObjectPtr<UHorizonInventoryBaseManagerComponent> Weak = Manager;
+            const FString SubscribedPath = Manager->GetPathName();
+            if (!PreviouslyBound.Contains(Weak))
+                Append(TEXT("NewManagerSubscription"), *SubscribedPath,
+                    TEXT("CoveragePriorToCheckpoint=NotObserved|HistoricalChildReceipts=NotSynthesized"));
+            if (!bActive) return false;
+            Binding.Commit = Manager->OnInventoryOperationCommittedEventNative.AddLambda(
+                [this, Weak, SubscribedPath](const FHorizonInventoryOperationResult& Result)
+                {
+                    const FString Source = TEXT("Subscribed=") + SubscribedPath + TEXT("|Current=") + GetPathNameSafe(Weak.Get());
+                    ObserveTyped(TEXT("InventoryCommitDelegate"), *Source,
+                        Result.OperationId, StructText(Result));
+                });
+            Binding.Dirty = Manager->OnInventoryContainerDirtyEventNative.AddLambda(
+                [this, Weak, SubscribedPath]()
+                { ObserveNotification(TEXT("ContainerDirty"), *ObservedSource(SubscribedPath, Weak.Get())); });
+            Binding.Network = Manager->OnNetworkReplicatedEventNative.AddLambda(
+                [this, Weak, SubscribedPath]()
+                { ObserveNotification(TEXT("NetworkProjection"), *ObservedSource(SubscribedPath, Weak.Get())); });
+            Binding.Use = Manager->OnUseItemEventNative.AddLambda(
+                [this, Weak, SubscribedPath](bool bSuccess, int32 SlotId, const FHorizonGameItemDefinition& Definition)
+                {
+                    ObserveDomain(TEXT("LegacyUseEvent"), *ObservedSource(SubscribedPath, Weak.Get()), FString::Printf(
+                        TEXT("ReportedSuccess=%d|Slot=%d|Definition=%s|OperationIdAvailable=0"),
+                        int32(bSuccess), SlotId, *StructText(Definition)));
+                });
+            Bindings.Add(MoveTemp(Binding));
+        }
+        // The existing Grid owner is the existing equipment domain owner; no alternate owner is created.
+        if (Grid.IsValid() && IsValid(Grid->GetOwner()))
+        {
+            auto* EquipmentManager = UHorizonEquipItemLibrary::GetEquipItemManager(Grid->GetOwner());
+            if (IsValid(EquipmentManager))
+            {
+                Equipment = EquipmentManager;
+                const TWeakObjectPtr<UHorizonEquipItemManagerComponent> Weak = EquipmentManager;
+                const FString SubscribedPath = EquipmentManager->GetPathName();
+                EquipmentHandle = EquipmentManager->OnEquipmentOperationCommittedEventNative.AddLambda(
+                    [this, Weak, SubscribedPath](const FHorizonEquipmentOperationResult& Result)
+                    {
+                        ObserveTyped(TEXT("EquipmentCommitDelegate"), *ObservedSource(SubscribedPath, Weak.Get()),
+                            Result.OperationId, StructText(Result));
+                    });
+            }
+        }
+        if (!bCheckpoint) return bActive;
+        const FSnapshot Checkpoint = Capture();
+        SnapshotRow(TEXT("RebindCheckpoint"), Checkpoint);
+        return Flush() && bActive && Checkpoint.bComplete;
+    }
+
+    bool Stop(const FString& Reason)
+    {
+        if (!bActive) return bFlushSuccessful && !bBoundExceeded;
+        bool bCheckpointComplete = true;
+        // World cleanup retains captured values and never queries dying UObject graphs/widgets.
+        if (Reason == TEXT("WorldCleanup"))
+            Append(TEXT("StopCheckpointUnavailable"), TEXT("Lifecycle"),
+                TEXT("Reason=WorldCleanup|RetainedPriorCaptures=1|DyingObjectsQueried=0|GUIAcceptance=0"));
+        else
+        {
+            const FSnapshot Checkpoint = Capture();
+            bCheckpointComplete = Checkpoint.bComplete;
+            SnapshotRow(TEXT("StopCheckpoint"), Checkpoint);
+        }
+        if (!Current.Id.IsEmpty())
+            Append(TEXT("InterruptedCase"), TEXT("Recorder"),
+                TEXT("OperatorInputObservation=UnobservedInput|CanonicalOutcome=NotInferred|GUIAcceptance=0"));
+        Append(TEXT("SessionStop"), TEXT("Recorder"), TEXT("Reason=") + Reason);
+        bActive = false;
+        Unsubscribe();
+        return Flush() && !bBoundExceeded && bCheckpointComplete;
+    }
+
+    bool IsActive() const { return bActive; }
+    bool IsBoundWorld(const UWorld* Candidate) const { return World.Get() == Candidate; }
+    bool WasFlushSuccessful() const { return bFlushSuccessful; }
+    int32 GetBindingCount() const { return Bindings.Num(); }
+    bool HasLifecycleBinding() const { return CleanupHandle.IsValid(); }
+    const FSnapshot& GetInitialSnapshot() const { return Initial; }
+    const FCaseObservation& GetLastClosedCase() const { return LastClosed; }
+    const TArray<FString>& GetRows() const { return Rows; }
+
+    FSnapshot Capture() const
+    {
+        FSnapshot Snapshot;
+        TArray<UHorizonInventoryBaseManagerComponent*> Managers;
+        FString Diagnostics;
+        CollectGraph(Managers, Snapshot.bComplete, Diagnostics);
+        TArray<FString> States;
+        States.Add(Diagnostics);
+        for (auto* Manager : Managers)
+        {
+            ++Snapshot.ManagerCount;
+            FHorizonInventoryLogicalSnapshot Logical;
+            if (!Manager->CaptureLogicalSnapshot(FName(TEXT("OperatorRecorder13")), Logical))
+            {
+                Snapshot.bComplete = false;
+                States.Add(TEXT("Manager=") + Manager->GetPathName() +
+                    TEXT("|CheckpointUnavailable=CaptureLogicalSnapshotFailed|FailureReasonNotExposed=1"));
+                continue;
+            }
+            States.Add(TEXT("LogicalSnapshot=") + StructText(Logical));
+            States.Add(FString::Printf(TEXT("Manager=%s|Owner=%s|Outer=%s|Class=%s|World=%s")
+                TEXT("|Registered=%d|Participant=%d|Staged=%d|Retiring=%d|Capacity=%d|Free=%d|Occupied=%d|Factory=%s"),
+                *GetPathNameSafe(Manager), *GetPathNameSafe(Manager->GetOwner()), *GetPathNameSafe(Manager->GetOuter()),
+                *Manager->GetClass()->GetPathName(), *GetPathNameSafe(Manager->GetWorld()),
+                int32(Manager->IsRegistered()), int32(Manager->IsInventoryContainerGraphParticipant()),
+                int32(Manager->IsOwnedContainerStaged()), int32(Manager->IsOwnedContainerRetiring()),
+                Manager->GetInventorySlotSize(), Manager->GetNumFreeInventorySlot(),
+                Manager->GetNumOccupiedInventorySlot(), *GetPathNameSafe(Manager->GetItemInstanceClass().Get())));
+            States.Add(TEXT("Reference=") + StructText(Manager->GetInventoryContainerReference()));
+            States.Add(TEXT("CountPolicy=") + StructText(Manager->GetInventoryCountPolicy()));
+            States.Add(TEXT("WeightPolicy=") + StructText(Manager->GetInventoryWeightPolicy()));
+            States.Add(TEXT("WeightQuery=") + StructText(Manager->QueryInventoryWeight()));
+            if (const auto* GridManager = Cast<UHorizonInventoryGridBasedManagerComponent>(Manager))
+                States.Add(TEXT("GridSize=") + StructText(GridManager->GetInventoryGridSize()));
+            TArray<FString> Slots;
+            for (const auto& Entry : Manager->GetInventoryItemSlotDatas())
+                Slots.Add(FString::Printf(TEXT("Slot=%d|Item=%s|Id=%s"), Entry.SlotID,
+                    *GetPathNameSafe(Entry.ItemInstance), Entry.ItemInstance ?
+                        *Entry.ItemInstance->GetInstanceId().ToString() : TEXT("None")));
+            Slots.Sort();
+            States.Append(Slots);
+            TArray<UHorizonInventoryItemInstance*> Items;
+            Manager->GetItemInstances(Items);
+            TArray<FString> ItemStates;
+            for (auto* Item : Items)
+            {
+                ++Snapshot.ItemCount;
+                if (!IsValid(Item)) { Snapshot.bComplete = false; ItemStates.Add(TEXT("InvalidItem")); continue; }
+                ItemStates.Add(ItemState(Item));
+            }
+            ItemStates.Sort();
+            States.Append(ItemStates);
+        }
+        TArray<FString> Tracked;
+        for (int32 Index = 0; Index < KnownItems.Num(); ++Index)
+            Tracked.Add(TEXT("KnownId=") + KnownIds[Index].ToString() + TEXT("|") +
+                (KnownItems[Index].IsValid() ? ItemState(KnownItems[Index].Get()) : TEXT("KnownItem=Expired")));
+        Tracked.Sort();
+        States.Append(Tracked);
+        Snapshot.PublicState = FString::Join(States, TEXT("\n"));
+        Snapshot.UIState = UIState();
+        return Snapshot;
+    }
+
+private:
+    static FString ObservedSource(const FString& SubscribedPath, const UObject* ObservedObject)
+    {
+        return TEXT("Subscribed=") + SubscribedPath + TEXT("|Current=") + GetPathNameSafe(ObservedObject);
+    }
+
+    struct FBinding
+    {
+        TWeakObjectPtr<UHorizonInventoryBaseManagerComponent> Manager;
+        FDelegateHandle Commit, Dirty, Network, Use;
+    };
+
+    static FString ItemState(const UHorizonInventoryItemInstance* Item)
+    {
+        FString Text = FString::Printf(TEXT("Item=%s|Class=%s|Id=%s|Amount=%d|Outer=%s|Custody=%s")
+            TEXT("|Created=%lld|Modified=%lld|Definition=%s|Data=%s"), *Item->GetPathName(),
+            *Item->GetClass()->GetPathName(), *Item->GetInstanceId().ToString(), Item->GetGameItemAmount(),
+            *GetPathNameSafe(Item->GetOuter()), *GetPathNameSafe(Item->GetInventoryManager()),
+            Item->CreatedTime.GetTicks(), Item->LastModifiedTime.GetTicks(),
+            *StructText(Item->GetGameItemDefinition()), *StructText(Item->GetGameItemData()));
+        for (int32 Id : Item->GetOccupiedInventorySlotIDs()) Text += TEXT("|PublicSlot=") + FString::FromInt(Id);
+        if (IsValid(Item->GetInventoryManager()))
+            Text += TEXT("|Placement=") + StructText(Item->GetInventoryManager()->GetInventoryItemPlacement(Item));
+        if (const auto* GridItem = Cast<UHorizonInventoryGridBasedItemInstance>(Item))
+        {
+            const auto Anchor = GridItem->GetOccupiedInventoryGridIndex();
+            Text += FString::Printf(TEXT("|HasNormalizedGrid=%d|GridAnchor=%d,%d|NormalizedGrid=%s"),
+                int32(GridItem->HasNormalizedLiveItemGrid()), Anchor.Column, Anchor.Row,
+                *StructText(GridItem->GetNormalizedLiveItemGrid()));
+        }
+        const auto Mass = FHorizonGameItemInventoryDefinitionResolver::Resolve<FHorizonInventoryWeightTableRowFragment>(
+            Item->GetGameItemDefinition());
+        Text += Mass.Fragment ? TEXT("|ResolvedUnitMass=") + FString::Printf(TEXT("%lld"), Mass.Fragment->UnitWeightUnits)
+            : TEXT("|ResolvedUnitMass=Unavailable");
+        for (const auto& Fragment : Item->GetIntrinsicFragments())
+        {
+            if (!Fragment.IsValid()) { Text += TEXT("|InvalidIntrinsic"); continue; }
+            FString Value;
+            Fragment.GetScriptStruct()->ExportText(Value, Fragment.GetMemory(), nullptr, nullptr, PPF_None, nullptr);
+            Text += TEXT("|Intrinsic=") + Fragment.GetScriptStruct()->GetPathName() + TEXT(":") + Value;
+        }
+        return Text;
+    }
+
+    void CollectGraph(TArray<UHorizonInventoryBaseManagerComponent*>& Managers,
+        bool& bComplete, FString& Diagnostics) const
+    {
+        TArray<UHorizonInventoryBaseManagerComponent*> Candidates;
+        TArray<AActor*> Actors;
+        for (auto* Root : {static_cast<UHorizonInventoryBaseManagerComponent*>(Grid.Get()),
+            static_cast<UHorizonInventoryBaseManagerComponent*>(Slot.Get())})
+        {
+            if (!IsValid(Root) || Root->GetWorld() != World.Get())
+            { bComplete = false; Diagnostics += TEXT("RootUnavailable\n"); continue; }
+            if (!Root->IsRegistered() || !Root->IsInventoryContainerGraphParticipant())
+            { bComplete = false; Diagnostics += TEXT("RootNotRegisteredOrParticipating\n"); }
+            Managers.AddUnique(Root);
+            if (IsValid(Root->GetOwner())) Actors.AddUnique(Root->GetOwner());
+        }
+        for (auto* Actor : Actors)
+        {
+            TArray<UHorizonInventoryBaseManagerComponent*> Components;
+            Actor->GetComponents<UHorizonInventoryBaseManagerComponent>(Components);
+            for (auto* Component : Components) Candidates.AddUnique(Component);
+        }
+        // The bounded seven-seed scenario supports at most 32 managers/256 distinct item observations.
+        // Bounds/missing/ambiguous/cycle states are explicitly incomplete, never silently successful.
+        int32 ItemCount = 0;
+        for (int32 Index = 0; Index < Managers.Num(); ++Index)
+        {
+            auto* Manager = Managers[Index];
+            FHorizonInventoryLogicalSnapshot Logical;
+            if (!Manager->CaptureLogicalSnapshot(FName(TEXT("OperatorRecorder13")), Logical))
+            { bComplete = false; Diagnostics += TEXT("GraphCheckpointUnavailable|FailureReasonNotExposed=1\n"); continue; }
+            TArray<UHorizonInventoryItemInstance*> Items;
+            Manager->GetItemInstances(Items);
+            for (auto* Item : Items)
+            {
+                if (++ItemCount > 256)
+                { bComplete = false; Diagnostics += TEXT("ItemBoundExceeded\n"); return; }
+                if (!IsValid(Item)) { bComplete = false; Diagnostics += TEXT("InvalidGraphItem\n"); continue; }
+                const auto Definition = FHorizonGameItemInventoryDefinitionResolver::GetDefinitionView(Item->GetGameItemDefinition());
+                if (!Definition.Row) { bComplete = false; Diagnostics += TEXT("DefinitionUnavailable\n"); continue; }
+                const auto Capability = FHorizonGameItemInventoryDefinitionResolver::Resolve<
+                    FHorizonInventoryContainerTableRowFragment>(Item->GetGameItemDefinition());
+                if (!Capability.Fragment) continue;
+                for (const auto& Declared : Capability.Fragment->OwnedContainers)
+                {
+                    UHorizonInventoryBaseManagerComponent* Child = nullptr;
+                    int32 Matches = 0;
+                    for (auto* Candidate : Candidates)
+                    {
+                        if (!IsValid(Candidate) || Candidate->GetWorld() != World.Get()) continue;
+                        const auto Reference = Candidate->GetInventoryContainerReference();
+                        if (Reference.OwnerItemInstanceId == Item->GetInstanceId() && Reference.ContainerKey == Declared.ContainerKey)
+                        {
+                            Diagnostics += FString::Printf(TEXT("DeclaredChildCandidate|Path=%s|Owner=%s|Outer=%s")
+                                TEXT("|Registered=%d|Participant=%d|Staged=%d|Retiring=%d|Reference=%s\n"),
+                                *Candidate->GetPathName(), *GetPathNameSafe(Candidate->GetOwner()), *GetPathNameSafe(Candidate->GetOuter()),
+                                int32(Candidate->IsRegistered()), int32(Candidate->IsInventoryContainerGraphParticipant()),
+                                int32(Candidate->IsOwnedContainerStaged()), int32(Candidate->IsOwnedContainerRetiring()),
+                                *StructText(Reference));
+                            if (!Candidate->IsRegistered() || !Candidate->IsInventoryContainerGraphParticipant() ||
+                                Candidate->IsOwnedContainerStaged() || Candidate->IsOwnedContainerRetiring()) continue;
+                            Child = Candidate;
+                            ++Matches;
+                        }
+                    }
+                    Diagnostics += FString::Printf(TEXT("DeclaredChild|ParentItem=%s|Declaration=%s|Matches=%d|Child=%s\n"),
+                        *Item->GetInstanceId().ToString(), *StructText(Declared), Matches, *GetPathNameSafe(Child));
+                    const bool bLayout = Child && (Declared.Layout == EHorizonInventoryOwnedContainerLayout::Grid
+                        ? Child->GetClass() == UHorizonInventoryGridBasedManagerComponent::StaticClass()
+                        : Child->GetClass() == UHorizonInventorySlotBasedManagerComponent::StaticClass());
+                    if (Matches != 1 || !Declared.IsValid() || !bLayout ||
+                        !Child || Child->GetOwner() != Manager->GetOwner() || Managers.Contains(Child))
+                    { bComplete = false; Diagnostics += TEXT("MissingAmbiguousUnsupportedOrRepeatedChild\n"); continue; }
+                    if (Managers.Num() >= 32)
+                    { bComplete = false; Diagnostics += TEXT("ManagerBoundExceeded\n"); return; }
+                    Managers.Add(Child);
+                }
+            }
+        }
+        Managers.Sort([](const UHorizonInventoryBaseManagerComponent& A, const UHorizonInventoryBaseManagerComponent& B)
+            { return A.GetPathName() < B.GetPathName(); });
+    }
+
+    FString UIState() const
+    {
+        if (!World.IsValid()) return TEXT("WorldUnavailable|PaintVerified=0|InputObserved=0");
+        TArray<UUserWidget*> Widgets;
+        UWidgetBlueprintLibrary::GetAllWidgetsOfClass(World.Get(), Widgets,
+            UHorizonInventoryGridBasedPanelWidget::StaticClass(), false);
+        TArray<FString> State;
+        for (auto* Widget : Widgets)
+        {
+            const auto* Panel = Cast<UHorizonInventoryGridBasedPanelWidget>(Widget);
+            if (!Panel || Panel->GetWorld() != World.Get() || Panel->GetCachedInventoryManager() != Grid.Get()) continue;
+            State.Add(FString::Printf(TEXT("Panel=%s|Visible=%d|FeedbackTextOnly=%s|WeightQueryText=%s|DisplayedWeight=%s")
+                TEXT("|DisplayedFeedback=%s|PaintVerified=0|TypedFeedbackAvailable=0"), *Panel->GetPathName(),
+                int32(Panel->IsVisible()), *Panel->GetOperationFeedbackText().ToString(), *Panel->QueryWeightSummaryText().ToString(),
+                Panel->TextBlock_WeightSummary ? *Panel->TextBlock_WeightSummary->GetText().ToString() : TEXT("Unavailable"),
+                Panel->TextBlock_OperationFeedback ? *Panel->TextBlock_OperationFeedback->GetText().ToString() : TEXT("Unavailable")));
+        }
+        State.Sort();
+        return TEXT("DragDropping=") + FString::FromInt(UWidgetBlueprintLibrary::IsDragDropping()) +
+            TEXT("|InputObserved=0\n") + FString::Join(State, TEXT("\n"));
+    }
+
+    void ObserveTyped(const TCHAR* Kind, const TCHAR* Source, const FGuid& OperationId, const FString& Text)
+    {
+        if (!bActive) return;
+        if (!Current.Id.IsEmpty()) ++Current.TypedResults;
+        Append(Kind, Source, TEXT("Observation=ObservedTypedResult|OperationId=") + OperationId.ToString() +
+            TEXT("|Raw=") + Text + TEXT("|CausalInputVerified=0"));
+    }
+
+    void ObserveNotification(const TCHAR* Kind, const TCHAR* Source)
+    {
+        if (!bActive) return;
+        if (!Current.Id.IsEmpty()) ++Current.Notifications;
+        Append(Kind, Source, TEXT("Observation=NotificationOnly|CanonicalResultAvailable=0"));
+    }
+
+    void ObserveDomain(const TCHAR* Kind, const TCHAR* Source, const FString& Text)
+    {
+        if (!bActive) return;
+        if (!Current.Id.IsEmpty()) ++Current.DomainEvents;
+        Append(Kind, Source, TEXT("Observation=ObservedDomainEvent|") + Text);
+    }
+
+    void SnapshotRow(const TCHAR* Kind, const FSnapshot& Snapshot)
+    {
+        Append(Kind, TEXT("PublicQueries"), FString::Printf(TEXT("Complete=%d|Managers=%d|Items=%d|State=%s|UI=%s"),
+            int32(Snapshot.bComplete), Snapshot.ManagerCount, Snapshot.ItemCount,
+            *Snapshot.PublicState, *Snapshot.UIState));
+    }
+
+    void Append(const TCHAR* Kind, const TCHAR* Source, const FString& Payload)
+    {
+        if (!bActive) return;
+        // Retain all receipts in arrival order, including duplicate OperationIds and multi-domain fanout.
+        const FString Row = FString::Printf(TEXT("OPERATOR|Sequence=%d|Utc=%s|Seconds=%.9f|Frame=%llu|Case=%s")
+            TEXT("|Kind=%s|Source=%s|Payload=%s"), Rows.Num() + 1, *FDateTime::UtcNow().ToIso8601(),
+            FPlatformTime::Seconds(), GFrameCounter, *Escape(Current.Id), Kind, *Escape(Source), *Escape(Payload));
+        if (Rows.Num() >= 4096 || RecordedCharacters + Row.Len() > 8 * 1024 * 1024)
+        {
+            Rows.Add(TEXT("OPERATOR|Kind=CaptureBoundExceeded|ObservationIncomplete=1|GUIAcceptance=0"));
+            bBoundExceeded = true;
+            bActive = false;
+            Unsubscribe();
+            Flush();
+            return;
+        }
+        RecordedCharacters += Row.Len();
+        Rows.Add(Row);
+    }
+
+    bool Flush()
+    {
+        const bool bSaved = !Output.IsEmpty() && FFileHelper::SaveStringToFile(FString::Join(Rows, TEXT("\n")),
+            *FPaths::Combine(Output, TEXT("operator-session.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        bFlushSuccessful &= bSaved;
+        if (!bSaved) UE_LOG(LogTemp, Error, TEXT("HRR0026 operator recorder could not flush its evidence"));
+        return bSaved && bFlushSuccessful;
+    }
+
+    void UnbindManagers()
+    {
+        for (const auto& Binding : Bindings)
+        {
+            if (!Binding.Manager.IsValid()) continue;
+            Binding.Manager->OnInventoryOperationCommittedEventNative.Remove(Binding.Commit);
+            Binding.Manager->OnInventoryContainerDirtyEventNative.Remove(Binding.Dirty);
+            Binding.Manager->OnNetworkReplicatedEventNative.Remove(Binding.Network);
+            Binding.Manager->OnUseItemEventNative.Remove(Binding.Use);
+        }
+        Bindings.Reset();
+        if (Equipment.IsValid() && EquipmentHandle.IsValid())
+            Equipment->OnEquipmentOperationCommittedEventNative.Remove(EquipmentHandle);
+        EquipmentHandle.Reset();
+        Equipment.Reset();
+    }
+
+    void Unsubscribe()
+    {
+        UnbindManagers();
+        if (CleanupHandle.IsValid()) FWorldDelegates::OnWorldCleanup.Remove(CleanupHandle);
+        CleanupHandle.Reset();
+    }
+
+    TWeakObjectPtr<UWorld> World;
+    TWeakObjectPtr<UHorizonInventoryGridBasedManagerComponent> Grid;
+    TWeakObjectPtr<UHorizonInventorySlotBasedManagerComponent> Slot;
+    TWeakObjectPtr<UHorizonEquipItemManagerComponent> Equipment;
+    TArray<TWeakObjectPtr<UHorizonInventoryItemInstance>> KnownItems;
+    TArray<FGuid> KnownIds;
+    TArray<FBinding> Bindings;
+    FDelegateHandle CleanupHandle, EquipmentHandle;
+    FSnapshot Initial;
+    FCaseObservation Current, LastClosed;
+    TSet<FString> ClosedIds;
+    TArray<FString> Rows;
+    FString Output;
+    int32 RecordedCharacters = 0;
+    bool bStarted = false, bActive = false, bFlushSuccessful = true, bBoundExceeded = false;
+};
+
+static TUniquePtr<FRecorder> Session;
+
+// The only manual-session admission is the successful existing fixture Finish hook.
+// The caller has already verified exact original owners/seven seeds and persisted setup-result.txt.
+static bool StartAfterSetup(UWorld* World, UHorizonInventoryGridBasedManagerComponent* Grid,
+    UHorizonInventorySlotBasedManagerComponent* Slot,
+    const TArray<TWeakObjectPtr<UHorizonInventoryItemInstance>>& KnownItems, const FString& Output)
+{
+    if (!FParse::Param(FCommandLine::Get(), TEXT("HrrGridUIOperatorRecorder"))) return true;
+    if ((Session && Session->IsActive()) || KnownItems.Num() != 7 ||
+        !IFileManager::Get().FileExists(*FPaths::Combine(Output, TEXT("setup-result.txt"))) ||
+        IFileManager::Get().FileExists(*FPaths::Combine(Output, TEXT("operator-session.txt")))) return false;
+    Session = MakeUnique<FRecorder>();
+    return Session->Start(World, Grid, Slot, KnownItems, Output, TEXT("AfterPersistedSetup"));
+}
+
+static void Console(const TArray<FString>& Args, UWorld* World)
+{
+    if (!FParse::Param(FCommandLine::Get(), TEXT("HrrGridUIOperatorRecorder")) || !Session ||
+        !Session->IsActive() || Args.IsEmpty() || !World || !Session->IsBoundWorld(World)) return;
+    bool bOk = false;
+    if (Args[0] == TEXT("begin") && Args.Num() == 2) bOk = Session->BeginCase(Args[1]);
+    else if (Args[0] == TEXT("end") && Args.Num() >= 3)
+    {
+        FString Annotation;
+        for (int32 Index = 3; Index < Args.Num(); ++Index)
+        { if (!Annotation.IsEmpty()) Annotation += TEXT(" "); Annotation += Args[Index]; }
+        bOk = Session->EndCase(Args[1], Args[2], Annotation);
+    }
+    else if (Args[0] == TEXT("rebind") && Args.Num() == 1) bOk = Session->Rebind();
+    else if (Args[0] == TEXT("stop") && Args.Num() == 1) bOk = Session->Stop(TEXT("OperatorStop"));
+    UE_LOG(LogTemp, Display, TEXT("HRR0026 recorder command accepted=%d; GUIAcceptance=0; input remains unobserved"), int32(bOk));
+}
+
+static FAutoConsoleCommandWithWorldAndArgs RecorderCommand(TEXT("Hrr.GridUI.Record"),
+    TEXT("Opt-in passive recorder: begin <case>; end <case> executed|unexecuted [annotation]; rebind; stop."),
+    FConsoleCommandWithWorldAndArgsDelegate::CreateStatic(&Console));
+}
+
 namespace HrrManualWarehouseFixture02
 {
 using HrrWarehousePublicOperations08::StructText;
@@ -4590,9 +5167,14 @@ private:
             TEXT("|InputInjected=0|NewGameHistoryVerified=0|RenderVerified=0|WorldShutdownRequested=0")
             TEXT("|StrongSetupOwnersReleased=1|PartialFailureRequiresFreshWorld=%d"), int32(bReady), Submitted, VerifiedReceipts,
             KnownItems.Num(), int32(!bReady && Submitted > 0)));
-        if (!Output.IsEmpty() && !FFileHelper::SaveStringToFile(FString::Join(Records, TEXT("\n")),
-            *FPaths::Combine(Output, TEXT("setup-result.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
+        const bool bSetupSaved = !Output.IsEmpty() && FFileHelper::SaveStringToFile(
+            FString::Join(Records, TEXT("\n")), *FPaths::Combine(Output, TEXT("setup-result.txt")),
+            FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+        if (!Output.IsEmpty() && !bSetupSaved)
             Test.AddError(TEXT("Manual setup evidence could not be saved"));
+        if (bReady && bSetupSaved && !HrrManualOperatorRecorder13::StartAfterSetup(
+            Grid->GetWorld(), Grid.Get(), Slot.Get(), KnownItems, Output))
+            Test.AddError(TEXT("Manual operator recorder admission or initial persistence failed"));
         return true;
     }
 
@@ -4621,6 +5203,384 @@ bool FHrr0026ManualWarehouseFixture::RunTest(const FString&)
 {
     ADD_LATENT_AUTOMATION_COMMAND(HrrManualWarehouseFixture02::FRun(*this));
     return true;
+}
+
+// Preparation fragment: paste after the existing manual fixture selector, before the closing guard.
+namespace HrrOperatorRecorderHarness13
+{
+using HrrManualOperatorRecorder13::FRecorder;
+using HrrWarehousePublicOperations08::StructText;
+
+static int32 CountRows(const FRecorder& Recorder, const TCHAR* Kind)
+{
+    int32 Count = 0;
+    const FString Match = FString(TEXT("|Kind=")) + Kind + TEXT("|");
+    for (const auto& Row : Recorder.GetRows()) if (Row.Contains(Match)) ++Count;
+    return Count;
+}
+
+static FString FreshOutput(const TCHAR* Name)
+{
+    const FString Output = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Validation/HRR0026/RecorderHarness"),
+        FString(Name) + TEXT("-") + FGuid::NewGuid().ToString(EGuidFormats::Digits));
+    return IFileManager::Get().MakeDirectory(*Output, true) ? Output : FString();
+}
+
+// All mutations below are test-driver setup/actions/cleanup. The recorder never calls them.
+// Reuse the saved original managers/factories/definitions; no replacement UI owner or input simulation.
+class FPublicRun final : public IAutomationLatentCommand
+{
+public:
+    explicit FPublicRun(FAutomationTestBase& InTest) : Test(InTest) {}
+    ~FPublicRun() override { Recorder.Stop(TEXT("HarnessDestruction")); }
+
+    bool Update() override
+    {
+        if (!Deadline) Deadline = FPlatformTime::Seconds() + 25.0;
+        if (!FParse::Param(FCommandLine::Get(), TEXT("nullrhi")))
+        { Check(false, TEXT("Recorder public-operation harness requires the existing NullRHI validation context")); return true; }
+        if (!FindOriginalOwners())
+        {
+            if (FPlatformTime::Seconds() < Deadline) return false;
+            Check(false, TEXT("Original standalone RPGDemo_Main Grid/Warehouse were not ready"));
+            return true;
+        }
+        const FString GridBefore = Invariant(Grid.Get()), SlotBefore = Invariant(Slot.Get());
+        const bool bPassed = Execute();
+        Check(bPassed, TEXT("Recorder public-operation harness did not complete its required checks"));
+        Recorder.Stop(TEXT("HarnessComplete"));
+        const bool bRestored = Cleanup();
+        Check(bRestored && Invariant(Grid.Get()) == GridBefore && Invariant(Slot.Get()) == SlotBefore,
+            TEXT("Harness cleanup did not preserve original root public configuration"));
+        Test.AddInfo(FString::Printf(TEXT("RECORDER_HARNESS_RESULT|Passed=%d|Restored=%d|RecorderHarness=1")
+            TEXT("|GUIAcceptance=0|InputInjected=0|WorldShutdownRequested=0|Output=%s"), int32(bPassed), int32(bRestored), *Output));
+        return true;
+    }
+
+private:
+    bool Check(bool bValue, const TCHAR* Message)
+    { if (!bValue) Test.AddError(Message); return bValue; }
+
+    bool FindOriginalOwners()
+    {
+        UWorld* Match = nullptr;
+        if (!GEngine) return false;
+        for (const FWorldContext& Context : GEngine->GetWorldContexts())
+        {
+            auto* Candidate = Context.World();
+            if (!Candidate || Candidate->WorldType != EWorldType::Game ||
+                Candidate->GetPackage()->GetName() != HrrGridViewHeadless01::MapPackage) continue;
+            if (Match) return false;
+            Match = Candidate;
+        }
+        auto* Player = Match ? Match->GetFirstPlayerController() : nullptr;
+        auto* State = Player ? Player->PlayerState.Get() : nullptr;
+        auto* GameState = Match ? Match->GetGameState() : nullptr;
+        auto* OriginalGrid = State ? UHorizonInventoryGridBasedLibrary::GetInventoryManager(State) : nullptr;
+        auto* OriginalSlot = GameState ? UHorizonInventorySlotBasedLibrary::GetInventoryManager(GameState) : nullptr;
+        if (!Match || Match->GetNetMode() != NM_Standalone || !Match->HasBegunPlay() ||
+            !IsValid(Player) || !Player->IsLocalController() || !Player->HasAuthority() ||
+            !IsValid(State) || State->GetClass()->GetPathName() != HrrGridViewHeadless01::PlayerStateClass ||
+            !IsValid(OriginalGrid) || !OriginalGrid->IsRegistered() || OriginalGrid->GetOwner() != State ||
+            !IsValid(OriginalSlot) || !OriginalSlot->IsRegistered() || OriginalSlot->GetOwner() != GameState ||
+            OriginalSlot->GetFName() != FName(TEXT("InventorySlotBasedManager_Warehouse"))) return false;
+        World = Match;
+        Grid = OriginalGrid;
+        Slot = OriginalSlot;
+        return true;
+    }
+
+    FString Invariant(UHorizonInventoryBaseManagerComponent* Manager) const
+    {
+        FString Value = GetPathNameSafe(Manager) + StructText(Manager->GetInventoryContainerReference()) +
+            StructText(Manager->GetInventoryCountPolicy()) + StructText(Manager->GetInventoryWeightPolicy()) +
+            FString::FromInt(Manager->GetInventorySlotSize()) + GetPathNameSafe(Manager->GetItemInstanceClass().Get());
+        if (const auto* GridManager = Cast<UHorizonInventoryGridBasedManagerComponent>(Manager))
+            Value += StructText(GridManager->GetInventoryGridSize());
+        return Value;
+    }
+
+    UHorizonInventoryItemInstance* Add(UHorizonInventoryBaseManagerComponent* Manager, const TCHAR* Row,
+        int32 Amount, const TCHAR* Registry = TEXT("DR_GameItem"))
+    {
+        FHorizonInventoryOperationRequest Request;
+        Request.OperationId = FGuid::NewGuid();
+        Request.Operation = EHorizonInventoryOperationType::Add;
+        Request.ItemDefinition.RegistryId = FDataRegistryId(FName(Registry), FName(Row));
+        Request.Amount = Amount;
+        Request.bPreferExistingStacks = false;
+        if (Manager != Grid.Get()) Request.TargetAnchorSlotID = Manager->FindFirstFreeInventorySlotID();
+        const auto Result = Manager->SubmitInventoryOperation(Request);
+        if (!Check(Result.OperationId == Request.OperationId && Result.IsCommitted() &&
+            Result.Error == EHorizonInventoryOperationError::None && Result.ItemDeltas.Num() == 1 &&
+            Result.AcceptedAmount == Amount && Result.RemainderAmount == 0,
+            TEXT("Recorder harness public setup Add did not commit exactly"))) return nullptr;
+        auto* Item = Result.ItemDeltas[0].Item.Get();
+        if (!Check(IsValid(Item) && Item->GetInventoryManager() == Manager &&
+            Item->GetGameItemAmount() == Amount, TEXT("Recorder harness setup custody/quantity differs"))) return nullptr;
+        KnownItems.Add(Item);
+        return Item;
+    }
+
+    UHorizonInventorySlotBasedManagerComponent* FindChild(UHorizonInventoryItemInstance* Bag) const
+    {
+        TArray<UHorizonInventoryBaseManagerComponent*> Components;
+        auto* ParentManager = IsValid(Bag) ? Bag->GetInventoryManager() : nullptr;
+        if (!IsValid(ParentManager) || !IsValid(ParentManager->GetOwner())) return nullptr;
+        ParentManager->GetOwner()->GetComponents<UHorizonInventoryBaseManagerComponent>(Components);
+        UHorizonInventorySlotBasedManagerComponent* Match = nullptr;
+        for (auto* Component : Components)
+        {
+            if (!IsValid(Component) || !Component->IsRegistered() || !Component->IsInventoryContainerGraphParticipant()) continue;
+            const auto Reference = Component->GetInventoryContainerReference();
+            if (Reference.OwnerItemInstanceId != Bag->GetInstanceId() || Reference.ContainerKey != FName(TEXT("BagContents"))) continue;
+            if (Match) return nullptr;
+            Match = Cast<UHorizonInventorySlotBasedManagerComponent>(Component);
+        }
+        return Match;
+    }
+
+    FHorizonInventoryOperationResult Transfer(UHorizonInventoryItemInstance* Item,
+        UHorizonInventoryBaseManagerComponent* Target, int32 Amount, const TCHAR* DriverLabel)
+    {
+        FHorizonInventoryOperationRequest Request;
+        Request.OperationId = FGuid::NewGuid();
+        Request.Operation = EHorizonInventoryOperationType::Move;
+        Request.SourceItem = Item;
+        Request.TargetInventory = Target;
+        Request.TargetAnchorSlotID = Target->FindFirstFreeInventorySlotID();
+        Request.Amount = Amount;
+        Request.bPreferExistingStacks = false;
+        if (const auto* TargetGrid = Cast<UHorizonInventoryGridBasedManagerComponent>(Target))
+        {
+            FHorizonInventoryGridBasedItemGrid Shape;
+            if (UHorizonInventoryGridBasedLibrary::GetLiveItemGrid(Cast<UHorizonInventoryGridBasedItemInstance>(Item), Shape))
+            {
+                const auto Size = TargetGrid->GetInventoryGridSize();
+                for (int32 Anchor = 0; Anchor < TargetGrid->GetInventorySlotSize(); ++Anchor)
+                {
+                    TArray<int32> Slots;
+                    if (!UHorizonInventoryGridBasedLibrary::GetCandidateItemGridInventorySlotIDs(Size,
+                        FHorizonInventoryGridBasedGridIndex(Anchor % Size.Column, Anchor / Size.Column), Shape, Slots)) continue;
+                    bool bEmpty = !Slots.IsEmpty();
+                    for (int32 SlotId : Slots) bEmpty &= TargetGrid->GetItemInstanceBySlotID(SlotId) == nullptr;
+                    if (bEmpty) { Request.TargetAnchorSlotID = Anchor; break; }
+                }
+            }
+        }
+        const auto Result = Item->GetInventoryManager()->SubmitInventoryOperation(Request);
+        Recorder.RecordReturnedResult(DriverLabel, Result);
+        return Result;
+    }
+
+    bool Execute()
+    {
+        TArray<UHorizonInventoryItemInstance*> ExistingGrid, ExistingSlot;
+        Grid->GetItemInstances(ExistingGrid);
+        Slot->GetItemInstances(ExistingSlot);
+        if (!Check(ExistingGrid.IsEmpty() && ExistingSlot.IsEmpty() &&
+            Grid->QueryInventoryWeight().Status == EHorizonInventoryWeightQueryStatus::Valid &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 0 && Grid->QueryInventoryWeight().MaxWeightUnits == 5000000,
+            TEXT("Recorder harness requires the existing empty original 5 kg roots"))) return false;
+        if (!Add(Grid.Get(), TEXT("HealingPotion01"), 1) || !Add(Grid.Get(), TEXT("Blade_BlackKnight"), 1)) return false;
+        auto* Potion2 = Add(Slot.Get(), TEXT("HealingPotion01"), 2);
+        auto* Potion1 = Add(Slot.Get(), TEXT("HealingPotion01"), 1);
+        if (!Potion2 || !Potion1 || !Add(Slot.Get(), TEXT("Blade_BlackKnight"), 1)) return false;
+        auto* Bag = Add(Slot.Get(), TEXT("CanvasBag"), 1, TEXT("DR_WeightDemo"));
+        auto* Child = Bag ? FindChild(Bag) : nullptr;
+        if (!Check(Child != nullptr, TEXT("Recorder harness declared original bag child is unavailable")) ||
+            !Add(Child, TEXT("Cargo"), 1, TEXT("DR_WeightDemo"))) return false;
+        Output = FreshOutput(TEXT("PublicOperations"));
+        if (!Check(KnownItems.Num() == 7 && Recorder.Start(World.Get(), Grid.Get(), Slot.Get(), KnownItems, Output),
+            TEXT("Recorder did not start after seven driver setup operations"))) return false;
+        const auto Initial = Recorder.GetInitialSnapshot();
+        if (!Check(CountRows(Recorder, TEXT("InventoryCommitDelegate")) == 0 &&
+            Initial.bComplete && Initial.ManagerCount == 3 && Initial.ItemCount == 7 &&
+            Initial.PublicState.Contains(Child->GetPathName()) &&
+            Initial.PublicState.Contains(KnownItems.Last()->GetInstanceId().ToString()),
+            TEXT("Recorder captured setup receipts or omitted the full filled child graph"))) return false;
+
+        // Rebind twice while roots/child remain the same; a real operation must still yield exactly one source receipt.
+        Recorder.Rebind();
+        Recorder.Rebind();
+        if (!Check(Recorder.GetBindingCount() == 3 && Recorder.BeginCase(TEXT("DriverAcceptedTransfer")),
+            TEXT("Recorder did not remain active after setup/rebind"))) return false;
+        const int32 BeforeCommits = CountRows(Recorder, TEXT("InventoryCommitDelegate"));
+        const auto Accepted = Transfer(Potion1, Grid.Get(), 1, TEXT("Harness.Transfer.ReturnValue"));
+        if (!Check(Accepted.IsCommitted() && Potion1->GetInventoryManager() == Grid.Get() &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 4000000 &&
+            CountRows(Recorder, TEXT("InventoryCommitDelegate")) == BeforeCommits + 1 &&
+            Recorder.EndCase(TEXT("DriverAcceptedTransfer"), TEXT("executed"), TEXT("Test driver; no operator input")),
+            TEXT("Recorder changed transfer outcomes or duplicated/lost source receipts"))) return false;
+        const auto AcceptedCase = Recorder.GetLastClosedCase();
+        if (!Check(AcceptedCase.TypedResults == 2 && AcceptedCase.Before.PublicState == Initial.PublicState &&
+            AcceptedCase.After.PublicState != AcceptedCase.Before.PublicState,
+            TEXT("Accepted capture did not preserve immutable before/after values and raw result fanout"))) return false;
+
+        // Actual rejected return result, with no commit callback, is separate from unchanged checkpoint evidence.
+        if (!Recorder.BeginCase(TEXT("DriverOverweightRejected"))) return false;
+        const auto Rejected = Transfer(Potion2, Grid.Get(), 2, TEXT("Harness.RejectedTransfer.ReturnValue"));
+        if (!Check(Rejected.Status == EHorizonInventoryOperationStatus::Rejected &&
+            Rejected.Error == EHorizonInventoryOperationError::WeightCapacityExceeded &&
+            Rejected.ItemDeltas.IsEmpty() && Potion2->GetInventoryManager() == Slot.Get() &&
+            Potion2->GetGameItemAmount() == 2 && Grid->QueryInventoryWeight().CurrentWeightUnits == 4000000 &&
+            CountRows(Recorder, TEXT("InventoryCommitDelegate")) == BeforeCommits + 1 &&
+            Recorder.EndCase(TEXT("DriverOverweightRejected"), TEXT("executed"), TEXT("Actual driver result recorded")),
+            TEXT("Actual rejection or read-only postcheckpoint was lost or mutated"))) return false;
+        const auto RejectedCase = Recorder.GetLastClosedCase();
+        if (!Check(RejectedCase.TypedResults == 1 && RejectedCase.Before.bComplete && RejectedCase.After.bComplete &&
+            RejectedCase.Before.PublicState == RejectedCase.After.PublicState,
+            TEXT("Rejected result and unchanged public state must remain distinct observations"))) return false;
+
+        // No operation: an operator annotation cannot turn absence of receipts into typed rejection/success/input proof.
+        if (!Check(Recorder.BeginCase(TEXT("NoActionCheckpoint")) &&
+            Recorder.EndCase(TEXT("NoActionCheckpoint"), TEXT("executed"), TEXT("Rejected is annotation only")),
+            TEXT("No-action checkpoint failed"))) return false;
+        const auto NoAction = Recorder.GetLastClosedCase();
+        if (!Check(NoAction.TypedResults == 0 && NoAction.Before.PublicState == NoAction.After.PublicState &&
+            Recorder.GetRows().Last().Contains(TEXT("CanonicalOutcome=NotInferred")) &&
+            Recorder.GetRows().Last().Contains(TEXT("OperatorInputObservation=UnobservedInput")),
+            TEXT("No receipt/unchanged state was promoted into typed outcome or input proof"))) return false;
+        if (!Check(Recorder.BeginCase(TEXT("NotExecuted")) &&
+            Recorder.EndCase(TEXT("NotExecuted"), TEXT("unexecuted"), TEXT("Harness case deliberately not run")) &&
+            Recorder.GetRows().Last().Contains(TEXT("OperatorAttestation=unexecuted")),
+            TEXT("Unexecuted attestation was not preserved distinctly"))) return false;
+
+        if (!Recorder.BeginCase(TEXT("DriverReturn"))) return false;
+        const auto Returned = Transfer(Potion1, Slot.Get(), 1, TEXT("Harness.Return.ReturnValue"));
+        if (!Check(Returned.IsCommitted() && Potion1->GetInventoryManager() == Slot.Get() &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 3000000 &&
+            Recorder.EndCase(TEXT("DriverReturn"), TEXT("executed"), TEXT("Test driver return")),
+            TEXT("Return operation changed under passive recording"))) return false;
+        if (!Check(Recorder.GetInitialSnapshot().PublicState == Initial.PublicState &&
+            AcceptedCase.Before.PublicState == Initial.PublicState &&
+            AcceptedCase.After.PublicState != Recorder.GetLastClosedCase().After.PublicState,
+            TEXT("Later mutations changed value-owned historical snapshots"))) return false;
+
+        // Filled-child custody moves to the other original actor. Explicit End rescans and rebinds it;
+        // receipts before a newly discovered child subscription remain explicitly unobserved.
+        if (!Recorder.BeginCase(TEXT("DriverFilledBagMove"))) return false;
+        const auto BagMoved = Transfer(Bag, Grid.Get(), 1, TEXT("Harness.FilledMove.ReturnValue"));
+        auto* MovedChild = FindChild(Bag);
+        if (!Check(BagMoved.IsCommitted() && MovedChild && MovedChild->GetOwner() == Grid->GetOwner() &&
+            KnownItems.Last()->GetInventoryManager() == MovedChild &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 4250000 &&
+            Recorder.EndCase(TEXT("DriverFilledBagMove"), TEXT("executed"), TEXT("Test driver filled graph move")),
+            TEXT("Filled graph move changed custody/mass under recording"))) return false;
+        const auto FilledCase = Recorder.GetLastClosedCase();
+        if (!Check(FilledCase.After.bComplete && FilledCase.After.ManagerCount == 3 && FilledCase.After.ItemCount == 7 &&
+            FilledCase.After.PublicState.Contains(MovedChild->GetPathName()) && Recorder.GetBindingCount() == 3,
+            TEXT("Recorder omitted or duplicated the filled graph after original-actor custody transfer"))) return false;
+        if (!Recorder.BeginCase(TEXT("DriverFilledBagReturn"))) return false;
+        const auto BagReturned = Transfer(Bag, Slot.Get(), 1, TEXT("Harness.FilledReturn.ReturnValue"));
+        if (!Check(BagReturned.IsCommitted() && FindChild(Bag) && FindChild(Bag)->GetOwner() == Slot->GetOwner() &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 3000000 &&
+            Recorder.EndCase(TEXT("DriverFilledBagReturn"), TEXT("executed"), TEXT("Test driver filled graph return")),
+            TEXT("Filled graph did not return through the original public operation"))) return false;
+        Recorder.Stop(TEXT("ExplicitHarnessStop"));
+        const int32 StoppedRows = Recorder.GetRows().Num();
+        const int32 StoppedCommits = CountRows(Recorder, TEXT("InventoryCommitDelegate"));
+        Recorder.Stop(TEXT("IdempotentStop"));
+        const auto Removed = Remove(KnownItems.Last().Get());
+        return Check(Removed.IsCommitted() && !Recorder.IsActive() && Recorder.GetBindingCount() == 0 &&
+            !Recorder.HasLifecycleBinding() && Recorder.GetRows().Num() == StoppedRows &&
+            CountRows(Recorder, TEXT("InventoryCommitDelegate")) == StoppedCommits && Recorder.WasFlushSuccessful(),
+            TEXT("Stop retained a live delegate or changed the driver's post-stop outcome"));
+    }
+
+    static FHorizonInventoryOperationResult Remove(UHorizonInventoryItemInstance* Item)
+    {
+        FHorizonInventoryOperationRequest Request;
+        Request.OperationId = FGuid::NewGuid();
+        Request.Operation = EHorizonInventoryOperationType::Remove;
+        Request.SourceItem = Item;
+        Request.Amount = Item->GetGameItemAmount();
+        return Item->GetInventoryManager()->SubmitInventoryOperation(Request);
+    }
+
+    bool Cleanup()
+    {
+        bool bOk = true;
+        for (int32 Index = KnownItems.Num() - 1; Index >= 0; --Index)
+        {
+            auto* Item = KnownItems[Index].Get();
+            if (!IsValid(Item) || !IsValid(Item->GetInventoryManager()) ||
+                !Item->GetInventoryManager()->ContainItemInstance(Item)) continue;
+            bOk &= Remove(Item).IsCommitted();
+        }
+        TArray<UHorizonInventoryItemInstance*> GridItems, SlotItems;
+        Grid->GetItemInstances(GridItems);
+        Slot->GetItemInstances(SlotItems);
+        return Check(bOk && GridItems.IsEmpty() && SlotItems.IsEmpty() &&
+            Grid->QueryInventoryWeight().CurrentWeightUnits == 0,
+            TEXT("Recorder harness could not remove only its tracked public setup items"));
+    }
+
+    FAutomationTestBase& Test;
+    FRecorder Recorder;
+    TWeakObjectPtr<UWorld> World;
+    TWeakObjectPtr<UHorizonInventoryGridBasedManagerComponent> Grid;
+    TWeakObjectPtr<UHorizonInventorySlotBasedManagerComponent> Slot;
+    TArray<TWeakObjectPtr<UHorizonInventoryItemInstance>> KnownItems;
+    FString Output;
+    double Deadline = 0.0;
+};
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHrr0026OperatorRecorderPublicOperations,
+    "_Validation.HorizonRPGDemo.GridWeightUI.OperatorRecorder.PublicOperations",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)
+
+bool FHrr0026OperatorRecorderPublicOperations::RunTest(const FString&)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(HrrOperatorRecorderHarness13::FPublicRun(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHrr0026OperatorRecorderLifecycle,
+    "_Validation.HorizonRPGDemo.GridWeightUI.OperatorRecorder.Lifecycle",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)
+
+bool FHrr0026OperatorRecorderLifecycle::RunTest(const FString&)
+{
+    using namespace HrrOperatorRecorderHarness13;
+    UWorld::InitializationValues Values;
+    Values.RequiresHitProxies(false).ShouldSimulatePhysics(false).EnableTraceCollision(false)
+        .CreateNavigation(false).CreateAISystem(false).AllowAudioPlayback(false).CreatePhysicsScene(false);
+    TStrongObjectPtr<UWorld> World(UWorld::CreateWorld(EWorldType::Game, false,
+        MakeUniqueObjectName(GetTransientPackage(), UWorld::StaticClass(), TEXT("HrrRecorderLifecycleWorld")),
+        GetTransientPackage(), false, ERHIFeatureLevel::Num, &Values));
+    if (!TestTrue(TEXT("Actual isolated recorder harness UWorld was created"), World.IsValid())) return false;
+    AActor* Owner = World->SpawnActor<AActor>();
+    if (!Owner) { World->DestroyWorld(false); AddError(TEXT("Lifecycle harness actor unavailable")); return false; }
+    auto* Grid = NewObject<UHorizonInventoryGridBasedManagerComponent>(Owner);
+    auto* Slot = NewObject<UHorizonInventorySlotBasedManagerComponent>(Owner);
+    Owner->AddInstanceComponent(Grid);
+    Owner->AddInstanceComponent(Slot);
+    Grid->RegisterComponent();
+    Slot->RegisterComponent();
+    Grid->InitInventoryGrid(FHorizonInventoryGridBasedGridSize(4, 4), false);
+    Slot->InitInventorySlot(4, false);
+    FRecorder Recorder;
+    const FString Output = FreshOutput(TEXT("Lifecycle"));
+    bool bPassed = TestTrue(TEXT("Recorder binds only weak native harness roots"),
+        Recorder.Start(World.Get(), Grid, Slot, {}, Output));
+    bPassed &= TestTrue(TEXT("Begin open case before real world teardown"), Recorder.BeginCase(TEXT("WorldTeardown")));
+    // Actual engine destruction dispatches FWorldDelegates::OnWorldCleanup; no manual global broadcast.
+    World->DestroyWorld(false);
+    bPassed &= TestFalse(TEXT("Actual UWorld cleanup stopped the recorder"), Recorder.IsActive());
+    bPassed &= TestEqual(TEXT("Actual cleanup unsubscribed managers"), Recorder.GetBindingCount(), 0);
+    bPassed &= TestFalse(TEXT("Actual cleanup unsubscribed world lifecycle"), Recorder.HasLifecycleBinding());
+    bPassed &= TestEqual(TEXT("Actual cleanup wrote one session stop"), CountRows(Recorder, TEXT("SessionStop")), 1);
+    bPassed &= TestEqual(TEXT("Open case is interrupted, never passed"), CountRows(Recorder, TEXT("InterruptedCase")), 1);
+    bPassed &= TestTrue(TEXT("Stop reason comes from actual WorldCleanup"), Recorder.GetRows().Last().Contains(TEXT("WorldCleanup")));
+    bPassed &= TestTrue(TEXT("Actual cleanup flushed evidence"), Recorder.WasFlushSuccessful());
+    const int32 RowCount = Recorder.GetRows().Num();
+    Recorder.Stop(TEXT("RepeatedStopAfterWorldCleanup"));
+    bPassed &= TestEqual(TEXT("Repeated stop is idempotent"), Recorder.GetRows().Num(), RowCount);
+    World.Reset();
+    AddInfo(TEXT("RECORDER_LIFECYCLE|RecorderHarness=1|ActualDestroyWorld=1|GUIAcceptance=0|InputInjected=0|Output=") + Output);
+    return bPassed;
 }
 
 #endif // WITH_DEV_AUTOMATION_TESTS
