@@ -2,6 +2,7 @@
 
 
 #include "HorizonRPGDemoLibrary.h"
+#include "Type/HorizonGameItemDefinitionValidation.h"
 
 // StructUtils
 #include "StructUtils/InstancedStruct.h"
@@ -28,17 +29,21 @@ bool UHorizonRPGDemoLibrary::GetItemFragment(const FInstancedStruct& InInstanced
 	return bResult;
 }
 
-float UHorizonRPGDemoLibrary::GetItemPrice(const FInstancedStruct& InInstancedStruct)
+float UHorizonRPGDemoLibrary::GetItemPrice(const TArray<FInstancedStruct>& InFragments)
 {
-	float result = 0.0f;
-	FHorizonRPGDemoGameItemTableRowFragment fragment;
-	bool bSuccess = GetItemFragment(InInstancedStruct, fragment);
-	if(bSuccess)
+	FHorizonGameItemTableRow Row;
+	Row.CustomDataFragments = InFragments;
+	if (!FHorizonGameItemDefinitionValidation::ValidateRow(Row)) return 0.0f;
+	const FHorizonRPGDemoGameItemTableRowFragment* Selected = nullptr;
+	for (const FInstancedStruct& Fragment : InFragments)
 	{
-		result = fragment.ItemPrice;
+		if (const auto* Candidate = Fragment.GetPtr<FHorizonRPGDemoGameItemTableRowFragment>())
+		{
+			if (Selected) return 0.0f;
+			Selected = Candidate;
+		}
 	}
-
-	return result;
+	return Selected ? Selected->ItemPrice : 0.0f;
 }
 
 bool UHorizonRPGDemoLibrary::IsChunkInstalled(int32 InChunkID, bool bIsPersistentDownloadDir)

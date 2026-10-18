@@ -8,6 +8,7 @@
 #include "HorizonInventoryItemInstance.h"
 #include "UObject/UObjectHash.h"
 #include "DataTable/HorizonGameItemTableRow.h"
+#include "Type/HorizonGameItemDefinitionValidation.h"
 #include "DataTable/HorizonInventoryWeightTableRowFragment.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Button.h"
@@ -128,10 +129,8 @@ void AuditGridDefaults(const UHorizonInventoryGridBasedManagerComponent* Grid, c
     {
         const auto& Definition = Grid->DefaultGameItemDatas[Index].ItemDefinition;
         UE_LOG(LogGridWeightUIAssets, Display,
-            TEXT("GRID_UI_SEED_ID|Index=%d|Registry=%s|Item=%s|Table=%s|Row=%s"), Index,
-            *Safe(Definition.RegistryId.RegistryType.ToString()), *Safe(Definition.RegistryId.ItemName.ToString()),
-            *Safe(GetPathNameSafe(Definition.GameItemDataTableRowHandle.DataTable)),
-            *Safe(Definition.GameItemDataTableRowHandle.RowName.ToString()));
+            TEXT("GRID_UI_SEED_ID|Index=%d|Registry=%s|Item=%s"), Index,
+            *Safe(Definition.RegistryId.RegistryType.ToString()), *Safe(Definition.RegistryId.ItemName.ToString()));
     }
 }
 
@@ -169,7 +168,7 @@ const FHorizonInventoryWeightTableRowFragment* InspectWeight(
 {
     const FHorizonInventoryWeightTableRowFragment* Weight = nullptr;
     Count = 0;
-    bUnexpected = false;
+    bUnexpected = !FHorizonGameItemDefinitionValidation::ValidateRow(Row);
     auto Inspect = [&](const FInstancedStruct& Fragment, bool bInventory)
     {
         const UScriptStruct* Type = Fragment.GetScriptStruct();
@@ -180,9 +179,7 @@ const FHorizonInventoryWeightTableRowFragment* InspectWeight(
             bUnexpected |= !bInventory || Type != FHorizonInventoryWeightTableRowFragment::StaticStruct() || !Weight;
         }
     };
-    Inspect(Row.InventoryDataFragment, true);
     for (const auto& Fragment : Row.InventoryDataFragments) { Inspect(Fragment, true); }
-    Inspect(Row.CustomDataFragment, false);
     for (const auto& Fragment : Row.CustomDataFragments) { Inspect(Fragment, false); }
     return Weight;
 }

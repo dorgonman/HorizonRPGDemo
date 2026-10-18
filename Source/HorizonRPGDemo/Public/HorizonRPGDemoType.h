@@ -31,7 +31,7 @@ struct FHorizonRPGDemoGameItemTableRow : public FHorizonGameItemTableRow
 public:
 	FHorizonRPGDemoGameItemTableRow()
 	{
-		CustomDataFragment.InitializeAs(FHorizonRPGDemoGameItemTableRowFragment::StaticStruct());
+		CustomDataFragments.Add(FInstancedStruct::Make<FHorizonRPGDemoGameItemTableRowFragment>());
 
 		//InventoryDataFragments.Add(
 		//	FInstancedStruct(FHorizonInventoryItemTableRowFragment_GridBased::StaticStruct()));

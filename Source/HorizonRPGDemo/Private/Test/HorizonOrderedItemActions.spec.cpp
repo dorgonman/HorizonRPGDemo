@@ -2,6 +2,8 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
 #include "HorizonRPGDemoHealthAdmissionAction.h"
+#include "HorizonRPGDemoLibrary.h"
+#include "DataTable/HorizonInventoryWeightTableRowFragment.h"
 
 #include "AbilitySystemComponent.h"
 #include "Component/HorizonInventoryGridBasedManagerComponent.h"
@@ -55,8 +57,6 @@ public:
         Inventory->InitInventoryGrid(FHorizonInventoryGridBasedGridSize(4, 4), false);
         FHorizonGameItemDefinition Definition;
         Definition.RegistryId.ItemName = TEXT("HealingPotion01");
-        Definition.GameItemDataTableRowHandle.DataTable = Table;
-        Definition.GameItemDataTableRowHandle.RowName = TEXT("HealingPotion01");
         Item = Cast<UHorizonInventoryGridBasedItemInstance>(Inventory->CreateInventoryItemInstance(
             UHorizonInventoryGridBasedItemInstance::StaticClass(), Definition, false));
         if (!Item) { return false; }
@@ -87,6 +87,36 @@ public:
     UHorizonInventoryGridBasedItemInstance* Item = nullptr;
     FHorizonInventoryConsumableOperationRequest Request;
 };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonCanonicalPriceDemoTest,
+    "Plugin.HorizonRPGDemo.DefinitionNormalization.CanonicalPrice",
+    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)
+
+bool FHorizonCanonicalPriceDemoTest::RunTest(const FString& Parameters)
+{
+    TArray<FInstancedStruct> Fragments;
+    TestEqual(TEXT("Missing optional price returns zero"), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);
+    FHorizonRPGDemoGameItemTableRowFragment Price;
+    Price.ItemPrice = 73.0f;
+    Fragments.Add(FInstancedStruct::Make(Price));
+    TestEqual(TEXT("Unique canonical price is retained"), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 73.0f);
+    FHorizonRPGDemoGameItemTableRowFragment Cast;
+    TestTrue(TEXT("Single-entry casting utility remains available"), UHorizonRPGDemoLibrary::GetItemFragment(Fragments[0], Cast));
+    TestEqual(TEXT("Casting retains the same authored value"), Cast.ItemPrice, 73.0f);
+    Price.ItemPrice = 41.0f;
+    Fragments.Add(FInstancedStruct::Make(Price));
+    TestEqual(TEXT("Duplicate singleton prices do not select precedence"), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);
+    TestEqual(TEXT("First conflicting value is unchanged"), Fragments[0].Get<FHorizonRPGDemoGameItemTableRowFragment>().ItemPrice, 73.0f);
+    TestEqual(TEXT("Second conflicting value is unchanged"), Fragments[1].Get<FHorizonRPGDemoGameItemTableRowFragment>().ItemPrice, 41.0f);
+    Fragments.SetNum(1);
+    Fragments.AddDefaulted();
+    TestEqual(TEXT("Malformed empty entry rejects the collection"), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);
+    Fragments.SetNum(1);
+    Fragments.Add(FInstancedStruct::Make<FHorizonInventoryWeightTableRowFragment>());
+    TestEqual(TEXT("Inventory data cannot enter the custom-fragment family"), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);
+    TestEqual(TEXT("Invalid family rejection leaves both entries intact"), Fragments.Num(), 2);
+    return true;
 }
 
 BEGIN_DEFINE_SPEC(FHorizonOrderedItemActionsDemoSpec,

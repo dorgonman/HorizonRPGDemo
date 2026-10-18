@@ -8,6 +8,7 @@
 #include "DataTable/HorizonGameItemTableRow.h"
 #include "DataTable/HorizonInventoryWeightTableRowFragment.h"
 #include "HorizonInventoryItemInstance.h"
+#include "Type/HorizonGameItemInventoryDefinition.h"
 
 #include "DataRegistry.h"
 #include "DataRegistrySource_DataTable.h"
@@ -34,16 +35,8 @@ const FName BagContentsKey(TEXT("BagContents"));
 template<typename T>
 const T* FindUniqueFragment(const FHorizonGameItemTableRow& Row)
 {
-    const T* Found = Row.InventoryDataFragment.GetPtr<T>();
-    for (const FInstancedStruct& Fragment : Row.InventoryDataFragments)
-    {
-        if (const T* Candidate = Fragment.GetPtr<T>())
-        {
-            if (Found) { return nullptr; }
-            Found = Candidate;
-        }
-    }
-    return Found;
+    const auto Result = FHorizonGameItemInventoryDefinitionResolver::Resolve<T>(Row, {});
+    return Result.bValid ? Result.Fragment : nullptr;
 }
 
 const FHorizonWeightDemoSeedItem* FindUniqueSeed(

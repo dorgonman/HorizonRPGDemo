@@ -29,7 +29,7 @@ public:
 
 
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
-	static float GetItemPrice(const FInstancedStruct& InInstancedStruct);
+	static float GetItemPrice(const TArray<FInstancedStruct>& InFragments);
 
 
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")

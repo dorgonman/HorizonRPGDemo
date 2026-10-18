@@ -2122,8 +2122,7 @@ private:
             FHorizonGameItemDefinition Definition;
             Definition.RegistryId = FDataRegistryId(FName(TEXT("DR_GameItem")), Expected.Key);
             const auto* Row = Definition.GetGameItemTableRow();
-            const FHorizonInventoryWeightTableRowFragment* Fragment = Row
-                ? Row->InventoryDataFragment.GetPtr<FHorizonInventoryWeightTableRowFragment>() : nullptr;
+            const FHorizonInventoryWeightTableRowFragment* Fragment = nullptr;
             bool bDuplicate = false;
             if (Row) for (const auto& Entry : Row->InventoryDataFragments)
             {
@@ -4921,13 +4920,11 @@ private:
     FString ItemState(const UHorizonInventoryItemInstance* Item) const
     {
         FString Text = FString::Printf(TEXT("Object=%s|Class=%s|Id=%s|Amount=%d|Outer=%s|Custody=%s")
-            TEXT("|Created=%lld|Modified=%lld|Registry=%s|FallbackTable=%s|FallbackRow=%s"),
+            TEXT("|Created=%lld|Modified=%lld|Registry=%s"),
             *Item->GetPathName(), *Item->GetClass()->GetPathName(), *Item->GetInstanceId().ToString(),
             Item->GetGameItemAmount(), *GetPathNameSafe(Item->GetOuter()), *GetPathNameSafe(Item->GetInventoryManager()),
             Item->CreatedTime.GetTicks(), Item->LastModifiedTime.GetTicks(),
-            *Item->GetGameItemDefinition().RegistryId.ToString(),
-            *GetPathNameSafe(Item->GetGameItemDefinition().GameItemDataTableRowHandle.DataTable),
-            *Item->GetGameItemDefinition().GameItemDataTableRowHandle.RowName.ToString());
+            *Item->GetGameItemDefinition().RegistryId.ToString());
         Text += StructText(Item->GetGameItemData());
         for (int32 Id : Item->GetOccupiedInventorySlotIDs()) Text += TEXT("|Slot=") + FString::FromInt(Id);
         if (IsValid(Item->GetInventoryManager())) Text += StructText(Item->GetInventoryManager()->GetInventoryItemPlacement(Item));
@@ -5100,7 +5097,6 @@ private:
             Item->GetInstanceId().IsValid() && !KnownIds.Contains(Item->GetInstanceId()) &&
             Item->GetOuter() == Owner && Item->GetInventoryManager() == Owner && Owner->ContainItemInstance(Item) &&
             Item->GetGameItemAmount() == Amount && Item->GetGameItemDefinition().RegistryId == Request.ItemDefinition.RegistryId &&
-            Item->GetGameItemDefinition().GameItemDataTableRowHandle == Request.ItemDefinition.GameItemDataTableRowHandle &&
             Item->GetGameItemDefinition().GetGameItemTableRow() == Recipe && Delta.ItemInstanceId == Item->GetInstanceId() &&
             !Delta.BeforeInventory && Delta.BeforeAmount == 0 && Delta.BeforeSlotIDs.IsEmpty() &&
             Delta.AfterInventory == Owner && Delta.AfterAmount == Amount && !Delta.AfterSlotIDs.IsEmpty() &&
@@ -5135,12 +5131,10 @@ private:
         KnownIds.Add(Item->GetInstanceId());
         KnownStates.Add(ItemState(Item));
         Record(FString::Printf(TEXT("MANUAL_SETUP_ITEM|Name=%s|Object=%s|Id=%s|Class=%s|Amount=%d")
-            TEXT("|Registry=%s|FallbackTable=%s|FallbackRow=%s|Outer=%s|Custody=%s|Anchor=%d")
+            TEXT("|Registry=%s|Outer=%s|Custody=%s|Anchor=%d")
             TEXT("|Created=%lld|Modified=%lld|Normalized=%d|Footprint=%s|Placement=%s|Data=%s|Weight=%s"),
             Name, *Item->GetPathName(), *Item->GetInstanceId().ToString(), *Item->GetClass()->GetPathName(), Amount,
             *Item->GetGameItemDefinition().RegistryId.ToString(),
-            *GetPathNameSafe(Item->GetGameItemDefinition().GameItemDataTableRowHandle.DataTable),
-            *Item->GetGameItemDefinition().GameItemDataTableRowHandle.RowName.ToString(),
             *GetPathNameSafe(Item->GetOuter()), *GetPathNameSafe(Item->GetInventoryManager()), Delta.AfterAnchorSlotID,
             Item->CreatedTime.GetTicks(), Item->LastModifiedTime.GetTicks(), int32(GridItem && GridItem->HasNormalizedLiveItemGrid()),
             bGridShape ? *StructText(Footprint) : TEXT("UnavailableForNativeBaseCargo"),
