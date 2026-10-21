@@ -17,6 +17,7 @@ public class HorizonRPGDemo : ModuleRules
 			"GameplayTags",
 			"InputCore",
             "DataRegistry",
+            "GameFeatures",
         });
 		PublicDependencyModuleNames.AddRange(new string[] {
             "HorizonGameItem",
