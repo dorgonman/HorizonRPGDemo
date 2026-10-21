@@ -10,6 +10,7 @@
 #include "Component/HorizonInventoryBaseManagerComponent.h"
 #include "EdGraphSchema_K2.h"
 #include "HorizonGameItem.h"
+#include "HorizonInventoryItemInstance.h"
 #include "K2Node_CallFunction.h"
 #include "K2Node_Event.h"
 #include "K2Node_IfThenElse.h"
@@ -497,6 +498,339 @@ bool Run(const FString& Params, const FString& Mode)
 }
 }
 
+namespace Sale
+{
+const TCHAR* RemoveId = TEXT("A920FB9E463604FEB85452A9BDC39F3F");
+const TCHAR* GetterId = TEXT("6DD1DBC343874B2EBA670CA22E4CB08D");
+const TCHAR* EntryId = TEXT("A0A0903D401A201DFA64AE8D5A164217");
+
+bool Check(bool Condition, const TCHAR* Message)
+{
+    if (!Condition) UE_LOG(LogProvisionalDropGuard, Error, TEXT("SALE_ASSET_ERROR|%s"), Message);
+    return Condition;
+}
+
+UEdGraphNode* Node(UBlueprint* Blueprint, const TCHAR* Guid)
+{
+    FGuid Id;
+    if (!FGuid::ParseExact(Guid, EGuidFormats::Digits, Id)) return nullptr;
+    UEdGraphNode* Found = nullptr;
+    TArray<UEdGraph*> Graphs;
+    Blueprint->GetAllGraphs(Graphs);
+    for (UEdGraph* Graph : Graphs) if (Graph && Graph->GetName() == TEXT("SellItem"))
+        for (UEdGraphNode* Value : Graph->Nodes) if (Value && Value->NodeGuid == Id)
+        { if (Found) return nullptr; Found = Value; }
+    return Found;
+}
+
+bool OrderedLinks(UEdGraphPin* From, const TArray<UEdGraphPin*>& Expected)
+{
+    return Purchase::Links(From, Expected) && From->LinkedTo == Expected;
+}
+
+struct FShape
+{
+    Purchase::FShape Purchase;
+    UK2Node_CallFunction* Remove = nullptr;
+    UEdGraphPin* Selector = nullptr;
+    UEdGraphPin* GetterOutput = nullptr;
+    UEdGraphPin* EntryItem = nullptr;
+    FEdGraphPinType ItemType;
+    UFunction* ItemRemoveFunction = nullptr;
+    bool bFixed = false;
+};
+
+bool RemoveSignature(UFunction* Function, bool bItem, FEdGraphPinType& SelectorType)
+{
+    if (!Function || Function->GetOuterUClass() != UHorizonInventoryBaseManagerComponent::StaticClass()
+        || !Function->HasAllFunctionFlags(FUNC_Native | FUNC_BlueprintCallable)
+        || Function->HasAnyFunctionFlags(FUNC_BlueprintPure)) return false;
+    FProperty* Selector = FindFProperty<FProperty>(Function, bItem ? TEXT("InItemInstance") : TEXT("InSlotID"));
+    const auto* Object = CastField<FObjectPropertyBase>(Selector);
+    auto* Amount = FindFProperty<FIntProperty>(Function, TEXT("InAmount"));
+    auto* Parameters = FindFProperty<FStructProperty>(Function, TEXT("InRemoveItemParam"));
+    auto* Result = FindFProperty<FBoolProperty>(Function, TEXT("ReturnValue"));
+    if (!Selector || (bItem ? !Object || Object->PropertyClass != UHorizonInventoryItemInstance::StaticClass()
+        : !CastField<FIntProperty>(Selector)) || !Amount || !Parameters || !Result
+        || Parameters->Struct != FHorizonInventoryRemoveItemParam::StaticStruct()
+        || Selector->HasAnyPropertyFlags(CPF_OutParm | CPF_ReferenceParm | CPF_ReturnParm)
+        || Amount->HasAnyPropertyFlags(CPF_OutParm | CPF_ReferenceParm | CPF_ReturnParm)
+        || !Parameters->HasAllPropertyFlags(CPF_Parm | CPF_ConstParm | CPF_OutParm | CPF_ReferenceParm)
+        || !Result->HasAllPropertyFlags(CPF_Parm | CPF_ReturnParm)) return false;
+    int32 Count = 0;
+    for (TFieldIterator<FProperty> It(Function); It; ++It) if (It->HasAnyPropertyFlags(CPF_Parm))
+    {
+        if (*It != Selector && *It != Amount && *It != Parameters && *It != Result) return false;
+        ++Count;
+    }
+    return Count == 4 && GetDefault<UEdGraphSchema_K2>()->ConvertPropertyToPinType(Selector, SelectorType);
+}
+
+bool Shape(UBlueprint* Blueprint, FShape& Out)
+{
+    if (!Purchase::Shape(Blueprint, Out.Purchase) || !Out.Purchase.bFixed) return false;
+    Out.Remove = Cast<UK2Node_CallFunction>(Node(Blueprint, RemoveId));
+    auto* Getter = Cast<UK2Node_CallFunction>(Node(Blueprint, GetterId));
+    UEdGraphNode* Entry = Node(Blueprint, EntryId);
+    UFunction* SlotRemove = UHorizonInventoryBaseManagerComponent::StaticClass()->FindFunctionByName(TEXT("RemoveItemBySlotID"));
+    Out.ItemRemoveFunction = UHorizonInventoryBaseManagerComponent::StaticClass()->FindFunctionByName(TEXT("RemoveItemWithParam"));
+    FEdGraphPinType SlotType;
+    if (!RemoveSignature(SlotRemove, false, SlotType) || !RemoveSignature(Out.ItemRemoveFunction, true, Out.ItemType)
+        || !Out.Remove || Out.Remove->Pins.Num() != 7 || !Getter || Getter->Pins.Num() != 2 || !Entry || Entry->Pins.Num() != 3
+        || Entry->GetClass()->GetPathName() != TEXT("/Script/BlueprintGraph.K2Node_FunctionEntry")
+        || Getter->GetTargetFunction() != UHorizonInventoryItemInstance::StaticClass()->FindFunctionByName(TEXT("GetOccupiedInventorySlotID"))
+        || Out.Remove->FunctionReference.IsSelfContext()
+        || Out.Remove->FunctionReference.GetMemberParentClass() != UHorizonInventoryBaseManagerComponent::StaticClass()) return false;
+    const bool bOldFunction = Out.Remove->GetTargetFunction() == SlotRemove
+        && Out.Remove->FunctionReference.GetMemberName() == TEXT("RemoveItemBySlotID");
+    const bool bFixedFunction = Out.Remove->GetTargetFunction() == Out.ItemRemoveFunction
+        && Out.Remove->FunctionReference.GetMemberName() == TEXT("RemoveItemWithParam");
+    if (bOldFunction == bFixedFunction) return false;
+    using Purchase::Pin;
+    Out.Selector = Pin(Out.Remove, bOldFunction ? TEXT("InSlotID") : TEXT("InItemInstance"),
+        TEXT("F656C4D44CAAE24B3C19B088E06CF8EF"), EGPD_Input, bOldFunction ? UEdGraphSchema_K2::PC_Int : UEdGraphSchema_K2::PC_Object);
+    Out.GetterOutput = Pin(Getter, TEXT("ReturnValue"), TEXT("C641A88C4858149BE75C738E3296294A"), EGPD_Output, UEdGraphSchema_K2::PC_Int);
+    Out.EntryItem = Pin(Entry, TEXT("InGameItemInstance"), TEXT("823AF6834D3E44C106F474A64676ED91"), EGPD_Output, UEdGraphSchema_K2::PC_Object);
+    auto* GetterSelf = Pin(Getter, TEXT("self"), TEXT("763E31604C7C49F02B16C291A9BD47E8"), EGPD_Input, UEdGraphSchema_K2::PC_Object);
+    auto* DefinitionSelf = Pin(Node(Blueprint, TEXT("059367314B0716651FF51EAB8E911F1E")), TEXT("self"),
+        TEXT("F2B5CE384471187D3891579D6DD5A96C"), EGPD_Input, UEdGraphSchema_K2::PC_Object);
+    auto* EntryAmount = Pin(Entry, TEXT("InAmount"), TEXT("3271CE5641B3F68367CFF1A555A578B8"), EGPD_Output, UEdGraphSchema_K2::PC_Int);
+    auto* Execute = Pin(Out.Remove, TEXT("execute"), TEXT("E45A84424217E0BE729A91A19C485FEC"), EGPD_Input, UEdGraphSchema_K2::PC_Exec);
+    auto* Then = Pin(Out.Remove, TEXT("then"), TEXT("6996712842913F38522D6589183CEA4D"), EGPD_Output, UEdGraphSchema_K2::PC_Exec);
+    auto* Self = Pin(Out.Remove, TEXT("self"), TEXT("1C5B9C57443AFA85642308A7DCEA79F9"), EGPD_Input, UEdGraphSchema_K2::PC_Object);
+    auto* Amount = Pin(Out.Remove, TEXT("InAmount"), TEXT("769D230D48C7854CF0D8A9A4F8124C2B"), EGPD_Input, UEdGraphSchema_K2::PC_Int);
+    auto* Parameters = Pin(Out.Remove, TEXT("InRemoveItemParam"), TEXT("4EC5868144F98797BBBD068D676331E6"), EGPD_Input, UEdGraphSchema_K2::PC_Struct);
+    auto* Return = Pin(Out.Remove, TEXT("ReturnValue"), TEXT("7923F16A4DAE7D67693B849C8E31131E"), EGPD_Output, UEdGraphSchema_K2::PC_Boolean);
+    auto* InputExec = Pin(Node(Blueprint, TEXT("B27170214EFD3F7C5CAB4EBB205E415C")), TEXT("OutputPin"),
+        TEXT("AFCBE3124E9ADC570B3848928705184B"), EGPD_Output, UEdGraphSchema_K2::PC_Exec);
+    auto* Branch = Node(Blueprint, TEXT("A3391AC74061414444F6D79C41DC93B1"));
+    auto* BranchExec = Pin(Branch, TEXT("execute"), TEXT("8F104CCC41DDDA016966AC9EB8CC8579"), EGPD_Input, UEdGraphSchema_K2::PC_Exec);
+    auto* BranchCondition = Pin(Branch, TEXT("Condition"), TEXT("CA90930A4971DE664BA66BA8F8AAA3C3"), EGPD_Input, UEdGraphSchema_K2::PC_Boolean);
+    auto* Manager = Pin(Node(Blueprint, TEXT("962D3AB540C13FFEDB6F148ABF3868E5")), TEXT("HorizonInventorySlotBasedManager"),
+        TEXT("DD4B9BE94888D1FAD74AA9A6F40B4590"), EGPD_Output, UEdGraphSchema_K2::PC_Object);
+    auto* LocalParameters = Pin(Node(Blueprint, TEXT("890B2AB04E74A95F52C86FAE81803AF4")), TEXT("removeItemParam"),
+        TEXT("BD4682C642BB1E2EFF5D15B41F20F360"), EGPD_Output, UEdGraphSchema_K2::PC_Struct);
+    FEdGraphPinType ParameterType;
+    if (!Out.Selector || Out.Remove->Pins[3] != Out.Selector || !Out.GetterOutput || !Out.EntryItem || !GetterSelf
+        || Out.Selector->PinType != (bOldFunction ? SlotType : Out.ItemType)
+        || Out.Selector->DefaultValue != (bOldFunction ? TEXT("0") : TEXT(""))
+        || Out.Selector->AutogeneratedDefaultValue != (bOldFunction ? TEXT("0") : TEXT(""))
+        || Out.Selector->DefaultObject || !Out.Selector->DefaultTextValue.IsEmpty()
+        || Out.EntryItem->PinType.PinSubCategoryObject != UHorizonInventoryItemInstance::StaticClass()
+        || !Out.EntryItem->PinType.bIsReference || !Out.EntryItem->PinType.bIsConst
+        || GetterSelf->PinType.PinSubCategoryObject != UHorizonInventoryItemInstance::StaticClass()
+        || !Self || Self->PinType.PinSubCategoryObject != UHorizonInventoryBaseManagerComponent::StaticClass()
+        || !Parameters || !GetDefault<UEdGraphSchema_K2>()->ConvertPropertyToPinType(
+            FindFProperty<FProperty>(Out.ItemRemoveFunction, TEXT("InRemoveItemParam")), ParameterType)
+        || Parameters->PinType != ParameterType || !Parameters->PinType.bIsConst || !Parameters->PinType.bIsReference
+        || !OrderedLinks(Execute, {InputExec}) || !OrderedLinks(InputExec, {Execute})
+        || !OrderedLinks(Then, {BranchExec}) || !OrderedLinks(BranchExec, {Then})
+        || !OrderedLinks(Self, {Manager}) || !OrderedLinks(Manager, {Self})
+        || !OrderedLinks(Amount, {EntryAmount}) || !OrderedLinks(EntryAmount, {Amount})
+        || !OrderedLinks(Parameters, {LocalParameters}) || !OrderedLinks(LocalParameters, {Parameters})
+        || !OrderedLinks(Return, {BranchCondition}) || !OrderedLinks(BranchCondition, {Return})
+        || !OrderedLinks(GetterSelf, {Out.EntryItem}) || !OrderedLinks(DefinitionSelf, {Out.EntryItem})) return false;
+    const bool Old = bOldFunction && OrderedLinks(Out.Selector, {Out.GetterOutput})
+        && OrderedLinks(Out.GetterOutput, {Out.Selector}) && OrderedLinks(Out.EntryItem, {DefinitionSelf, GetterSelf});
+    const bool Fixed = bFixedFunction && OrderedLinks(Out.Selector, {Out.EntryItem})
+        && OrderedLinks(Out.GetterOutput, {}) && OrderedLinks(Out.EntryItem, {DefinitionSelf, GetterSelf, Out.Selector});
+    Out.bFixed = Fixed;
+    return Old != Fixed;
+}
+
+bool NormalizeLinks(FString& Value, bool bHasLinks)
+{
+    const FString Token(TEXT(",LinkedTo=("));
+    const int32 Start = Value.Find(Token, ESearchCase::CaseSensitive);
+    const FString Marker(TEXT(",LinkedTo=<APPROVED_SALE_EDGE>"));
+    if (!bHasLinks)
+    {
+        return Start == INDEX_NONE && Value.ReplaceInline(TEXT(",PersistentGuid="),
+            *(Marker + TEXT(",PersistentGuid=")), ESearchCase::CaseSensitive) == 1;
+    }
+    const int32 End = Value.Find(TEXT(")"), ESearchCase::CaseSensitive, ESearchDir::FromStart, Start + Token.Len());
+    if (Start == INDEX_NONE || End == INDEX_NONE || Value.Find(Token, ESearchCase::CaseSensitive,
+        ESearchDir::FromStart, Start + 1) != INDEX_NONE) return false;
+    Value = Value.Left(Start) + Marker + Value.Mid(End + 1);
+    return true;
+}
+
+bool Capture(UBlueprint* Blueprint, const FShape& Scope, FString& Protected, FString& Raw)
+{
+    FString IgnoredPurchaseProtected;
+    const bool Captured = Purchase::Capture(Blueprint, Scope.Purchase, IgnoredPurchaseProtected, Raw);
+    // Start with the full raw capture: Sale never inherits Purchase's four approved-field waivers.
+    Protected = Raw;
+    if (!Captured || !Scope.Remove || !Scope.Selector || !Scope.GetterOutput || !Scope.EntryItem) return false;
+    const FString NodePrefix = FString::Printf(TEXT("Node=%s|Index=%d|Class=%s|Properties="),
+        *Scope.Remove->NodeGuid.ToString(), Scope.Remove->GetGraph()->Nodes.IndexOfByKey(Scope.Remove), *Scope.Remove->GetClass()->GetPathName());
+    const FString NodeRecord = NodePrefix + Purchase::Properties(Scope.Remove);
+    FString NormalizedNode = NodeRecord;
+    const FString FunctionField = FString::Printf(TEXT("MemberName=\"%s\""), *Scope.Remove->FunctionReference.GetMemberName().ToString());
+    if ((Scope.Remove->FunctionReference.GetMemberName() != TEXT("RemoveItemBySlotID")
+        && Scope.Remove->FunctionReference.GetMemberName() != TEXT("RemoveItemWithParam"))
+        || NormalizedNode.ReplaceInline(*FunctionField, TEXT("MemberName=\"<APPROVED_SALE_REMOVE_FUNCTION>\""), ESearchCase::CaseSensitive) != 1
+        || Protected.ReplaceInline(*NodeRecord, *NormalizedNode, ESearchCase::CaseSensitive) != 1) return false;
+    int32 Records = 1;
+    for (UEdGraphPin* Pin : {Scope.Selector, Scope.GetterOutput, Scope.EntryItem, Scope.Purchase.LoadGeneratedTolerance})
+    {
+        if (!Pin) return false;
+        FString Value;
+        if (!Pin->ExportTextItem(Value, PPF_Delimited)) return false;
+        const FString Prefix = FString::Printf(TEXT("Pin=%s|Index=%d|"), *Pin->GetOwningNode()->NodeGuid.ToString(),
+            Pin->GetOwningNode()->Pins.IndexOfByKey(Pin));
+        const FString Original = Prefix + Value;
+        if (Pin == Scope.Purchase.LoadGeneratedTolerance)
+        {
+            const FString Field = FString::Printf(TEXT("(PinId=%s,"), *Pin->PinId.ToString());
+            if (Value.ReplaceInline(*Field, TEXT("(PinId=<LOAD_GENERATED_TOLERANCE_ID>,"), ESearchCase::CaseSensitive) != 1) return false;
+        }
+        else
+        {
+            if (!NormalizeLinks(Value, !Pin->LinkedTo.IsEmpty())) return false;
+            if (Pin == Scope.Selector)
+            {
+                const bool Old = Pin->PinName == TEXT("InSlotID");
+                const FString Name = FString::Printf(TEXT("PinName=\"%s\""), *Pin->PinName.ToString());
+                const FString Category = FString::Printf(TEXT("PinType.PinCategory=\"%s\""), *Pin->PinType.PinCategory.ToString());
+                const FString Object = Old ? TEXT("PinType.PinSubCategoryObject=None")
+                    : TEXT("PinType.PinSubCategoryObject=\"/Script/CoreUObject.Class'/Script/HorizonInventory.HorizonInventoryItemInstance'\"");
+                if (Value.ReplaceInline(*Name, TEXT("PinName=\"<APPROVED_SALE_SELECTOR>\""), ESearchCase::CaseSensitive) != 1
+                    || Value.ReplaceInline(*Category, TEXT("PinType.PinCategory=\"<APPROVED_SALE_SELECTOR>\""), ESearchCase::CaseSensitive) != 1
+                    || Value.ReplaceInline(*Object, TEXT("PinType.PinSubCategoryObject=<APPROVED_SALE_SELECTOR>"), ESearchCase::CaseSensitive) != 1
+                    || Value.ReplaceInline(TEXT(",DefaultValue=\"0\""), TEXT(""), ESearchCase::CaseSensitive) != (Old ? 1 : 0)
+                    || Value.ReplaceInline(TEXT(",AutogeneratedDefaultValue=\"0\""), TEXT(""), ESearchCase::CaseSensitive) != (Old ? 1 : 0)
+                    || Value.Contains(TEXT(",DefaultValue=")) || Value.Contains(TEXT(",AutogeneratedDefaultValue="))) return false;
+            }
+            ++Records;
+        }
+        if (Protected.ReplaceInline(*Original, *(Prefix + Value), ESearchCase::CaseSensitive) != 1) return false;
+    }
+    return Records == 4 && !Protected.IsEmpty();
+}
+
+bool Run(const FString& Params, const FString& Mode)
+{
+    const bool Repair = Mode == TEXT("Repair");
+    FString Directory, ExpectedProject, ExpectedAsset, ExpectedProtectedPath, ExpectedProtectedHash;
+    FParse::Value(*Params, TEXT("SaleReportDir="), Directory);
+    FParse::Value(*Params, TEXT("ExpectedSaleProject="), ExpectedProject);
+    FParse::Value(*Params, TEXT("ExpectedSalePreimage="), ExpectedAsset);
+    FParse::Value(*Params, TEXT("ExpectedSaleProtectedFile="), ExpectedProtectedPath);
+    FParse::Value(*Params, TEXT("ExpectedSaleProtected="), ExpectedProtectedHash);
+    FString OtherMode;
+    if (!Check((Repair || Mode == TEXT("Audit")) && !FParse::Param(*Params, TEXT("Apply"))
+        && !FParse::Value(*Params, TEXT("PurchaseMode="), OtherMode), TEXT("Use exactly SaleMode=Audit or Repair without Apply/PurchaseMode"))
+        || !Check(!Directory.IsEmpty() && !FPaths::IsRelative(Directory) && !IFileManager::Get().DirectoryExists(*Directory)
+            && !IFileManager::Get().FileExists(*Directory), TEXT("SaleReportDir must be a fresh absolute directory"))) return false;
+    Directory = FPaths::ConvertRelativePathToFull(Directory);
+    const FString Filename = FPaths::ConvertRelativePathToFull(FPackageName::LongPackageNameToFilename(Purchase::PackageName, FPackageName::GetAssetPackageExtension()));
+    if (!Check(FPaths::IsUnderDirectory(Filename, FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir()))
+        && !FPaths::IsUnderDirectory(Directory, FPaths::ConvertRelativePathToFull(FPaths::ProjectContentDir())), TEXT("Exact asset or report path is outside the allowed route"))
+        || !Check(!ExpectedProject.IsEmpty() && !FPaths::IsRelative(ExpectedProject)
+            && FPaths::IsSamePath(ExpectedProject, FPaths::ConvertRelativePathToFull(FPaths::GetProjectFilePath())), TEXT("ExpectedSaleProject must match the actual project file"))) return false;
+    FString BeforeHash, ExpectedProtected;
+    if (!Check(Purchase::Fingerprint(Filename, BeforeHash), TEXT("Cannot fingerprint exact PlayerState asset"))) return false;
+    UE_LOG(LogProvisionalDropGuard, Display, TEXT("SALE_ASSET_FILE|Asset=%s|Blake3=%s|Mode=%s"), Purchase::PackageName, *BeforeHash, *Mode);
+    if (!Check((!Repair && ExpectedAsset.IsEmpty()) || (Purchase::Digest(ExpectedAsset) && BeforeHash.Equals(ExpectedAsset, ESearchCase::IgnoreCase)),
+        TEXT("ExpectedSalePreimage does not match the actual file"))) return false;
+    if (!ExpectedProtectedPath.IsEmpty())
+    {
+        FString Hash;
+        if (!Check(!FPaths::IsRelative(ExpectedProtectedPath) && Purchase::Digest(ExpectedProtectedHash)
+            && Purchase::Fingerprint(ExpectedProtectedPath, Hash) && Hash.Equals(ExpectedProtectedHash, ESearchCase::IgnoreCase)
+            && FFileHelper::LoadFileToString(ExpectedProtected, *ExpectedProtectedPath) && !ExpectedProtected.IsEmpty(),
+            TEXT("Expected protected capture path or Blake3 is invalid"))) return false;
+    }
+    else if (!Check(!Repair && ExpectedProtectedHash.IsEmpty(), TEXT("Repair requires the independently pinned expected protected capture"))) return false;
+    if (!Check(IFileManager::Get().MakeDirectory(*Directory, true), TEXT("Cannot create fresh report directory"))) return false;
+    if (!Check(IFileManager::Get().Copy(*FPaths::Combine(Directory, TEXT("preimage.uasset")), *Filename, false) == COPY_OK,
+        TEXT("Cannot preserve exact preimage"))) return false;
+    FString PreimageHash;
+    if (!Check(Purchase::Fingerprint(FPaths::Combine(Directory, TEXT("preimage.uasset")), PreimageHash) && PreimageHash == BeforeHash,
+        TEXT("Preserved preimage differs from the admitted file"))) return false;
+    TStrongObjectPtr<UBlueprint> Blueprint(LoadObject<UBlueprint>(nullptr, *(FString(Purchase::PackageName) + TEXT(".BP_Demo_PlayerState"))));
+    bool Saved = false;
+    int32 Errors = 0, Warnings = 0;
+    FShape Scope;
+    const auto WriteCapture = [&](const TCHAR* Phase, FString& Protected)
+    {
+        FString Raw;
+        const bool Valid = Blueprint.IsValid() && Capture(Blueprint.Get(), Scope, Protected, Raw);
+        const bool Written = FFileHelper::SaveStringToFile(Raw, *FPaths::Combine(Directory, FString(Phase) + TEXT("-raw.txt")))
+            && FFileHelper::SaveStringToFile(Protected, *FPaths::Combine(Directory, FString(Phase) + TEXT("-protected.txt")));
+        return Valid && Written;
+    };
+    const auto Fail = [&](const TCHAR* Message)
+    {
+        FString FailedProtected;
+        const bool Captured = WriteCapture(TEXT("failed"), FailedProtected);
+        const bool Copied = IFileManager::Get().Copy(*FPaths::Combine(Directory, TEXT("failed-current-disk.uasset")), *Filename, false) == COPY_OK;
+        FFileHelper::SaveStringToFile(FString::Printf(TEXT("schema=HrrSaleAsset01\nsuccess=false\nsaved=%s\nerrors=%d\nwarnings=%d\nfailedCaptureValid=%s\nfailedDiskPreserved=%s\nreason=%s\n"),
+            Saved ? TEXT("true") : TEXT("false"), Errors, Warnings, Captured ? TEXT("true") : TEXT("false"),
+            Copied ? TEXT("true") : TEXT("false"), Message), *FPaths::Combine(Directory, TEXT("receipt.txt")));
+        return Check(false, Message);
+    };
+    if (!Blueprint.IsValid() || Blueprint->GetOutermost()->GetName() != Purchase::PackageName
+        || Blueprint->GetPathName() != FString(Purchase::PackageName) + TEXT(".BP_Demo_PlayerState")
+        || Blueprint->GetOutermost()->IsDirty() || !Shape(Blueprint.Get(), Scope))
+        return Fail(TEXT("Exact clean Blueprint, fixed Purchase or complete old/fixed Sale topology is unavailable"));
+    FString Before;
+    if (!WriteCapture(TEXT("before"), Before) || (!ExpectedProtected.IsEmpty() && ExpectedProtected != Before))
+        return Fail(TEXT("Before capture failed or differs from the pinned protected baseline"));
+    FString ProtectedBeforeHash, WrittenBefore;
+    const FString ProtectedBeforeFile = FPaths::Combine(Directory, TEXT("before-protected.txt"));
+    if (!Purchase::Fingerprint(ProtectedBeforeFile, ProtectedBeforeHash)
+        || !FFileHelper::LoadFileToString(WrittenBefore, *ProtectedBeforeFile) || WrittenBefore != Before)
+        return Fail(TEXT("Written before-protected capture could not be fingerprinted and read back exactly"));
+    const bool Changed = Repair && !Scope.bFixed;
+    if (Changed)
+    {
+        Blueprint->Modify();
+        Scope.Selector->BreakLinkTo(Scope.GetterOutput);
+        Scope.Remove->SetFromFunction(Scope.ItemRemoveFunction); // Preserve node, pins and their GUIDs; never reconstruct.
+        Scope.Selector->PinName = TEXT("InItemInstance");
+        Scope.Selector->PinType = Scope.ItemType;
+        Scope.Selector->DefaultValue.Empty();
+        Scope.Selector->AutogeneratedDefaultValue.Empty();
+        const auto* Schema = GetDefault<UEdGraphSchema_K2>();
+        if (Schema->CanCreateConnection(Scope.EntryItem, Scope.Selector).Response != CONNECT_RESPONSE_MAKE
+            || !Schema->TryCreateConnection(Scope.EntryItem, Scope.Selector) || !Shape(Blueprint.Get(), Scope) || !Scope.bFixed)
+            return Fail(TEXT("Exact item connection or complete fixed Sale topology failed"));
+        FString After;
+        if (!WriteCapture(TEXT("after"), After) || Before != After)
+            return Fail(TEXT("Protected content changed outside the four approved Sale records"));
+        FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Blueprint.Get());
+        FCompilerResultsLog Results;
+        FKismetEditorUtilities::CompileBlueprint(Blueprint.Get(),
+            EBlueprintCompileOptions::SkipSave | EBlueprintCompileOptions::SkipGarbageCollection, &Results);
+        Errors = Results.NumErrors; Warnings = Results.NumWarnings;
+        FString Compiled;
+        if (!Shape(Blueprint.Get(), Scope) || !Scope.bFixed || !WriteCapture(TEXT("compiled"), Compiled)
+            || Errors || Blueprint->Status == BS_Error || Compiled != Before)
+            return Fail(TEXT("Structural compile or exact protected equality failed; target was not saved"));
+        FString Current;
+        if (!Purchase::Fingerprint(Filename, Current) || Current != BeforeHash)
+            return Fail(TEXT("Input file changed before the single permitted save"));
+        FSavePackageArgs SaveArgs;
+        SaveArgs.TopLevelFlags = RF_Public | RF_Standalone;
+        SaveArgs.SaveFlags = SAVE_NoError;
+        Saved = UPackage::SavePackage(Blueprint->GetOutermost(), Blueprint.Get(), *Filename, SaveArgs);
+        if (!Saved) return Fail(TEXT("Exact target save failed; inspect retained current bytes without rollback"));
+    }
+    FString AfterHash;
+    if (!Purchase::Fingerprint(Filename, AfterHash) || (Changed ? AfterHash == BeforeHash : AfterHash != BeforeHash))
+        return Fail(TEXT("Saved or read-only file fingerprint invariant failed"));
+    const FString Receipt = FString::Printf(TEXT("schema=HrrSaleAsset01\nsuccess=true\nmode=%s\nasset=%s\nbeforeBlake3=%s\nafterBlake3=%s\nprotectedBeforeBlake3=%s\nfixed=%s\nchanged=%s\nsaved=%s\nerrors=%d\nwarnings=%d\nprotectedEqual=true\n"),
+        *Mode, Purchase::PackageName, *BeforeHash, *AfterHash, *ProtectedBeforeHash, Scope.bFixed ? TEXT("true") : TEXT("false"),
+        Changed ? TEXT("true") : TEXT("false"), Saved ? TEXT("true") : TEXT("false"), Errors, Warnings);
+    if (!FFileHelper::SaveStringToFile(Receipt, *FPaths::Combine(Directory, TEXT("receipt.txt")))) return Fail(TEXT("Cannot preserve final receipt"));
+    UE_LOG(LogProvisionalDropGuard, Display, TEXT("SALE_ASSET_COMPLETE|Success=1|Mode=%s|Fixed=%d|Changed=%d|Saved=%d|Errors=%d|Warnings=%d|Before=%s|After=%s|ProtectedBeforeBlake3=%s"),
+        *Mode, Scope.bFixed, Changed, Saved, Errors, Warnings, *BeforeHash, *AfterHash, *ProtectedBeforeHash);
+    return true;
+}
+}
+
 bool ApplyGuards(const TArray<UBlueprint*>& Blueprints)
 {
     struct FEntry { int32 Asset; const TCHAR* Graph; const TCHAR* Id; bool bComponent; };
@@ -623,6 +957,9 @@ UHorizonProvisionalDropGuardCommandlet::UHorizonProvisionalDropGuardCommandlet()
 
 int32 UHorizonProvisionalDropGuardCommandlet::Main(const FString& Params)
 {
+    FString SaleMode;
+    if (FParse::Value(*Params, TEXT("SaleMode="), SaleMode))
+        return Sale::Run(Params, SaleMode) ? 0 : 1;
     FString PurchaseMode;
     if (FParse::Value(*Params, TEXT("PurchaseMode="), PurchaseMode))
         return Purchase::Run(Params, PurchaseMode) ? 0 : 1;
