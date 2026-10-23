@@ -15,6 +15,10 @@
 #include "HorizonRPGDemoType.h"
 #include "HorizonRPGDemoLibrary.generated.h"
 
+class FHorizonRPGSnapshotRestorePreparation;
+class UHorizonInventoryBaseManagerComponent;
+class UHorizonEquipItemManagerComponent;
+
 /**
  * 
  */
@@ -23,6 +27,11 @@ class HORIZONRPGDEMO_API UHorizonRPGDemoLibrary : public UBlueprintFunctionLibra
 {
 	GENERATED_BODY()
 public:
+	/** Project caller policy: failed/pending restore never authorizes replacing an existing slot. */
+	static bool SaveLogicalSnapshotAfterRestore(FHorizonRPGSnapshotRestorePreparation& Restore,
+		const UHorizonInventoryBaseManagerComponent* Slot, const UHorizonInventoryBaseManagerComponent* Grid,
+		const UHorizonEquipItemManagerComponent* Equipment, const FString& SlotName, int32 UserIndex = 0);
+
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
 	static bool GetItemFragment(const FInstancedStruct& InInstancedStruct, FHorizonRPGDemoGameItemTableRowFragment& OutFragment);
 

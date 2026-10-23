@@ -3,6 +3,9 @@
 
 #include "HorizonRPGDemoLibrary.h"
 #include "Type/HorizonGameItemDefinitionValidation.h"
+#include "Serialization/HorizonRPGLogicalSnapshot.h"
+#include "Kismet/GameplayStatics.h"
+#include "UObject/StrongObjectPtr.h"
 
 // StructUtils
 #include "StructUtils/InstancedStruct.h"
@@ -15,6 +18,17 @@
 #include "Engine/World.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonRPGDemoLibrary)
+
+bool UHorizonRPGDemoLibrary::SaveLogicalSnapshotAfterRestore(FHorizonRPGSnapshotRestorePreparation& Restore,
+	const UHorizonInventoryBaseManagerComponent* Slot, const UHorizonInventoryBaseManagerComponent* Grid,
+	const UHorizonEquipItemManagerComponent* Equipment, const FString& SlotName, int32 UserIndex)
+{
+	if (!Restore.IsCommittedForLayouts(Slot, Grid, Equipment)) return false;
+	TStrongObjectPtr<UHorizonRPGLogicalSaveGame> Save(NewObject<UHorizonRPGLogicalSaveGame>());
+	return FHorizonRPGLogicalSnapshotService::CaptureSaveGameForLayouts(Slot, Grid, Equipment, *Save.Get())
+		&& Restore.IsCommittedForLayouts(Slot, Grid, Equipment)
+		&& UGameplayStatics::SaveGameToSlot(Save.Get(), SlotName, UserIndex);
+}
 
 
 bool UHorizonRPGDemoLibrary::GetItemFragment(const FInstancedStruct& InInstancedStruct, FHorizonRPGDemoGameItemTableRowFragment& OutFragment)
