@@ -350,7 +350,16 @@ static FAutoConsoleCommandWithWorldAndArgs Result(TEXT("Hrr.Dlc.Result"), TEXT("
     FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
     { FGuid Id; if (Args.Num() != 1 || !FGuid::Parse(Args[0], Id)) return;
       const auto Value = UHorizonDemoDLCSessionLibrary::GetDLCDeactivationResult(Id);
-      UE_LOG(LogTemp, Display, TEXT("DLC31.DeactivationResult|Outcome=%d|Detail=%s|Blockers=%d"), int32(Value.Outcome), *Value.Detail, Value.Blockers.Num()); }));
+      UE_LOG(LogTemp, Display, TEXT("DLC31.DeactivationResult|Outcome=%d|Detail=%s|Blockers=%d"), int32(Value.Outcome), *Value.Detail, Value.Blockers.Num());
+      for (int32 Index = 0; Index < Value.Blockers.Num(); ++Index)
+      {
+          const auto& Blocker = Value.Blockers[Index];
+          UE_LOG(LogTemp, Display, TEXT("DLC31.DeactivationBlocker|RequestId=%s|Index=%d|Kind=%d|ItemInstanceId=%s")
+              TEXT("|OperationId=%s|Object=%s|World=%s|Dependency=%s|Reason=%s"),
+              *Id.ToString(), Index, int32(Blocker.Kind), *Blocker.ItemInstanceId.ToString(),
+              *Blocker.OperationId.ToString(), *Blocker.ObjectPath, *Blocker.WorldPath,
+              *Blocker.DependencyPath, *Blocker.Reason);
+      } }));
 static FAutoConsoleCommandWithWorldAndArgs Release(TEXT("Hrr.Dlc.Release"), TEXT("Release only a terminal owned shutdown receipt <request-guid>."),
     FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
     { FGuid Id; if (Args.Num() != 1 || !FGuid::Parse(Args[0], Id)) return;

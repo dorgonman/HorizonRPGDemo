@@ -42,9 +42,18 @@ to Blueprint for readiness, activation and Connect:
 | `Hrr.Dlc.Status` | Actual local package/type/current-definition readiness |
 | `Hrr.Dlc.Activate` | Native activation, owned definition request and async class preparation |
 | `Hrr.Dlc.Deactivate` | Existing cooperative preflight/request and its request ID |
-| `Hrr.Dlc.Result <guid>` | Existing outcome, detail and blocker count |
+| `Hrr.Dlc.Result <guid>` | Existing outcome, detail, count and returned blocker diagnostics |
 | `Hrr.Dlc.Release <guid>` | Release a terminal receipt owned by that caller |
 | `Hrr.Dlc.Connect 127.0.0.1:38601` | Normal ClientTravel with actual local readiness |
+
+These commands emit DLC31 records to the native game log. The in-game console
+may display only command echoes; read the log for outcomes and reasons.
+Result retains the native summary and prints each returned blocker's kind,
+reason, object/world/dependency paths and any supplied item/operation IDs. The
+existing native scan bounds the returned list to 64; the console does not
+re-inspect or alter it. Unknown-coverage entries may have no item ID, and a full
+list is not a promise of exhaustive dependency coverage. Keep those limits and
+the original refusal instead of inventing a reason from an empty summary Detail.
 
 The caller must recheck readiness after asynchronous activation/preparation.
 Completion never automatically connects or authorizes work in an old world.
@@ -67,6 +76,27 @@ Use the original inventory/equipment controls for the rendered walkthrough.
 Record real input, resulting identity/custody/quantity, optional actor and native
 outcomes. Development handler calls or API-driven mutations are automation,
 even when a window is rendered. A missing GUI capability leaves this proof open.
+
+For a clean operator run, omit the consumer/network drivers, manual fixtures and
+automation selectors. In particular, -HrrDlcConsumer runs public Add/Remove
+after travel even without -HrrDlcAuto; it is not a passive operator recorder.
+Use the original NewGame button (keyboard Tab/Return is supported), the gear
+menu and its Slot/Grid page arrows.
+
+After explicit activation and current-world readiness, open the original
+**SlotBased Debug Menu**. It enumerates current registry IDs and includes
+**DLC Weapon 01**. Click that control to add the original item to PlayerState
+Slot, then click its inventory entry to equip it in LeftHand. This is the
+pre-existing Debug Menu's built-in cheat-extension Add route, not a world pickup
+or a console grant. The Base Blade can remain in its separate RightHand slot.
+For a Base control, use the original Healing Potion control. Slot Add can create
+separate one-item stacks; do not infer a merge from two button clicks. In Grid,
+single click selects/previews while double click uses the potion.
+
+Screenshots of entries, E markers, tooltips and weight footers prove rendered
+state and input outcomes. They do not expose a committed OperationId or complete
+custody/GAS state. Keep those stronger claims attached to the native transaction
+tests or actual returned blocker fields, not inferred from UI previews.
 
 Shutdown can refuse live items, equipment, GAS, pending work or unknown dependency
 coverage. Keep the full result, retire only dependencies the caller owns through
