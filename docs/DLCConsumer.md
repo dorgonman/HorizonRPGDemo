@@ -49,11 +49,16 @@ to Blueprint for readiness, activation and Connect:
 These commands emit DLC31 records to the native game log. The in-game console
 may display only command echoes; read the log for outcomes and reasons.
 Result retains the native summary and prints each returned blocker's kind,
-reason, object/world/dependency paths and any supplied item/operation IDs. The
-existing native scan bounds the returned list to 64; the console does not
-re-inspect or alter it. Unknown-coverage entries may have no item ID, and a full
-list is not a promise of exhaustive dependency coverage. Keep those limits and
-the original refusal instead of inventing a reason from an empty summary Detail.
+reason, owner/world/referenced-object/property/dependency paths, definition source
+and registration/epoch, and any supplied item/operation IDs. The returned list is
+limited to 64 rows; traversal continues after that output limit. Each synchronous
+inspection separately allows 16,384 traversal steps and depth 48. Result reports
+encountered blocker count, truncation, inspected nodes/depth, traversal completion,
+coverage completion and budget exhaustion. Blocker count describes encountered
+closures, not an exhaustive reference census. Native child-inspection nodes are
+reported separately. The console does not re-inspect or alter results.
+Unknown-coverage entries may have no item ID. Truncation, incomplete traversal and
+unknown coverage must never be interpreted as Safe.
 
 The caller must recheck readiness after asynchronous activation/preparation.
 Completion never automatically connects or authorizes work in an old world.
@@ -101,10 +106,56 @@ tests or actual returned blocker fields, not inferred from UI previews.
 Shutdown can refuse live items, equipment, GAS, pending work or unknown dependency
 coverage. Keep the full result, retire only dependencies the caller owns through
 their normal APIs, and explicitly retry. Never force an unload or clear Registry.
-The original full scene can conservatively refuse because its existing GAS
-metadata has unknown reflected dependency coverage. Empty-lifecycle success is
-separately covered by the existing minimal owned consumer tests; a refusal does
-not establish deactivation, unregister, unload, unmount or uninstall.
+The supported original full scene can complete this cycle after public retirement
+of its real DLC dependencies. The guard never performs that retirement. Retain
+the request receipt until native completion, require Completed with engine-settled
+state, and verify the actual Feature is stably Loaded (inactive). Provider query
+withdrawal alone is not deactivation. Explicit activation and fresh readiness are
+required before new DLC work. Base items remain usable while DLC is inactive.
+This does not promise unregister, unload, unmount, uninstall or native DLL unload.
+
+## Finite dependency coverage and owner extensions
+
+The collector supports the original scene's exact `FGameplayAttribute` shape:
+empty identity or an already-loaded supported attribute field with matching
+AttributeSet/ASC owner and cached name. Stale, unresolved or inconsistent identity
+remains UnknownCoverage. Other generic field paths remain unsupported. No content
+is loaded by this inspection.
+
+Exact `FGameplayTag`, `FGameplayTagContainer` and `FGameplayTagQuery` schemas contain
+only names, primitive tokens and strings. Their reflected fields are validated
+before treating them as primitive leaves; a changed schema or opaque native
+referenced-object storage still refuses. Stable UObject/CDO values are reused
+only within one synchronous inspection, after their actual values were scanned.
+Transient definition-row copies are never memoized by address. Prepare and commit
+retain the existing admission and fresh reinspection; no cross-frame snapshot is
+authorized by this optimization. Caps are unchanged.
+
+Native custom item actions default to unknown executable dependencies, including
+Blueprint classes whose nearest native implementation is custom. A trusted native
+owner may implement `CollectContentDependencyPaths` to declare its complete optional
+content-asset closure (at most 64 valid paths). The method must be synchronous,
+read-only and load-free, and include inherited native behavior. Reflected defaults
+and authored parameters still traverse normally. Returning true with no paths is
+appropriate only after auditing a pure native implementation that accesses no
+optional content assets. Do not omit real assets or declare unrelated native
+actor CDOs as proxies for compiled code/type references.
+
+The Demo health admission action opts in only for its exact native class. It
+reads the current native character/attribute/ASC and boolean parameters, and has
+no optional asset dependency, retained output or content load. Subclasses do not
+inherit this declaration. Arbitrary native/custom owners, bound delegates,
+unsupported field paths and opaque structs still refuse; the actual native
+DemoCharacter CDO's RootMotionSourceGroup remains an explicit refusal control.
+There is no map/package whitelist or general CDO/worldless-object exemption.
+
+For a new owner, review exact executable paths, asset references, reflected type
+schemas and lifetime/admission responsibility first. Add positive dependency and
+unknown/late-blocker controls before opting in. An incomplete owner declaration
+is not a safe fallback. Preserve provider epoch, shared-world inspection, pending
+native work and source-owned GAS. Cancellation only cancels local intent; it does
+not assert native completion. Connected-client and server fixed-profile rules
+below remain in force.
 
 ## Fixed session policy
 

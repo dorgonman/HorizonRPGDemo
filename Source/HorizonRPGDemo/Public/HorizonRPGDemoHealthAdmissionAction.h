@@ -23,6 +23,7 @@ class HORIZONRPGDEMO_API UHorizonRPGDemoHealthAdmissionAction : public UHorizonG
     GENERATED_BODY()
 
 public:
+    virtual bool CollectContentDependencyPaths(TArray<FSoftObjectPath>& OutPaths) const override;
     virtual UScriptStruct* GetSupportedParametersType() const override;
     virtual bool ValidateAction(const FHorizonGameItemActionContext& Context, const FInstancedStruct& Parameters,
         FHorizonGameItemActionPlan& OutPlan, FString& OutReason) const override;

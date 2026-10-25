@@ -3,6 +3,16 @@
 #include "GameFramework/HorizonRPGDemoCharacter.h"
 #include "HorizonRPGDemoAttributeSet.h"
 
+bool UHorizonRPGDemoHealthAdmissionAction::CollectContentDependencyPaths(TArray<FSoftObjectPath>& OutPaths) const
+{
+    // Do not grant this reviewed declaration to a future subclass with different executable behavior.
+    if (GetClass() != StaticClass()) return false;
+    // Audited native-only predicate: casts DemoCharacter, reads DemoAttributeSet/ASC and bool parameters.
+    // It never loads/uses content assets or accesses a target class's default object.
+    OutPaths.Reset();
+    return true;
+}
+
 UScriptStruct* UHorizonRPGDemoHealthAdmissionAction::GetSupportedParametersType() const
 {
     return FHorizonRPGDemoHealthAdmissionParameters::StaticStruct();

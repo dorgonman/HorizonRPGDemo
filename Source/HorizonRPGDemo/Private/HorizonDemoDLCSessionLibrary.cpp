@@ -351,6 +351,11 @@ static FAutoConsoleCommandWithWorldAndArgs Result(TEXT("Hrr.Dlc.Result"), TEXT("
     { FGuid Id; if (Args.Num() != 1 || !FGuid::Parse(Args[0], Id)) return;
       const auto Value = UHorizonDemoDLCSessionLibrary::GetDLCDeactivationResult(Id);
       UE_LOG(LogTemp, Display, TEXT("DLC31.DeactivationResult|Outcome=%d|Detail=%s|Blockers=%d"), int32(Value.Outcome), *Value.Detail, Value.Blockers.Num());
+      UE_LOG(LogTemp, Display, TEXT("DLC32.Coverage|RequestId=%s|Nodes=%d|NativeNodes=%lld|MemoReuse=%d|PrimitiveLeaves=%d|Depth=%d|TraversalComplete=%d|CoverageComplete=%d|BudgetExhausted=%d|TotalBlockers=%d|Returned=%d|Truncated=%d"),
+          *Id.ToString(), Value.InspectedNodeCount, static_cast<long long>(Value.NativeInspectedNodeCount),
+          Value.ReusedObjectValueCount, Value.ReviewedPrimitiveValueCount, Value.MaxInspectedDepth, int32(Value.bTraversalComplete),
+          int32(Value.bCoverageComplete), int32(Value.bTraversalBudgetExhausted), Value.TotalBlockerCount,
+          Value.Blockers.Num(), int32(Value.bBlockersTruncated));
       for (int32 Index = 0; Index < Value.Blockers.Num(); ++Index)
       {
           const auto& Blocker = Value.Blockers[Index];
@@ -359,6 +364,10 @@ static FAutoConsoleCommandWithWorldAndArgs Result(TEXT("Hrr.Dlc.Result"), TEXT("
               *Id.ToString(), Index, int32(Blocker.Kind), *Blocker.ItemInstanceId.ToString(),
               *Blocker.OperationId.ToString(), *Blocker.ObjectPath, *Blocker.WorldPath,
               *Blocker.DependencyPath, *Blocker.Reason);
+          UE_LOG(LogTemp, Display, TEXT("DLC32.BlockerPath|RequestId=%s|Index=%d|Property=%s|ReferencedObject=%s|Definition=%s|Source=%s|Registration=%llu|Epoch=%llu"),
+              *Id.ToString(), Index, *Blocker.PropertyPath, *Blocker.ReferencedObjectPath,
+              *Blocker.DefinitionId, *Blocker.SourceTablePath,
+              static_cast<unsigned long long>(Blocker.ProviderRegistrationId), static_cast<unsigned long long>(Blocker.ProviderEpoch));
       } }));
 static FAutoConsoleCommandWithWorldAndArgs Release(TEXT("Hrr.Dlc.Release"), TEXT("Release only a terminal owned shutdown receipt <request-guid>."),
     FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld*)
