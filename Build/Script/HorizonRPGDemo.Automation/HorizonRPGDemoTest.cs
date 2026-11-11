@@ -55,9 +55,14 @@ namespace UnrealGame
 
 		public override HorizonRPGDemoTestConfig GetConfiguration()
 		{
-			// just need a single client
+			// Default to one game client; EditorContext selects actual Editor automation.
 			HorizonRPGDemoTestConfig Config = base.GetConfiguration();
-			Config.MaxDuration = 5 * 600;		// 5min should be plenty
+			Config.MaxDuration = Context.TestParams.ParseValue("MaxDuration", 3000);
+			if (Context.TestParams.ParseParam("EditorContext"))
+			{
+				Config.RequireRole(UnrealTargetRole.Editor);
+				return Config;
+			}
 			int ClientCount = Context.TestParams.ParseValue("numclients", 1);
 			bool WithServer = Context.TestParams.ParseParam("server");
 

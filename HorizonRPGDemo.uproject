@@ -1,6 +1,6 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.8",
+	"EngineAssociation": "5.9",
 	"Category": "",
 	"Description": "",
 	"Modules": [
@@ -119,10 +119,6 @@
 		},
 		{
 			"Name": "SlateInspectorToolset",
-			"Enabled": true
-		},
-		{
-			"Name": "UMGToolSet",
 			"Enabled": true
 		},
 		{

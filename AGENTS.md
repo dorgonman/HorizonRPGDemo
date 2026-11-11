@@ -1,6 +1,6 @@
 # AGENTS.md — HorizonRPGDemo
 
-Unreal Engine 5.7 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
+Unreal Engine 5.9 plugin demo project. Build/test via `Build/Script/` local overrides and `Build/Base/Script/` shared scripts.
 
 ## Quick Start
 
@@ -13,6 +13,15 @@ From repo root (Git Bash on Windows):
 ## Build Commands
 
 Run from Git Bash on Windows unless noted otherwise.
+
+**Editor (Development, compile only):**
+```sh
+pixi run --manifest-path Build/Base/pixi.toml bash Build/Script/win64/editor/build_development.sh
+```
+Run this command from the repository root. The project entrypoint explicitly routes
+`CompileEditorOnly` to the existing pinned `BuildEditorAndTools.xml` graph. The shared
+`build-win64-editor-development` task at this pin routes that target to its platform
+matrix instead. Set `UNREAL_ENGINE_ROOT` to the selected installation root for the process.
 
 **Plugin (Shipping):**
 ```sh
@@ -38,6 +47,13 @@ export EXTRA_PARAMETERS='-ExecCmds="automation RunTests StartsWith:Plugin+Starts
 ```
 
 Available tests are configured via `Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemoTest.cs`.
+
+The default Gauntlet node uses a Client role through EditorGame and retains its native
+3000-second timeout. See [UE 5.9 validation](docs/ue5.9-validation.md) for the complete
+807-name union over eight fresh Client processes, 119+1+1-case Editor capture/audit/export
+lanes, focused 13/6-case demo routes,
+fresh `H:` output topology and mandatory complete-report acceptance checks.
+An interrupted wrapper returning zero is not passing evidence.
 
 ## Code Style & Conventions
 
@@ -109,6 +125,9 @@ When adding tests:
 ## Important Notes
 
 - Prefer `Build/Script/` overrides first, then `Build/Base/Script/` shared scripts
+- The UE 5.8 editor-only MCP `UMGToolSet` is absent from the selected UE 5.9 installation.
+  Its unused descriptor enablement was removed; no replacement toolset is claimed.
+  Project widgets continue to use the `UMG` and `UMGEditor` modules directly.
 - Shared scripts contain MSYS/Git-Bash conditionals (`OSTYPE == msys`)
 - On Windows, run scripts from **Git Bash**
 - No dedicated lint command; use IDE tooling for formatting

@@ -29,8 +29,8 @@ validate_output="$(powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${gu
     -ProjectPath "${project_root}/HorizonRPGDemo.uproject")"
 [[ "${validate_output}" == *"SAFE_RELOAD_CONTRACT"* ]] || \
     fail "safe restart contract validation marker missing: ${validate_output}"
-[[ "${validate_output}" == *"EngineAssociation=5.8"* ]] || \
-    fail "UE 5.8 validation marker missing: ${validate_output}"
+[[ "${validate_output}" == *"EngineAssociation=5.9"* ]] || \
+    fail "UE 5.9 validation marker missing: ${validate_output}"
 [[ "${validate_output}" == *"McpEndpoint=http://127.0.0.1:8000/mcp"* ]] || \
     fail "project MCP endpoint validation marker missing: ${validate_output}"
 
@@ -77,6 +77,62 @@ if (-not (Get-Command Get-NormalizedPath -ErrorAction SilentlyContinue)) {
     exit 4
 }
 $failures = @()
+if (-not (Get-Command Get-ProjectMcpAutoStartSettings -ErrorAction SilentlyContinue)) {
+    $failures += 'missing helper: Get-ProjectMcpAutoStartSettings'
+} else {
+    # UE 5.9 moved this settings class into the ModelContextProtocol module.
+    # Keys in the obsolete or unrelated section must never satisfy the guard.
+    $currentMcpHeader = '[/Script/ModelContextProtocol.ModelContextProtocolSettings]'
+    $obsoleteMcpHeader = '[/Script/ModelContextProtocolEngine.ModelContextProtocolSettings]'
+    $mcpValues = "ServerUrlPath=/mcp`nServerPortNumber=8000`nbAutoStartServer=True`n"
+    $mcpSettingsCases = @(
+        @{ Name = 'ue59_section'; Text = "$currentMcpHeader`n$mcpValues"; Accepted = $true }
+        @{ Name = 'obsolete_section'; Text = "$obsoleteMcpHeader`n$mcpValues"; Accepted = $false }
+        @{
+            Name = 'unrelated_section_keys'
+            Text = "$currentMcpHeader`n[Unrelated]`n$mcpValues"
+            Accepted = $false
+        }
+        @{
+            Name = 'disabled_current_section'
+            Text = "$currentMcpHeader`nServerUrlPath=/mcp`nServerPortNumber=8000`n" +
+                "bAutoStartServer=False`n[Unrelated]`nbAutoStartServer=True`n"
+            Accepted = $false
+        }
+        @{
+            Name = 'duplicate_current_sections'
+            Text = "$currentMcpHeader`n$mcpValues$currentMcpHeader`n$mcpValues"
+            Accepted = $false
+        }
+        @{
+            Name = 'obsolete_and_current_sections'
+            Text = "$obsoleteMcpHeader`n$mcpValues$currentMcpHeader`n$mcpValues"
+            Accepted = $false
+        }
+        @{
+            Name = 'duplicate_auto_start_key'
+            Text = "$currentMcpHeader`n${mcpValues}bAutoStartServer=False`n"
+            Accepted = $false
+        }
+    )
+    foreach ($settingsCase in $mcpSettingsCases) {
+        $accepted = $false
+        try {
+            $settings = Get-ProjectMcpAutoStartSettings -SettingsText $settingsCase.Text
+            $accepted = $true
+            if ($settings.Port -ne 8000 -or $settings.Path -ne '/mcp') {
+                $failures += "MCP section $($settingsCase.Name): wrong listener settings"
+            }
+        } catch {
+            if ($settingsCase.Accepted) {
+                $failures += "MCP section $($settingsCase.Name): $($_.Exception.Message)"
+            }
+        }
+        if ($accepted -ne $settingsCase.Accepted) {
+            $failures += "MCP section $($settingsCase.Name): expected Accepted=$($settingsCase.Accepted), got $accepted"
+        }
+    }
+}
 if (-not (Get-Command ConvertFrom-WindowsCommandLine -ErrorAction SilentlyContinue)) {
     $failures += 'missing helper: ConvertFrom-WindowsCommandLine'
 }
@@ -97,7 +153,7 @@ $spacedProject = [System.IO.Path]::Combine($projectDirectory, 'Project With Spac
 $normalizedSpacedProject = Get-NormalizedPath -Path $spacedProject
 $slashAndCaseVariant = $normalizedProject.Replace('/', '\').ToUpperInvariant()
 $dotSegmentVariant = [System.IO.Path]::Combine($projectDirectory, 'UnusedSegment', '..', $projectName)
-$quotedEditor = '"C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe"'
+$quotedEditor = '"C:\Program Files\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor.exe"'
 $driveAbsoluteProject = 'D:\Projects\Fully Qualified\Game.uproject'
 $uncProject = '\\server\share\Projects\Game.uproject'
 $driveRelativeProject = 'D:project.uproject'

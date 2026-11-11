@@ -10,13 +10,17 @@
 #include "Component/HorizonInventorySlotBasedManagerComponent.h"
 #include "HorizonEquipItemLibrary.h"
 #include "HorizonEquipItemManagerComponent.h"
+#include "HorizonGameItemLibrary.h"
 #include "HorizonInventoryGridBasedItemInstance.h"
 #include "HorizonInventoryItemInstance.h"
 #include "HorizonInventoryOperation.h"
 #include "HorizonInventorySlotBasedLibrary.h"
 #include "Type/HorizonGameItemDefinition.h"
+#include "Type/HorizonGameItemInventoryDefinition.h"
 
 #include "Containers/Ticker.h"
+#include "DataRegistry.h"
+#include "DataRegistrySubsystem.h"
 #include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerState.h"
@@ -24,9 +28,56 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/ScopeExit.h"
 #include "Tests/AutomationCommon.h"
+#include "UObject/StrongObjectPtr.h"
 
 namespace
 {
+bool PrepareBackpackDefinitions(FAutomationTestBase& Test, TStrongObjectPtr<UDataRegistry>& Registry)
+{
+    const FSoftObjectPath RegistryPath(
+        TEXT("/Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DR_GameItem.DR_GameItem"));
+    const FHorizonGameItemDefinition DefaultDefinition;
+    UDataRegistrySubsystem* Subsystem = UDataRegistrySubsystem::Get();
+    UDataRegistry* Before = Subsystem
+        ? Subsystem->GetRegistryForType(DefaultDefinition.RegistryId.RegistryType) : nullptr;
+    Test.AddInfo(FString::Printf(TEXT("BACKPACK_REGISTRY|Before=%p|Path=%s|Initialized=%d"),
+        Before, *GetPathNameSafe(Before), Before && Before->IsInitialized()));
+
+    // Editor registry-map entries are weak; retain the real asset through the latent test and cleanup.
+    Registry.Reset(Cast<UDataRegistry>(RegistryPath.TryLoad()));
+    const bool bLoadRequested = Subsystem && Registry.IsValid() && Subsystem->LoadRegistryPath(RegistryPath);
+    UDataRegistry* Selected = Subsystem
+        ? Subsystem->GetRegistryForType(DefaultDefinition.RegistryId.RegistryType) : nullptr;
+    const bool bRegistryReady = bLoadRequested && Selected == Registry.Get()
+        && FSoftObjectPath(Selected) == RegistryPath
+        && Selected->GetRegistryType() == DefaultDefinition.RegistryId.RegistryType.GetName()
+        && Selected->IsInitialized();
+    Test.AddInfo(FString::Printf(
+        TEXT("BACKPACK_REGISTRY|Retained=%p|Selected=%p|Path=%s|Initialized=%d|LoadRequested=%d|Ready=%d"),
+        Registry.Get(), Selected, *GetPathNameSafe(Selected), Selected && Selected->IsInitialized(),
+        bLoadRequested, bRegistryReady));
+    if (!Test.TestTrue(TEXT("Load and retain the exact shipped Backpack registry"), bRegistryReady))
+    {
+        return false;
+    }
+
+    bool bAllAcquired = true;
+    for (const FName Row : {FName(TEXT("Backpack_Small")), FName(TEXT("Arrow_Wooden_Fire"))})
+    {
+        FHorizonGameItemDefinition Definition;
+        Definition.RegistryId.ItemName = Row;
+        FDataRegistryLookup Lookup;
+        const bool bResolved = Selected->ResolveDataRegistryId(Lookup, Definition.RegistryId) && Lookup.IsValid();
+        const bool bAcquired = bResolved && UHorizonGameItemLibrary::AcquireGameItemTableRow(Definition,
+            FDataRegistryItemAcquiredCallback::CreateLambda([](const FDataRegistryAcquireResult&) {}));
+        Test.AddInfo(FString::Printf(TEXT("BACKPACK_REGISTRY_ROW|Id=%s|Resolved=%d|Lookup=%s|Acquire=%d"),
+            *Definition.RegistryId.ToString(), bResolved, *Lookup.ToString(), bAcquired));
+        bAllAcquired &= Test.TestTrue(FString::Printf(
+            TEXT("Request required Backpack admission definition: %s"), *Definition.RegistryId.ToString()), bAcquired);
+    }
+    return bAllAcquired;
+}
+
 UWorld* GetDemoAutomationWorld()
 {
     if (!GEngine) { return nullptr; }
@@ -39,6 +90,31 @@ UWorld* GetDemoAutomationWorld()
         }
     }
     return nullptr;
+}
+
+bool VerifyRequiredBackpackDefinition(FAutomationTestBase& Test,
+    const FHorizonGameItemDefinition& Definition, const FHorizonGameItemInventoryDefinitionView& View)
+{
+    using FResolver = FHorizonGameItemInventoryDefinitionResolver;
+    TArray<FString> CurrentDiagnostics;
+    const bool bCurrent = FResolver::IsCurrent(View, &CurrentDiagnostics);
+    Test.AddInfo(FString::Printf(
+        TEXT("BACKPACK_DEFINITION|Id=%s|Availability=%d|Row=%d|Owner=%d|Current=%d|Verified=%d|")
+        TEXT("Source=%s|Table=%s|Package=%s|ResolvedRow=%s|Diagnostics=%s|CurrentDiagnostics=%s"),
+        *Definition.RegistryId.ToString(), static_cast<int32>(View.Availability),
+        View.Row != nullptr, View.Owner.IsValid(), bCurrent, View.Provenance.bSourceVerified,
+        *View.Provenance.RegistrySourceTablePath, *View.Provenance.TablePath,
+        *View.Provenance.PackageName, *View.Provenance.RowName.ToString(),
+        *FString::Join(View.Diagnostics, TEXT(",")), *FString::Join(CurrentDiagnostics, TEXT(","))));
+    const bool bHasRow = Test.TestNotNull(FString::Printf(
+        TEXT("Required Backpack admission definition row: %s"), *Definition.RegistryId.ToString()), View.Row);
+    const bool bHasOwner = Test.TestTrue(FString::Printf(
+        TEXT("Required Backpack admission definition owner: %s"), *Definition.RegistryId.ToString()),
+        View.Owner.IsValid());
+    const bool bAvailable = Test.TestTrue(FString::Printf(
+        TEXT("Required Backpack admission definition available and current: %s"), *Definition.RegistryId.ToString()),
+        View.Availability == EHorizonGameItemDefinitionAvailability::Available && bCurrent);
+    return bHasRow && bHasOwner && bAvailable;
 }
 
 FHorizonInventoryOperationRequest MakeBackpackRequest(
@@ -74,6 +150,7 @@ BEGIN_DEFINE_SPEC(FHorizonBackpackCapacityAdmissionSpec,
     TWeakObjectPtr<AHorizonRPGDemoCharacter> Character;
     TWeakObjectPtr<UHorizonEquipItemManagerComponent> Equipment;
     TWeakObjectPtr<UHorizonInventorySlotBasedManagerComponent> CapacityInventory;
+    TStrongObjectPtr<UDataRegistry> DemoRegistry;
     virtual bool RunTest(const FString& Parameters) override;
 END_DEFINE_SPEC(FHorizonBackpackCapacityAdmissionSpec)
 
@@ -82,18 +159,34 @@ bool FHorizonBackpackCapacityAdmissionSpec::RunTest(const FString& Parameters)
     Character.Reset();
     Equipment.Reset();
     CapacityInventory.Reset();
+    if (!PrepareBackpackDefinitions(*this, DemoRegistry))
+    {
+        DemoRegistry.Reset();
+        return false;
+    }
     if (!AutomationOpenMap(TestMapPath.GetLongPackageName(), true))
     {
         AddError(FString::Printf(TEXT("Could not open Demo map: %s"), *TestMapPath.ToString()));
+        DemoRegistry.Reset();
         return false;
     }
-    return FAutomationSpecBase::RunTest(Parameters);
+    const bool bQueued = FAutomationSpecBase::RunTest(Parameters);
+    if (!bQueued)
+    {
+        DemoRegistry.Reset();
+    }
+    return bQueued;
 }
 
 void FHorizonBackpackCapacityAdmissionSpec::Define()
 {
     Describe(TestMapPath.GetLongPackageName(), [this]()
     {
+        AfterEach([this]()
+        {
+            DemoRegistry.Reset();
+        });
+
         LatentBeforeEach(FTimespan::FromSeconds(120.0), [this](const FDoneDelegate& Done)
         {
             FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda(
@@ -143,8 +236,12 @@ void FHorizonBackpackCapacityAdmissionSpec::Define()
             BackpackDefinition.RegistryId.ItemName = TEXT("Backpack_Small");
             FHorizonGameItemDefinition OverflowDefinition;
             OverflowDefinition.RegistryId.ItemName = TEXT("Arrow_Wooden_Fire");
-            if (!BackpackDefinition.GetGameItemTableRow() ||
-                !OverflowDefinition.GetGameItemTableRow())
+            using FResolver = FHorizonGameItemInventoryDefinitionResolver;
+            const auto BackpackView = FResolver::GetDefinitionView(BackpackDefinition);
+            const auto OverflowView = FResolver::GetDefinitionView(OverflowDefinition);
+            const bool bBackpackReady = VerifyRequiredBackpackDefinition(*this, BackpackDefinition, BackpackView);
+            const bool bOverflowReady = VerifyRequiredBackpackDefinition(*this, OverflowDefinition, OverflowView);
+            if (!bBackpackReady || !bOverflowReady)
             {
                 AddError(TEXT("Shipped Backpack and overflow definitions must resolve"));
                 return;

@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-Validates or executes the supported UE 5.8 Editor restart and MCP reconnect workflow.
+Validates or executes the supported UE 5.9 Editor restart and MCP reconnect workflow.
 
 .DESCRIPTION
 HorizonRPGDemo does not support in-process package reload during Blueprint migration.
-Supplying PackagePath is always rejected before mutation. Use Restart with a UE 5.8
+Supplying PackagePath is always rejected before mutation. Use Restart with a UE 5.9
 EngineRoot to close only the Editor running this exact project, relaunch it without
 Live Coding, and prove MCP initialize plus tools/list on the project-owned listener.
 
@@ -26,13 +26,43 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$ExpectedEngineAssociation = "5.8"
+$ExpectedEngineAssociation = "5.9"
 $ProtocolVersion = "2025-11-25"
 
 function Get-NormalizedPath {
     param([Parameter(Mandatory = $true)][string]$Path)
 
     return [System.IO.Path]::GetFullPath($Path).TrimEnd('\', '/').Replace('\', '/').ToLowerInvariant()
+}
+
+function Get-ProjectMcpAutoStartSettings {
+    param([Parameter(Mandatory = $true)][string]$SettingsText)
+
+    $settingsSection = '/Script/ModelContextProtocol.ModelContextProtocolSettings'
+    if ($SettingsText -match '(?m)^\[/Script/ModelContextProtocolEngine\.ModelContextProtocolSettings\][ \t]*\r?$') {
+        throw "Obsolete MCP settings section; UE 5.9 requires [$settingsSection]."
+    }
+    $sectionMatches = [regex]::Matches($SettingsText,
+        '(?ms)^\[' + [regex]::Escape($settingsSection) + '\][ \t]*\r?\n(?<Settings>.*?)(?=^\[|\z)')
+    if ($sectionMatches.Count -ne 1) {
+        throw "Expected exactly one UE 5.9 MCP settings section [$settingsSection]."
+    }
+    $section = $sectionMatches[0].Groups['Settings'].Value
+    $portMatches = [regex]::Matches($section, '(?m)^ServerPortNumber=([^\r\n]*)')
+    $pathMatches = [regex]::Matches($section, '(?m)^ServerUrlPath=([^\r\n]*)')
+    $autoStartMatches = [regex]::Matches($section, '(?m)^bAutoStartServer=([^\r\n]*)')
+    $port = 0
+    if ($portMatches.Count -ne 1 -or $pathMatches.Count -ne 1 -or $autoStartMatches.Count -ne 1 -or
+        -not [int]::TryParse($portMatches[0].Groups[1].Value.Trim(), [ref]$port) -or
+        $port -lt 1 -or $port -gt 65535 -or
+        $pathMatches[0].Groups[1].Value.Trim() -notmatch '^/\S*$' -or
+        $autoStartMatches[0].Groups[1].Value.Trim() -ne 'True') {
+        throw "Project MCP auto-start settings are incomplete in [$settingsSection]."
+    }
+    return [pscustomobject]@{
+        Port = $port
+        Path = $pathMatches[0].Groups[1].Value.Trim()
+    }
 }
 
 function Test-WindowsFullyQualifiedPath {
@@ -644,7 +674,7 @@ function Invoke-ReplacementEditorMcpOrchestration {
     try {
         while ($true) {
             if ($EditorProcess.HasExited) {
-                throw "UE 5.8 Editor exited with code $($EditorProcess.ExitCode) before MCP became ready."
+                throw "UE 5.9 Editor exited with code $($EditorProcess.ExitCode) before MCP became ready."
             }
 
             $currentListeners = @(Get-PortListeners -Port $McpPort)
@@ -785,15 +815,9 @@ $engineSettingsPath = Join-Path $ProjectRoot "Config\DefaultEngine.ini"
 $mcpSettings = Get-Content -LiteralPath $mcpSettingsPath -Raw
 $engineSettings = Get-Content -LiteralPath $engineSettingsPath -Raw
 
-$portMatch = [regex]::Match($mcpSettings, '(?m)^ServerPortNumber=(\d+)\s*$')
-$pathMatch = [regex]::Match($mcpSettings, '(?m)^ServerUrlPath=(/[^\r\n]+)\s*$')
-if (-not $portMatch.Success -or -not $pathMatch.Success -or
-    $mcpSettings -notmatch '(?m)^bAutoStartServer=True\s*$') {
-    throw "Project MCP auto-start settings are incomplete."
-}
-
-$McpPort = [int]$portMatch.Groups[1].Value
-$McpPath = $pathMatch.Groups[1].Value
+$projectMcpSettings = Get-ProjectMcpAutoStartSettings -SettingsText $mcpSettings
+$McpPort = $projectMcpSettings.Port
+$McpPath = $projectMcpSettings.Path
 if ($engineSettings -notmatch [regex]::Escape("+ListenerOverrides=(Port=$McpPort,BindAddress=localhost)")) {
     throw "MCP listener $McpPort is not explicitly bound to localhost."
 }
@@ -811,11 +835,11 @@ $EngineRoot = (Resolve-Path -LiteralPath $EngineRoot).Path
 $buildVersionPath = Join-Path $EngineRoot "Engine\Build\Build.version"
 $editorPath = Join-Path $EngineRoot "Engine\Binaries\Win64\UnrealEditor.exe"
 $buildVersion = Get-Content -LiteralPath $buildVersionPath -Raw | ConvertFrom-Json
-if ($buildVersion.MajorVersion -ne 5 -or $buildVersion.MinorVersion -ne 8) {
-    throw "Only UE 5.8 is supported; EngineRoot reports $($buildVersion.MajorVersion).$($buildVersion.MinorVersion)."
+if ($buildVersion.MajorVersion -ne 5 -or $buildVersion.MinorVersion -ne 9) {
+    throw "Only UE 5.9 is supported; EngineRoot reports $($buildVersion.MajorVersion).$($buildVersion.MinorVersion)."
 }
 if (-not (Test-Path -LiteralPath $editorPath -PathType Leaf)) {
-    throw "UE 5.8 Editor executable not found: $editorPath"
+    throw "UE 5.9 Editor executable not found: $editorPath"
 }
 
 $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
@@ -886,7 +910,7 @@ $requiredTools = @("list_toolsets", "describe_toolset", "call_tool")
 
 [ordered]@{
     result = "MCP_RECONNECTED"
-    engine = "5.8"
+    engine = "5.9"
     project = $ProjectPath
     editorPid = $editorProcess.Id
     listener = "127.0.0.1:$McpPort"

@@ -29,7 +29,6 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Net/UnrealNetwork.h"
-#include "Particles/ParticleSystemComponent.h"
 #include "TimerManager.h"
 #include "UnrealEngine.h"
 #include "WorldCollision.h"

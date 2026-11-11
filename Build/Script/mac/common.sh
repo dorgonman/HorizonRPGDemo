@@ -15,7 +15,7 @@ horizon_mac_remote_root() {
 }
 
 horizon_mac_remote_engine_root() {
-    printf '%s\n' "${KANOBUILD_MAC_REMOTE_ENGINE_ROOT:-/Users/dorgon.chang/EpicGames/UE_5.7}"
+    printf '%s\n' "${KANOBUILD_MAC_REMOTE_ENGINE_ROOT:-/Users/dorgon.chang/EpicGames/UE_5.9}"
 }
 
 horizon_mac_shell_quote() {

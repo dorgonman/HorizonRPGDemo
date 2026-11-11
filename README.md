@@ -66,7 +66,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 
 ----------------------------------------------
                HorizonRPGDemo
-                 5.8.0
+                 5.9.0
           	dorgonman@hotmail.com
 ----------------------------------------------
    
@@ -74,7 +74,7 @@ How to Run Demo Project before purchase:(Only for Win64 editor build, no source 
 System Requirements
 -----------------------
 
-Supported UnrealEngine version: 5.3-5.8
+Current branch Unreal Engine version: 5.9. Use matching release tags for earlier engine versions.
  
 
 -----------------------

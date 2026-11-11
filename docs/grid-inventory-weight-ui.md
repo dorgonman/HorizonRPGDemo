@@ -7,7 +7,7 @@ replace them with the separate Canvas weight showcase.
 ## Normal entry
 
 Build the current Demo Editor with its pinned HorizonRPG plugin and the existing
-UE 5.8 toolchain. Open the project, start the configured `MainMenu`, choose
+UE 5.9 toolchain. Open the project, start the configured `MainMenu`, choose
 **New Game**, open the existing game menu, and use its inventory page controls
 to select the Grid backpack. The normal destination map is `RPGDemo_Main`.
 

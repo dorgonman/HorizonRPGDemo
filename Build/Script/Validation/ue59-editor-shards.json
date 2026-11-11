@@ -1,0 +1,242 @@
+{
+  "workItem": "HRR-TSK-0033",
+  "inventoryCount": 121,
+  "inventoryContract": "Exact 121-name union over three fresh Editor processes: 119 rendered capture cases, one standalone NullRHI asset audit, and one rendered trace consumer. No skips or count substitution; final reports and normal process shutdown are authoritative.",
+  "observedBaseline": "Intermediate/q59/r4/Result/index.json",
+  "observedBaselineSha256": "f59b956ded335fb9f57393bf4ef7b895d8995f3944a506ea4ba79951061ebbd1",
+  "observedBaselineCount": 116,
+  "observedBaselineStatus": "NONPASS: four fixture failures; five requested leaf prefixes selected zero cases.",
+  "missingLeafDeclarations": [
+    {
+      "name": "Plugin.HorizonRPG.Inventory.TraceExport",
+      "source": "Plugins/HorizonRPG/Source/InventorySystem/HorizonInventorySlotBased/Private/Test/HorizonGameItemIdentityNetwork.spec.cpp",
+      "line": 920,
+      "nativeSelector": "^Plugin.HorizonRPG.Inventory.TraceExport$"
+    },
+    {
+      "name": "Plugin.HorizonRPG.Inventory.Performance.ResizeGeometry",
+      "source": "Plugins/HorizonRPG/Source/InventorySystem/HorizonInventoryGridBased/Private/Test/HorizonInventoryOperationGridBased.spec.cpp",
+      "line": 1176,
+      "nativeSelector": "^Plugin.HorizonRPG.Inventory.Performance.ResizeGeometry$"
+    },
+    {
+      "name": "Plugin.HorizonRPG.GameItem.Magnet.FixedOverlap100",
+      "source": "Plugins/HorizonRPG/Source/GameItemSystem/HorizonGameItem/Private/Test/HorizonGameItem.spec.cpp",
+      "line": 242,
+      "nativeSelector": "^Plugin.HorizonRPG.GameItem.Magnet.FixedOverlap100$"
+    },
+    {
+      "name": "Plugin.HorizonRPG.GameItem.Magnet.Lifecycle",
+      "source": "Plugins/HorizonRPG/Source/GameItemSystem/HorizonGameItem/Private/Test/HorizonGameItem.spec.cpp",
+      "line": 292,
+      "nativeSelector": "^Plugin.HorizonRPG.GameItem.Magnet.Lifecycle$"
+    },
+    {
+      "name": "_Game.HorizonRPG.WeightDemo.ViewportInput",
+      "source": "Source/HorizonRPGDemo/Private/Test/HorizonWeightDemoScenario.spec.cpp",
+      "line": 1200,
+      "nativeSelector": "^_Game.HorizonRPG.WeightDemo.ViewportInput$"
+    }
+  ],
+  "selectionApi": "UE5.9 Automation RunTests: StartsWith: appends a period; ^full.path$ selects an exact leaf.",
+  "startupMap": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
+  "defaultCorpusOverlap": [],
+  "traceContract": {
+    "producerFlags": [
+      "-trace=net,bookmark,frame",
+      "-NetTrace=3",
+      "-traceautostart=1",
+      "-tracefile=<fresh absolute H: path>.utrace",
+      "-notraceserver"
+    ],
+    "quitCommand": "SoftQuit",
+    "shutdownQualification": "SoftQuit avoids forced termination but does not guarantee a complete final trace-buffer flush. Producer process exit, fresh nonempty capture and exact TraceExport content success are all mandatory.",
+    "workloads": [
+      "Plugin.HorizonRPG.Inventory.Performance.Iris.HorizonInventoryIrisPerfTest.ContainerWorkload60Seconds",
+      "Plugin.HorizonRPG.Inventory.Performance.Legacy.HorizonInventoryLegacyPerfTest.ContainerWorkload60Seconds"
+    ],
+    "consumerArguments": [
+      "-HRRNetTraceInput=<completed producer capture>",
+      "-HRRNetTraceOutput=<fresh absolute H: CSV path>"
+    ],
+    "requiredContent": [
+      "Exactly one HRR0019 Begin and End bookmark per Legacy/Iris mode",
+      "Disjoint workload intervals of at least 60 seconds per mode",
+      "One server game and two outgoing client connections per mode",
+      "Attributed NumFreeSlot and SlotDatas for both modes; InventoryContainer for Iris",
+      "Zero invalid ancestry, bit spans or unresolved container owners"
+    ],
+    "source": "Plugins/HorizonRPG/Source/InventorySystem/HorizonInventorySlotBased/Private/Test/HorizonGameItemIdentityNetwork.spec.cpp:919"
+  },
+  "shards": [
+    {
+      "key": "editor-producer",
+      "expectedCount": 119,
+      "automationFilter": "StartsWith:Plugin.HorizonRPG.Editor.Customization+StartsWith:Plugin.HorizonRPG.Inventory.Replication.DerivedMetadata+StartsWith:Plugin.HorizonRPG.Inventory.GridSearch+StartsWith:Plugin.HorizonRPG.Inventory.GridUIWeight.Native+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Native+StartsWith:Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify+StartsWith:Plugin.HorizonRPG.UseCase.ContentDeactivation.DemoHost.Network+StartsWith:Plugin.HorizonRPG.UseCase.LogicalSnapshot.Network+StartsWith:Plugin.HorizonRPG.GameItem.Identity.Network+StartsWith:Plugin.HorizonRPG.Inventory.Performance.Legacy+StartsWith:Plugin.HorizonRPG.Inventory.Performance.Iris+StartsWith:Plugin.HorizonRPG.Inventory.Replication.DelayedMapping+StartsWith:Plugin.HorizonRPG.GameItem.IntrinsicFragment.Network+StartsWith:Plugin.HorizonRPG.GameItem.Magnet.Network+StartsWith:Plugin.HorizonRPG.Inventory.Transaction.Network+StartsWith:Plugin.HorizonRPG.Inventory.ServerRPC.Network+StartsWith:Plugin.HorizonRPG.Inventory.EquipmentOwnership.Network+StartsWith:Plugin.HorizonRPG.Inventory.GridBased.Orientation.Network+StartsWith:Plugin.HorizonRPG.Inventory.LayoutComposition.Network+StartsWith:Plugin.HorizonRPG.Inventory.GridUIWeight.Network+StartsWith:Plugin.HorizonRPG.Inventory.Transaction.AdapterNetwork+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Viewport.Network+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Legacy+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Iris+StartsWith:Plugin.HorizonRPG.Inventory.Weight.Network+StartsWith:Plugin.HorizonRPG.Inventory.Capacity.Network+StartsWith:Project.HorizonRPGDemo.Inventory.BackpackCapacityAdmission+^Plugin.HorizonRPG.Inventory.Performance.ResizeGeometry$+^Plugin.HorizonRPG.GameItem.Magnet.FixedOverlap100$+^Plugin.HorizonRPG.GameItem.Magnet.Lifecycle$+^_Game.HorizonRPG.WeightDemo.ViewportInput$",
+      "evidenceFilter": "StartsWith:Plugin.HorizonRPG.Editor.Customization+StartsWith:Plugin.HorizonRPG.Inventory.Replication.DerivedMetadata+StartsWith:Plugin.HorizonRPG.Inventory.GridSearch+StartsWith:Plugin.HorizonRPG.Inventory.GridUIWeight.Native+StartsWith:Plugin.HorizonRPG.Inventory.Performance.ResizeGeometry+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Native+StartsWith:Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify+StartsWith:Plugin.HorizonRPG.GameItem.Magnet.FixedOverlap100+StartsWith:Plugin.HorizonRPG.GameItem.Magnet.Lifecycle+StartsWith:Plugin.HorizonRPG.UseCase.ContentDeactivation.DemoHost.Network+StartsWith:Plugin.HorizonRPG.UseCase.LogicalSnapshot.Network+StartsWith:Plugin.HorizonRPG.GameItem.Identity.Network+StartsWith:Plugin.HorizonRPG.Inventory.Performance.Legacy+StartsWith:Plugin.HorizonRPG.Inventory.Performance.Iris+StartsWith:Plugin.HorizonRPG.Inventory.Replication.DelayedMapping+StartsWith:Plugin.HorizonRPG.GameItem.IntrinsicFragment.Network+StartsWith:Plugin.HorizonRPG.GameItem.Magnet.Network+StartsWith:Plugin.HorizonRPG.Inventory.Transaction.Network+StartsWith:Plugin.HorizonRPG.Inventory.ServerRPC.Network+StartsWith:Plugin.HorizonRPG.Inventory.EquipmentOwnership.Network+StartsWith:Plugin.HorizonRPG.Inventory.GridBased.Orientation.Network+StartsWith:Plugin.HorizonRPG.Inventory.LayoutComposition.Network+StartsWith:Plugin.HorizonRPG.Inventory.GridUIWeight.Network+StartsWith:Plugin.HorizonRPG.Inventory.Transaction.AdapterNetwork+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Viewport.Network+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Legacy+StartsWith:Plugin.HorizonRPG.Inventory.PanelResize.Iris+StartsWith:Plugin.HorizonRPG.Inventory.Weight.Network+StartsWith:Plugin.HorizonRPG.Inventory.Capacity.Network+StartsWith:_Game.HorizonRPG.WeightDemo.ViewportInput+StartsWith:Project.HorizonRPGDemo.Inventory.BackpackCapacityAdmission",
+      "expectedNames": [
+        "Plugin.HorizonRPG.Editor.Customization.Animation",
+        "Plugin.HorizonRPG.Editor.Customization.GameItem",
+        "Plugin.HorizonRPG.Editor.Customization.Inventory",
+        "Plugin.HorizonRPG.GameItem.Identity.Network.HorizonGameItemIdentityNetworkTest.ServerIdentity_ReplicatesToBothClientsAndSurvivesMutation",
+        "Plugin.HorizonRPG.GameItem.IntrinsicFragment.Network.Iris.HorizonGameItemIntrinsicFragmentIrisNetworkTest.Fragments_ConvergeAndRejectClientMutation",
+        "Plugin.HorizonRPG.GameItem.IntrinsicFragment.Network.Legacy.HorizonGameItemIntrinsicFragmentLegacyNetworkTest.Fragments_ConvergeAndRejectClientMutation",
+        "Plugin.HorizonRPG.GameItem.Magnet.FixedOverlap100",
+        "Plugin.HorizonRPG.GameItem.Magnet.Lifecycle",
+        "Plugin.HorizonRPG.GameItem.Magnet.Network.Iris.HorizonMagnetIrisWireTest.EnableAuthorityOverlapAndTeardown",
+        "Plugin.HorizonRPG.GameItem.Magnet.Network.Legacy.HorizonMagnetLegacyWireTest.EnableAuthorityOverlapAndTeardown",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.CountLateJoin",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.GridCount",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.GridUnlimited",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.GridWeight",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.RejectRollback",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.SlotCount",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.SlotUnlimited",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Iris.FHorizonInventoryCapacityIrisNetworkAutomationSpec.SlotWeight",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.CountLateJoin",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.GridCount",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.GridUnlimited",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.GridWeight",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.RejectRollback",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.SlotCount",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.SlotUnlimited",
+        "Plugin.HorizonRPG.Inventory.Capacity.Network.Legacy.FHorizonInventoryCapacityLegacyNetworkAutomationSpec.SlotWeight",
+        "Plugin.HorizonRPG.Inventory.EquipmentOwnership.Network.Iris.HorizonEquipmentOwnershipIrisNetworkTest.RetainedCustody_RejectsForeignAndConvergesSlotAndGrid",
+        "Plugin.HorizonRPG.Inventory.EquipmentOwnership.Network.Legacy.HorizonEquipmentOwnershipLegacyNetworkTest.RetainedCustody_RejectsForeignAndConvergesSlotAndGrid",
+        "Plugin.HorizonRPG.Inventory.GridBased.Orientation.Network.HorizonInventoryGridBasedOrientationNetworkTest.ServerCustomGridInitialization_ReplicatesCommittedDimensionsAndSlotsToAllClients",
+        "Plugin.HorizonRPG.Inventory.GridBased.Orientation.Network.HorizonInventoryGridBasedOrientationNetworkTest.ServerRotation_ReplicatesLiveFootprintAndSlotsToAllClients",
+        "Plugin.HorizonRPG.Inventory.GridSearch.NativeExtensionPolicy",
+        "Plugin.HorizonRPG.Inventory.GridSearch.ReferenceAndBenchmark",
+        "Plugin.HorizonRPG.Inventory.GridUIWeight.Native.EquipmentRefreshAndLateBinding",
+        "Plugin.HorizonRPG.Inventory.GridUIWeight.Native.MouseRotationAndGuards",
+        "Plugin.HorizonRPG.Inventory.GridUIWeight.Native.SummaryAndRebind",
+        "Plugin.HorizonRPG.Inventory.GridUIWeight.Native.TypedOperationFeedback",
+        "Plugin.HorizonRPG.Inventory.GridUIWeight.Network.FHrr0026GridUIWeightNetworkTest.ChangedPolicyRefreshAndGenuineQueuedFeedback",
+        "Plugin.HorizonRPG.Inventory.LayoutComposition.Network.Iris.HorizonInventoryLayoutCompositionIrisNetworkTest.ColdLogicalReconstructionConverges",
+        "Plugin.HorizonRPG.Inventory.LayoutComposition.Network.Iris.HorizonInventoryLayoutCompositionIrisNetworkTest.SameClassSlotGridBaselineThenRotationAndRebind",
+        "Plugin.HorizonRPG.Inventory.LayoutComposition.Network.Legacy.HorizonInventoryLayoutCompositionLegacyNetworkTest.ColdLogicalReconstructionConverges",
+        "Plugin.HorizonRPG.Inventory.LayoutComposition.Network.Legacy.HorizonInventoryLayoutCompositionLegacyNetworkTest.SameClassSlotGridBaselineThenRotationAndRebind",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Iris.FHrr0019PanelResizeIrisTest.PopulatedTickPreservesOrderThroughResizeRemovalAddAndReconnect",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Legacy.FHrr0019PanelResizeLegacyTest.PopulatedTickPreservesOrderThroughResizeRemovalAddAndReconnect",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.CountPolicyOnly",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.DynamicReceiptDataMutation",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.EquivalentPopulatedReentry",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.NativeReceiptQuantityMutation",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.PopulatedTick",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.RejectedResizeState",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.RepeatedGeometryPolicies",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.SlotQuantityMutation",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Native.WeightPolicyOnly",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Viewport.Network.Iris.FHrr0019PanelReconnectIrisViewportTest.ReconnectLatestComposition",
+        "Plugin.HorizonRPG.Inventory.PanelResize.Viewport.Network.Legacy.FHrr0019PanelReconnectLegacyViewportTest.ReconnectLatestComposition",
+        "Plugin.HorizonRPG.Inventory.Performance.Iris.HorizonInventoryIrisPerfTest.ContainerWorkload60Seconds",
+        "Plugin.HorizonRPG.Inventory.Performance.Iris.HorizonInventoryIrisPerfTest.EquivalentResizePreservesListenerMutations",
+        "Plugin.HorizonRPG.Inventory.Performance.Iris.HorizonInventoryIrisPerfTest.ReconnectRestoresEquivalentResizeState",
+        "Plugin.HorizonRPG.Inventory.Performance.Iris.HorizonInventoryIrisPerfTest.ReconstructsSlotIndicesBeforeNetworkListeners",
+        "Plugin.HorizonRPG.Inventory.Performance.Legacy.HorizonInventoryLegacyPerfTest.ContainerWorkload60Seconds",
+        "Plugin.HorizonRPG.Inventory.Performance.Legacy.HorizonInventoryLegacyPerfTest.EquivalentResizePreservesListenerMutations",
+        "Plugin.HorizonRPG.Inventory.Performance.Legacy.HorizonInventoryLegacyPerfTest.ReconnectRestoresEquivalentResizeState",
+        "Plugin.HorizonRPG.Inventory.Performance.Legacy.HorizonInventoryLegacyPerfTest.ReconstructsSlotIndicesBeforeNetworkListeners",
+        "Plugin.HorizonRPG.Inventory.Performance.ResizeGeometry",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.CallbackEndPlay",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.ComponentUnregisterRebind",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.CorrelatedFootprintArrival.FootprintBeforeManager",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.CorrelatedFootprintArrival.ManagerBeforeFootprint",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.CustodyTransfer",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.DefinitionReadiness",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.DelayedReferenceResolution",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.FreshWorldAndTerminalReceipts",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.InitialAndEquivalentRepeat",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.ObservableChanges",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.PartialCanonicalRowsAnchorAndEpoch",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.Reentrance",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.SiblingPendingGridRetriesSlotCustody",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.UnsupportedNativeExtension",
+        "Plugin.HorizonRPG.Inventory.ProjectionNotifications.DirectRepNotify.WeightPolicyCarrier",
+        "Plugin.HorizonRPG.Inventory.Replication.DelayedMapping.Iris.HorizonInventoryIrisDelayedMappingTest.DelayedItemMappingPreservesAuthoritativeCapacityAndIndices",
+        "Plugin.HorizonRPG.Inventory.Replication.DelayedMapping.Legacy.HorizonInventoryLegacyDelayedMappingTest.DelayedItemMappingPreservesAuthoritativeCapacityAndIndices",
+        "Plugin.HorizonRPG.Inventory.Replication.DerivedMetadata.Flags",
+        "Plugin.HorizonRPG.Inventory.Replication.DerivedMetadata.RawSaveGame",
+        "Plugin.HorizonRPG.Inventory.ServerRPC.Network.HorizonInventoryServerRpcNetworkTest.OwnerAndForeignClients_EnforceRpcOwnershipAndReplicateState",
+        "Plugin.HorizonRPG.Inventory.Transaction.AdapterNetwork.Iris.HorizonInventoryOperationAdapterIrisNetworkTest.OwnedSubmitAndCrossOperations_ValidateAndConverge",
+        "Plugin.HorizonRPG.Inventory.Transaction.AdapterNetwork.Legacy.HorizonInventoryOperationAdapterLegacyNetworkTest.OwnedSubmitAndCrossOperations_ValidateAndConverge",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.DeferredResize_CancelLeavesReplicatedStateUnchanged",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.DeferredResize_RevalidatesAndCommitsOnce",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.PartialDrop_ConvergesExclusiveCustody",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.SlotShrinkAdmission_RejectsBeforeReplicatedMutation",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.SlotShrinkOverflow_ConvergesCapacityAndCustody",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Iris.HorizonInventoryOperationIrisNetworkTest.SplitThenMerge_ConvergesIdentityAndAmount",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.DeferredResize_CancelLeavesReplicatedStateUnchanged",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.DeferredResize_RevalidatesAndCommitsOnce",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.PartialDrop_ConvergesExclusiveCustody",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.SlotShrinkAdmission_RejectsBeforeReplicatedMutation",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.SlotShrinkOverflow_ConvergesCapacityAndCustody",
+        "Plugin.HorizonRPG.Inventory.Transaction.Network.Legacy.HorizonInventoryOperationLegacyNetworkTest.SplitThenMerge_ConvergesIdentityAndAmount",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.ClientPolicyAndForeignCommands_RejectAndPreserveAuthority",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.Equipment_CountExcludeAndShellContentsRetainCustody",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.FilledBagTransfer_ConvergesOldOwnerCleanupAndRealLateJoin",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.FilledBagTransfer_RollsBackBeforePublicationAndRoundTrips",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.FilledBag_PublicWorldDropPickupAndEquipmentReference_ConvergeCustodyAndWeight",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.PublicNestedCreation_RejectsRootChildAncestorAndExactBoundary",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.SplitMergeStackSwapMoveAndPartialTransfer_ConserveAndBoundMass",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Iris.FHorizonInventoryWeightIrisNetworkAutomationSpec.WorldPickup_BothActualPropertyDeliveryOrders_ReconstructCanonicalCustody",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.ClientPolicyAndForeignCommands_RejectAndPreserveAuthority",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.Equipment_CountExcludeAndShellContentsRetainCustody",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.FilledBagTransfer_ConvergesOldOwnerCleanupAndRealLateJoin",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.FilledBagTransfer_RollsBackBeforePublicationAndRoundTrips",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.FilledBag_PublicWorldDropPickupAndEquipmentReference_ConvergeCustodyAndWeight",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.PublicNestedCreation_RejectsRootChildAncestorAndExactBoundary",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.SplitMergeStackSwapMoveAndPartialTransfer_ConserveAndBoundMass",
+        "Plugin.HorizonRPG.Inventory.Weight.Network.Legacy.FHorizonInventoryWeightLegacyNetworkAutomationSpec.WorldPickup_BothActualPropertyDeliveryOrders_ReconstructCanonicalCustody",
+        "Plugin.HorizonRPG.UseCase.ContentDeactivation.DemoHost.Network.Iris.FHorizonContentDeactivationIrisNetworkTest.UnavailableOptionalAdds_RejectBeforePolicyAndPreserveAuthority",
+        "Plugin.HorizonRPG.UseCase.ContentDeactivation.DemoHost.Network.Legacy.FHorizonContentDeactivationLegacyNetworkTest.UnavailableOptionalAdds_RejectBeforePolicyAndPreserveAuthority",
+        "Plugin.HorizonRPG.UseCase.LogicalSnapshot.Network.Iris.HorizonLogicalSnapshotIrisNetworkTest.ColdReconstruction_ConvergesAndRejectsForeignCommands",
+        "Plugin.HorizonRPG.UseCase.LogicalSnapshot.Network.Legacy.HorizonLogicalSnapshotLegacyNetworkTest.ColdReconstruction_ConvergesAndRejectsForeignCommands",
+        "Project.HorizonRPGDemo.Inventory.BackpackCapacityAdmission./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main.rejects public Grid Backpack unequip before Demo GAS and Slot overflow effects",
+        "_Game.HorizonRPG.WeightDemo.ViewportInput"
+      ]
+    },
+    {
+      "key": "asset-defaults",
+      "expectedCount": 1,
+      "automationFilter": "^Plugin.HorizonRPG.Inventory.LayoutAssetDefaults.FrozenBlueprintCanonicalDefaults$",
+      "evidenceFilter": "StartsWith:Plugin.HorizonRPG.Inventory.LayoutAssetDefaults",
+      "expectedNames": [
+        "Plugin.HorizonRPG.Inventory.LayoutAssetDefaults.FrozenBlueprintCanonicalDefaults"
+      ]
+    },
+    {
+      "key": "trace-export",
+      "expectedCount": 1,
+      "automationFilter": "^Plugin.HorizonRPG.Inventory.TraceExport$",
+      "evidenceFilter": "StartsWith:Plugin.HorizonRPG.Inventory.TraceExport",
+      "expectedNames": [
+        "Plugin.HorizonRPG.Inventory.TraceExport"
+      ]
+    }
+  ],
+  "supersededPartition": {
+    "manifestSha256": "7df3d3235d4d1fe9b443b7e99fb8a85921e1f8177d74f354de3fd29b05a68bf0",
+    "preservedManifest": "Intermediate/q59/ue59-editor-shards-two-process-superseded.json",
+    "shardCounts": [
+      120,
+      1
+    ],
+    "status": "NONPASS: r38 crashed after 39 successes when later cold forced GC collected the inactive ThirdPersonMap loaded by the real asset audit. The complete 121-name inventory is unchanged; partial TSV and screenshots do not qualify the run."
+  },
+  "assetAuditContract": {
+    "process": "Standalone UnrealEditor-Cmd.exe in Editor context with NullRHI; select only the exact asset-defaults leaf and fully exit before any other shard.",
+    "input": "D:/_work/_Horizon/_artifacts/hrr-ftr0006-layout-contract-20261014/asset-packages02.txt",
+    "inputSha256": "be951333c5ef821ab6ad377a5ee88d4b655d175c1e26e189c67dc93ce2118b83",
+    "assetCount": 126,
+    "gridArchetypes": 2,
+    "mode": "Read current loaded semantics without HrrG1CompileAssets or HrrG1SaveV1Fixture; do not save or regenerate assets or fixtures.",
+    "exitCommand": "SoftQuit",
+    "forbiddenExitArgument": "-TestExit",
+    "shutdownQualification": "Require process exit zero, RequestExitWithStatus(0,0), ThirdPersonMap CleanupWorld and WorldPartition Uninitialize, and Object subsystem successfully closed. Historical forced TestExit runs prove isolated selection and output only.",
+    "historicalLaunchers": [
+      "D:/_work/_Horizon/_artifacts/hrr-ftr0006-layout-contract-20261014/BaselineNativeAudit01.ps1",
+      "D:/_work/_Horizon/_artifacts/hrr-ftr0006-layout-contract-20261014/CandidateNativeAudit01.ps1"
+    ]
+  }
+}
