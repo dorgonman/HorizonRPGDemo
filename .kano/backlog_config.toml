@@ -19,4 +19,4 @@ metric = "cosine"
 [products.horizon-rpg]
 name = "HorizonRPG"
 prefix = "HRR"
-backlog_root = "C:/Users/dorgo/.agents/skills/kano/_kano/backlog/products/horizon-rpg"
+backlog_root = "C:/Users/dorgon.chang/.agents/skills/kano/_kano/backlog/products/horizon-rpg"

@@ -9,7 +9,7 @@ exists = false
 
 [[meta.sources]]
 kind = "defaults"
-path = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog\\_shared\\defaults.toml"
+path = "C:\\Users\\dorgon.chang\\.agents\\skills\\kano\\_kano\\backlog\\_shared\\defaults.toml"
 exists = false
 
 [[meta.sources]]
@@ -24,9 +24,9 @@ agent = "system"
 
 [context]
 project_root = "D:\\_work\\_Horizon\\HorizonRPGDemo"
-backlog_root = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog"
-product_root = "D:\\_work\\_Horizon\\HorizonRPGDemo\\_kano\\backlog\\products\\HorizonRPGDemo"
-product_name = "HorizonRPGDemo"
+backlog_root = "C:\\Users\\dorgon.chang\\.agents\\skills\\kano\\_kano\\backlog"
+product_root = "C:\\Users\\dorgon.chang\\.agents\\skills\\kano\\_kano\\backlog\\products\horizon-rpg"
+product_name = "horizon-rpg"
 is_sandbox = false
 
 [config]
@@ -65,5 +65,5 @@ path = ".kano/cache/backlog/vector"
 root = ".kano/cache/backlog"
 
 [config.product]
-name = "HorizonRPGDemo"
-prefix = "HR"
+name = "horizon-rpg"
+prefix = "HRR"
