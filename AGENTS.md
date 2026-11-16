@@ -25,8 +25,18 @@ matrix instead. Set `UNREAL_ENGINE_ROOT` to the selected installation root for t
 
 **Plugin (Shipping):**
 ```sh
-./Build/Script/win64/plugin/shipping.sh
+./Build/Script/platform/win64/plugin/build_shipping.sh
 ```
+This is the canonical entrypoint the Jenkins shared library resolves for the
+plugin build (`Build/Script/platform/<platform>/<flow>/<variant>.sh` wins over
+`Build/Base/Script/...`). It packages only the shippable plugin set, which is
+exactly `Plugins/HorizonRPG/HorizonRPG.uplugin`. Test-only descriptors such as
+`Plugins/HorizonDlcSnapshotFixture` and the `Plugins/GameFeatures/*` game
+features must never be packaged for Shipping: UAT BuildPlugin builds each
+descriptor in a temporary HostProject that cannot resolve the fixture's
+dependency on the `HorizonRPG` submodule plugin. The legacy
+`./Build/Script/win64/plugin/shipping.sh` path delegates to the canonical
+script.
 
 **Standalone (Development):**
 ```sh

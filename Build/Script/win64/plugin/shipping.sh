@@ -1,22 +1,12 @@
 #!/usr/bin/env bash
-# HorizonRPGDemo - Build ONLY HorizonRPG for Win64
+# HorizonRPGDemo - Win64 plugin Shipping build (legacy local entrypoint).
+#
+# The canonical entrypoint used by Jenkins is
+# Build/Script/platform/win64/plugin/build_shipping.sh, because the shared
+# library resolves the project override at that path first. This legacy path
+# stays for local usage and delegates to the canonical script so both share a
+# single shippable-plugin allow-list.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-source "${SCRIPT_DIR}/../../../../Build/Base/Script/common.sh"
-
-HOST_PLATFORM="${HOST_PLATFORM:-Win64}"
-TARGET_PLATFORM="${TARGET_PLATFORM:-Win64}"
-TARGET_CONFIGURATION="${TARGET_CONFIGURATION:-Shipping}"
-
-build_find_plugins() {
-    local project_root="${1:-$(build_project_root)}"
-    if [[ -f "${project_root}/Plugins/HorizonRPG/HorizonRPG.uplugin" ]]; then
-        printf '%s\n' "${project_root}/Plugins/HorizonRPG/HorizonRPG.uplugin"
-    else
-        echo "ERROR: HorizonRPG not found at ${project_root}/Plugins/HorizonRPG/HorizonRPG.uplugin" >&2
-        return 1
-    fi
-}
-
-build_run_plugin "$@"
+exec bash "${SCRIPT_DIR}/../../platform/win64/plugin/build_shipping.sh" "$@"
