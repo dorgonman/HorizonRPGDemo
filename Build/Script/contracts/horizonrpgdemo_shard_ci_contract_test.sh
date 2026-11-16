@@ -95,6 +95,13 @@ if sed 's/^[[:space:]]*#.*$//' "${RUNNER}" | grep -Fq 'StartsWith:Plugin+StartsW
     fail "shard runner still carries the invalid single-process filter"
 fi
 
+# The Gauntlet node must own the per-shard Automation filter route, because the
+# Automation command cannot travel through AdditionalCommandLine.
+GAUNTLET_NODE="${PROJECT_ROOT}/Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemoTest.cs"
+[[ -f "${GAUNTLET_NODE}" ]] || fail "Gauntlet node is missing: ${GAUNTLET_NODE}"
+grep -Fq 'AutomationFilter' "${GAUNTLET_NODE}" \
+    || fail "Gauntlet node does not route the per-shard Automation filter"
+
 # The shared default masks Gauntlet test-failure exit code 152; the shard lane must
 # not inherit that mask, because the union gate is the lane's authority.
 if grep -Fq 'KANOBUILD_ACCEPT_TEST_FAILURE_EXIT_CODES' "${GAUNTLET_DIR}/run_gauntlet_test_with_msvc_coverage.sh"; then
@@ -242,11 +249,13 @@ for key, extra, additional in rows:
     # The Windows batch boundary consumes one caret per level, so the runner must
     # transport four carets for every anchored selector.
     expected_filter = shard["automationFilter"].replace("^", "^^^^")
-    expected_exec = f'-ExecCmds="automation RunTests {expected_filter};Quit"'
-    if additional.count("-ExecCmds=") != 1:
-        raise SystemExit(f"FAIL: shard {key} did not receive exactly one Automation command: {additional}")
-    if expected_exec not in additional:
-        raise SystemExit(f"FAIL: shard {key} received the wrong Automation filter: {additional}")
+    if f"-testparam:AutomationFilter={expected_filter}" not in extra:
+        raise SystemExit(f"FAIL: shard {key} did not receive -testparam:AutomationFilter={expected_filter}: {extra}")
+    # The Automation command must never travel through AdditionalCommandLine:
+    # RunUAT.bat's %* forwarding splits a quoted command at its first space, which
+    # left the CI client with "-ExecCmds=automation" and no executed test.
+    if "-ExecCmds=" in additional:
+        raise SystemExit(f"FAIL: shard {key} still routes the Automation command through AdditionalCommandLine: {additional}")
     seen.append(key)
 
 expected_keys = [item["key"] for item in manifest["shards"]]

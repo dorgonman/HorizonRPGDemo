@@ -185,18 +185,22 @@ horizon_rpg_run_shard_suite() {
 
         # -testparam:Map=... is the inherited Gauntlet AutoParam; it supplies the
         # neutral map without adding project routing code to the Gauntlet node.
+        #
+        # -testparam:AutomationFilter=... selects this shard's Automation command
+        # inside the Gauntlet node. The filter must NOT travel through
+        # AdditionalCommandLine: Build/Base hands that string to RunUAT.bat, whose
+        # %* forwarding splits a quoted Automation command at its first space. The
+        # CI client then received a truncated "-ExecCmds=automation", matched no
+        # test and never exited (Jenkins Build/Development #137).
         if [[ -n "${inherited_extra}" ]]; then
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} ${inherited_extra}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} ${inherited_extra}"
         else
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter}"
         fi
 
-        # Exactly one Automation command per fresh process.
-        if [[ -n "${inherited_additional}" ]]; then
-            export KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE="${inherited_additional} -ExecCmds=\"automation RunTests ${transport_filter};Quit\""
-        else
-            export KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE="-ExecCmds=\"automation RunTests ${transport_filter};Quit\""
-        fi
+        # Exactly one Automation command per fresh process, and it is the one the
+        # Gauntlet node builds from the shard filter above.
+        export KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE="${inherited_additional}"
 
         # The published archive is produced once from the merged canonical report.
         export KANOBUILD_SKIP_TAR=1

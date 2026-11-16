@@ -25,6 +25,9 @@ namespace UnrealGame
 		[AutoParam]
 		public string ExecCmds = "automation RunTests StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests;Quit";
         
+        [AutoParam]
+        public string AutomationFilter = "";
+        
 
         /// <summary>
         /// Applies these options to the provided app config
@@ -35,12 +38,20 @@ namespace UnrealGame
 			base.ApplyToConfig(AppConfig, ConfigRole, OtherRoles);
 
 			string Additional = AdditionalCommandLine ?? string.Empty;
-			// Build/Base suite routing supplies its selected automation command here.
+			// The CI shard lane selects one Automation filter per fresh client process
+			// through -testparam:AutomationFilter=<filter>. The filter is routed through
+			// this node instead of AdditionalCommandLine because Build/Base hands
+			// AdditionalCommandLine to RunUAT.bat, whose %* forwarding splits a quoted
+			// Automation command at its first space and leaves the client with a
+			// truncated "-ExecCmds=automation" that never runs a test.
+			string Command = string.IsNullOrEmpty(AutomationFilter ?? string.Empty)
+				? ExecCmds
+				: "automation RunTests " + AutomationFilter + ";Quit";
 			// Add the default only when the launch has no explicit ExecCmds.
 			if (Additional.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0
 				&& AppConfig.CommandLine.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0)
 			{
-				AppConfig.CommandLine += " -ExecCmds=\"" + ExecCmds + "\"";
+				AppConfig.CommandLine += " -ExecCmds=\"" + Command + "\"";
 			}
 			AppConfig.CommandLine += " -FORCELOGFLUSH " + Additional;
 			
