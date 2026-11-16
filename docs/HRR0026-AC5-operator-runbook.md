@@ -148,13 +148,31 @@ Session `D:\_work\_cleanup-20261112\runs59\accept59-droptest3` (1280x720) docume
 drop defect with the corrected release event: `shots/11-dragging.png` (drag ghost on the
 Grid cell), `shots/12-dropped.png` (release, contents unchanged).
 
-The consolidated evidence pack (screenshots, recorder session, setup result and an index
+Session `D:\_work\_cleanup-20261112\runs59\accept59-1080pb` — the **second viewport/DPI
+configuration**:
+
+| Fact | Value |
+|---|---|
+| Measured viewport | `1920x1080` (`MANUAL_SETUP_DISPLAY|MeasuredViewport=1920x1080`) |
+| Viewport UMG scale | `1.000000` |
+| Window DPI | `1.000000` |
+| Recorder cases | `grid-page-1080`, `warehouse-1080` (BeginCase/BeforeCheckpoint + EndCase/AfterExplicitCheckpoint persisted) |
+| `shots/11-grid-page-1080-gridbased.png` | full `Inventory(GridBased)` surface, footer `Weight: 3 / 5 kg | Remaining: 2 kg` rendered at 1920x1080 with real mouse input |
+
+Operator notes for this viewport: the launcher parks the 1936x1119 frame at `(-8,-31)` so the
+whole 1920x1080 client area stays on screen; moving the frame (for example onto the second
+3840x2160 display) clips the bottom of the UI and hides the weight footer. The Warehouse
+case of this session did **not** reach the Warehouse menu (the Interact-prompt click missed
+because the GameMenuHUD page was still open), so the second configuration currently covers
+the rendered Grid surface and its weight labels only.
+
+The consolidated evidence pack (screenshots, recorder sessions, setup results and an index
 with the SHA256 of every file) is stored under
 `C:\Users\dorgon.chang\.agents\skills\kano\_kano\backlog\products\horizon-rpg\artifacts\HRR-TSK-0026\ac5-operator-evidence\2026-11-14-ue59-1280x720`.
 
 Cases still open for AC5: the weight-changing drag cases (exact 5 kg fit, 4 kg stack,
 overweight rejection, return transfers, filled-container transfer, spatial rejection,
-rotation, reopen/rebind) and the 1920x1080 run, because the OS-level drop does not commit
+rotation, reopen/rebind) at both viewports, because the OS-level drop does not commit
 (§5).
 
 ## 8. Documented deviation
