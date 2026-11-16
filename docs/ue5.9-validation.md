@@ -209,6 +209,74 @@ with its exact expected identities and zero failed, skipped, in-process or not-r
 After all eight pass, apply the union gate below: all 807 names exactly once, no omissions.
 This Client corpus does not exercise Editor-only cases.
 
+## CI lane: the eight-process partition on Jenkins
+
+The eight-process partition is not only a local validation convention; it is the
+execution model the Jenkins lane must use. The CI Gauntlet lane used to run one
+standalone client process with the broad
+`StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests` filter
+(`Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemoTest.cs:26`). That single
+process produced the UNSTABLE result in Jenkins `HorizonPlugin/HorizonRPGDemo/Build/Development`
+#136 and `.../Build/Test` #65 (137 failing test completions, 124 unique failing tests):
+
+* `Plugin.HorizonRPG.GameItem.DefinitionValidation.*` replaces and then removes the
+  singleton provider hook and deliberately leaves the governed roots blocked, so every
+  later case in the same process observed `DR_GameItem:DLC01_Weapon01` with
+  Availability=0/Row=0/Owner=0. That is the ~114 cascading failures in
+  `Plugin.HorizonRPG.Inventory.SlotBased` / `Inventory.Transaction.Adapter` /
+  `GameItem` / `EquipItem` families (first failure at console line 11113,
+  2026-11-14 20:00:17).
+* The map-scoped tests load `/Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main`
+  48 times (console lines ~6947+, 19:59:32-20:01). That map auto-activates
+  `LoadGameFeaturePlugin HorizonRPGDemoDLC01` (`Ending state: Active`), so the 22
+  real-DLC fixtures (`Plugin.HorizonRPGDemo.DLCDeactivation.*`,
+  `.../DLCAvailability.*`, `.../DLCSnapshot.*`) entered in the `Active` state
+  instead of the `Registered` state they require (console lines ~16207-16251).
+
+The product therefore owns a CI entrypoint that keeps the single-node report
+contract while running the eight validated shards:
+
+| Path | Role |
+|---|---|
+| `Build/platform/win64/standalone/gauntlet/run_gauntlet_test_*.sh` | Resolution shim: the shared library checks `<projectRoot>/Build/platform/win64/standalone/gauntlet/<entrypoint>.sh` before the shared `Build/Base/Script/...` default, so this is the path Jenkins actually selects (`selectedCoverageScript=...` in the #136 console) |
+| `Build/Script/platform/win64/standalone/gauntlet/run_gauntlet_test_with_msvc_coverage.sh` | Canonical product entrypoint for the MSVC coverage variant |
+| `Build/Script/platform/win64/standalone/gauntlet/run_gauntlet_test_no_coverage.sh` | Same contract without a coverage provider |
+| `Build/Script/platform/win64/standalone/gauntlet/run_gauntlet_test_with_opencppcoverage.sh` | Same contract with the OpenCppCoverage provider |
+| `Build/Script/lib/horizon_rpg_shard_runner.sh` | The shard loop, the per-shard isolation and the canonical report publication |
+| `Build/Script/Validation/aggregate_shard_reports.py` | Merges the eight per-shard `index.json` payloads and enforces the exact 807-name union gate |
+| `Build/Script/Validation/merge_cobertura.py` | Merges the eight per-shard Cobertura payloads into the canonical coverage report |
+| `Build/Script/Validation/verify_shard_manifest_contract.py` | Proves the frozen shard manifest still satisfies the eight-shard / neutral-map / 807-name contract |
+| `Build/Script/contracts/horizonrpgdemo_shard_ci_contract_test.sh` | Engine-free contract test for the whole lane |
+
+The lane keeps the validated semantics:
+
+* one Gauntlet client process per shard, in manifest order, each with its own
+  Automation filter and its own neutral map `/Game/_HorizonRPGDemoMinimal/Map/MainMenu`;
+* the map travels through the inherited Gauntlet `Map` AutoParam
+  (`-testparam:Map=...`), which is exactly the mechanism the validated local runs used;
+* anchored leaves keep their single caret through the Windows batch forwarding
+  boundary: the runner transports four carets per selector because cmd.exe consumes one
+  caret per level (measured: 1 caret -> 0, 2 -> 0, 4 -> 1);
+* `MSYS2_ARG_CONV_EXCL` keeps `-test=` out of the MSYS path conversion, otherwise the
+  neutral map is rewritten to `C:/Program Files/Git/Game/...`;
+* the lane does **not** inherit the shared default's `KANOBUILD_ACCEPT_TEST_FAILURE_EXIT_CODES=152`
+  mask: the exact 807-name union gate decides the lane status, so a failing case fails
+  the job instead of only marking it UNSTABLE;
+* one canonical node is published: `Result/index.json` (merged),
+  `Result/junit-report.xml`, `Result/ctest-report.xml`, `Result/index.html`,
+  `Coverage/<node>/` and the single `StandaloneTestReport` archive.
+
+The gate is fail-closed. A shard that never ran, a shard missing a required case, a
+shard reporting a failed case and a shard repeating a case identity are all rejected
+with exit code 65, and no canonical report is published as passing.
+
+Per-shard evidence (the raw Gauntlet artifacts, the per-shard `Result/index.json` and
+the per-shard coverage) stays under
+`Intermediate/BuildGauntletTestReports/horizon-rpg-shards/<shard>/`, outside the
+published report tree, because the published site index globs `**/Result/index.html`
+and would otherwise publish eight duplicate raw-report cards instead of the single
+canonical node.
+
 ## Editor corpus: exact 119+1+1-name union
 
 The tracked manifest `Build/Script/Validation/ue59-editor-shards.json` records the

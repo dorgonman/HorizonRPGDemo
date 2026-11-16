@@ -1,0 +1,341 @@
+#!/usr/bin/env bash
+# HorizonRPGDemo - product-owned fresh-process shard runner for the UE 5.9 default Client corpus.
+#
+# WHY this exists
+# ---------------
+# The Jenkins Gauntlet lane runs ONE standalone client process with the broad
+# "StartsWith:Plugin+StartsWith:_Game+StartsWith:Project.Functional Tests" filter
+# (Build/Script/HorizonRPGDemo.Automation/HorizonRPGDemoTest.cs:26). That single
+# process cannot host the corpus:
+#
+#   1. Plugin.HorizonRPG.GameItem.DefinitionValidation.* replaces and then removes the
+#      singleton provider hook and deliberately leaves the governed roots blocked.
+#      Everything that runs afterwards in the SAME process observes
+#      DR_GameItem:DLC01_Weapon01 with Availability=0/Row=0/Owner=0, which produced the
+#      ~114 cascading failures in the Plugin.HorizonRPG.Inventory.* / GameItem / EquipItem
+#      families (Jenkins Build/Development #136, Build/Test #65; first failure at console
+#      line 11113, 2026-11-14 20:00:17).
+#   2. The map-scoped tests load /Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main
+#      48 times, and that map auto-activates "LoadGameFeaturePlugin HorizonRPGDemoDLC01",
+#      so the 22 real-DLC fixtures entered with native state Active instead of the
+#      Registered state they require.
+#
+# The product already validated the fix (docs/ue5.9-validation.md, reports r12-r19):
+# eight authored isolation shards, each executed in its OWN fresh Client process with
+# its own Automation filter and the neutral /Game/_HorizonRPGDemoMinimal/Map/MainMenu,
+# followed by an exact 807-name union gate. This file turns that validated local model
+# into the CI entrypoint while preserving the single-node report contract
+# (Result/index.json, Result/junit-report.xml, Result/ctest-report.xml, Coverage/<node>/).
+#
+# The shard manifest is NOT changed here: Build/Script/Validation/ue59-default-shards.json
+# stays the authority for shard keys, filters, maps and the expected 807 name sets.
+set -euo pipefail
+
+# Product-owned shard manifest (source of truth for filters, maps and expected names).
+HORIZON_RPG_SHARD_MANIFEST_REL="Build/Script/Validation/ue59-default-shards.json"
+
+# Contract failure exit code (matches the shared evidence validator convention).
+HORIZON_RPG_SHARD_CONTRACT_EXIT_CODE=65
+
+horizon_rpg_shard_manifest_path() {
+    local project_root
+    project_root="${PROJECT_ROOT:-$(build_project_root)}"
+    build_abs_path "${project_root}/${HORIZON_RPG_SHARD_MANIFEST_REL}"
+}
+
+# Print one TSV row per shard: key, expectedCount, automationFilter, map.
+horizon_rpg_shard_rows() {
+    local manifest
+    manifest="$(horizon_rpg_shard_manifest_path)"
+    if [[ ! -f "${manifest}" ]]; then
+        echo "ERROR: shard manifest not found: ${manifest}" >&2
+        return 1
+    fi
+    build_python - "${manifest}" <<'PY'
+import json
+import sys
+
+# Windows text-mode stdout would emit CRLF, and the trailing CR would travel into the
+# last TSV column (the map) because the reader splits on tabs only. Force LF.
+try:
+    sys.stdout.reconfigure(newline="\n")
+except AttributeError:  # pragma: no cover - Python < 3.7
+    pass
+
+manifest = json.loads(open(sys.argv[1], encoding="utf-8-sig").read())
+for shard in manifest["shards"]:
+    row = [
+        str(shard["key"]),
+        str(shard["expectedCount"]),
+        str(shard["automationFilter"]),
+        str(shard["map"]),
+    ]
+    for value in row:
+        if "\t" in value or "\n" in value or "\r" in value:
+            raise SystemExit("FAIL: shard manifest row contains a tab or newline")
+    print("\t".join(row))
+PY
+}
+
+# Transport the Automation filter through the Windows batch forwarding boundary.
+#
+# WHY four carets: the shared runner hands UAT its arguments through RunUAT.bat, and
+# cmd.exe consumes one caret as an escape character. Measured on this workstation
+# (Git Bash -> echoargs.bat): 1 caret -> 0 carets, 2 carets -> 0 carets, 4 carets -> 1 caret.
+# The UE 5.9 Automation filter needs the single caret to keep "^full.path$" anchored,
+# and the validated local r12-r19 runs used the same four-caret transport.
+horizon_rpg_shard_transport_filter() {
+    local filter="${1:-}"
+    printf '%s\n' "${filter//^/^^^^}"
+}
+
+# Drop any inherited -ExecCmds=... so exactly one Automation command reaches the client.
+horizon_rpg_strip_execcmds() {
+    local value="${1:-}"
+    local stripped=""
+    local token
+    local -a tokens=()
+    read -r -a tokens <<< "${value}" || true
+    for token in "${tokens[@]}"; do
+        [[ -z "${token}" ]] && continue
+        case "${token}" in
+            -ExecCmds=*) continue ;;
+        esac
+        if [[ -z "${stripped}" ]]; then
+            stripped="${token}"
+        else
+            stripped="${stripped} ${token}"
+        fi
+    done
+    printf '%s\n' "${stripped}"
+}
+
+# Run the whole shard suite and publish the single canonical CI report.
+horizon_rpg_run_shard_suite() {
+    local manifest inherited_extra inherited_additional
+    local canonical_report_root shard_workspace_root coverage_report_directory
+    local slug rows key expected_count filter map transport_filter
+    local shard_root shard_status failed_shards=0 shard_index=0
+    local -a shard_report_args=()
+    local -a shard_keys=()
+    local aggregate_status converter python_cmd sync_script
+    local inherited_qa_log_dir inherited_skip_tar
+
+    manifest="$(horizon_rpg_shard_manifest_path)"
+    if [[ ! -f "${manifest}" ]]; then
+        echo "ERROR: shard manifest not found: ${manifest}" >&2
+        return "${HORIZON_RPG_SHARD_CONTRACT_EXIT_CODE}"
+    fi
+
+    build_prepare_context || return $?
+
+    canonical_report_root="${KANOBUILD_TEST_REPORT_ROOT_DIRECTORY:-$(build_test_report_root_directory "${KANOBUILD_GAUNTLET_TARGET_PLATFORM:-${TARGET_PLATFORM}}" "Standalone")}"
+    canonical_report_root="$(build_abs_path "${canonical_report_root}")"
+
+    # Per-shard evidence stays outside the published report tree: the published site
+    # index globs "**/Result/index.html" and would otherwise publish eight duplicate
+    # "Unreal raw Gauntlet report" cards instead of the single canonical node.
+    shard_workspace_root="${HORIZON_RPG_SHARD_WORKSPACE_ROOT:-$(build_abs_path "${PROJECT_ROOT}/Intermediate/BuildGauntletTestReports/horizon-rpg-shards")}"
+    shard_workspace_root="$(build_abs_path "${shard_workspace_root}")"
+
+    slug="${KANOBUILD_GAUNTLET_TEST_NODE_NAME:-${PROJECT_NAME}Test}"
+    coverage_report_directory="$(build_abs_path "${canonical_report_root}/Coverage/${slug}")"
+
+    inherited_extra="${KANOBUILD_GAUNTLET_EXTRA_ARGS:-}"
+    inherited_additional="$(horizon_rpg_strip_execcmds "${KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE:-}")"
+    inherited_qa_log_dir="${KANOBUILD_QA_LOG_DIR:-}"
+    inherited_skip_tar="${KANOBUILD_SKIP_TAR:-}"
+
+    if [[ -n "${KANOBUILD_GAUNTLET_TEST_SUITE:-}" ]]; then
+        # The shared semantic-suite router owns its own Automation command and refuses
+        # to run next to an explicit -ExecCmds (Build/Base common.sh returns 78). The
+        # shard manifest is the authority for this lane, so the shared router is muted
+        # here and the stricter per-shard union gate replaces it.
+        build_log "Shard lane: ignoring KANOBUILD_GAUNTLET_TEST_SUITE=${KANOBUILD_GAUNTLET_TEST_SUITE}; the shard manifest owns the Automation filters."
+        unset KANOBUILD_GAUNTLET_TEST_SUITE
+    fi
+
+    build_log "Shard lane: canonical report root=${canonical_report_root}"
+    build_log "Shard lane: per-shard evidence root=${shard_workspace_root}"
+
+    rows="$(horizon_rpg_shard_rows)" || return $?
+    while IFS=$'\t' read -r key expected_count filter map; do
+        # Defensive: a Windows CRLF producer would leave a stray CR on the last column,
+        # and the CR would travel into the "-testparam:Map=" value.
+        key="${key%$'\r'}"
+        expected_count="${expected_count%$'\r'}"
+        filter="${filter%$'\r'}"
+        map="${map%$'\r'}"
+        [[ -z "${key}" ]] && continue
+        shard_index=$((shard_index + 1))
+        shard_root="$(build_abs_path "${shard_workspace_root}/${key}")"
+        transport_filter="$(horizon_rpg_shard_transport_filter "${filter}")"
+
+        build_log "Shard lane: [${shard_index}] key=${key} expected=${expected_count} map=${map}"
+        build_log "Shard lane: [${shard_index}] filter=${filter}"
+
+        rm -rf "${shard_root}"
+        mkdir -p "${shard_root}"
+
+        # Each shard owns its report root, its Gauntlet log directory and its static
+        # report root, so no shard can overwrite another shard's evidence.
+        export KANOBUILD_TEST_REPORT_ROOT_DIRECTORY="${shard_root}"
+        export KANOBUILD_QA_LOG_DIR="${shard_root}/logs"
+        export KANO_RENDER_REPORT_ROOT="${shard_root}"
+
+        # -testparam:Map=... is the inherited Gauntlet AutoParam; it supplies the
+        # neutral map without adding project routing code to the Gauntlet node.
+        if [[ -n "${inherited_extra}" ]]; then
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} ${inherited_extra}"
+        else
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map}"
+        fi
+
+        # Exactly one Automation command per fresh process.
+        if [[ -n "${inherited_additional}" ]]; then
+            export KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE="${inherited_additional} -ExecCmds=\"automation RunTests ${transport_filter};Quit\""
+        else
+            export KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE="-ExecCmds=\"automation RunTests ${transport_filter};Quit\""
+        fi
+
+        # The published archive is produced once from the merged canonical report.
+        export KANOBUILD_SKIP_TAR=1
+
+        # MSYS rewrites "/Game/..." inside "-test=Node(Map=...)" into a Windows path.
+        # Measured: default MSYS converts the neutral map to
+        # "C:/Program Files/Git/Game/_HorizonRPGDemoMinimal/Map/MainMenu"; excluding
+        # "-test=" preserves the virtual map. Same requirement as the validated run.
+        case ":${MSYS2_ARG_CONV_EXCL:-}:" in
+            *:-test=:*) ;;
+            *) export MSYS2_ARG_CONV_EXCL="${MSYS2_ARG_CONV_EXCL:+${MSYS2_ARG_CONV_EXCL}:}-test=" ;;
+        esac
+
+        set +e
+        build_run_gauntlet_test
+        shard_status=$?
+        set -e
+
+        if [[ "${shard_status}" -ne 0 ]]; then
+            failed_shards=$((failed_shards + 1))
+            build_log "Shard lane: [${shard_index}] key=${key} runner status ${shard_status}"
+        fi
+
+        shard_keys+=("${key}")
+        shard_report_args+=("--shard" "${key}=${shard_root}/Result/index.json")
+    done <<< "${rows}"
+
+    # Restore the caller's report root so the canonical report is published once.
+    export KANOBUILD_TEST_REPORT_ROOT_DIRECTORY="${canonical_report_root}"
+    if [[ -n "${inherited_qa_log_dir}" ]]; then
+        export KANOBUILD_QA_LOG_DIR="${inherited_qa_log_dir}"
+    else
+        unset KANOBUILD_QA_LOG_DIR
+    fi
+    export KANO_RENDER_REPORT_ROOT="${canonical_report_root}"
+
+    local canonical_result_dir
+    canonical_result_dir="$(build_abs_path "${canonical_report_root}/Result")"
+    mkdir -p "${canonical_result_dir}"
+
+    aggregate_status=0
+    aggregator="$(build_abs_path "${PROJECT_ROOT}/Build/Script/Validation/aggregate_shard_reports.py")"
+    build_python "${aggregator}" \
+        --manifest "${manifest}" \
+        "${shard_report_args[@]}" \
+        --output-index "${canonical_result_dir}/index.json" \
+        --output-html "${canonical_result_dir}/index.html" \
+        --summary-json "${canonical_report_root}/shard-union-acceptance.json" || aggregate_status=$?
+
+    if [[ "${aggregate_status}" -ne 0 ]]; then
+        build_log "Shard lane: union gate failed (status ${aggregate_status}); the canonical report was not published as passing."
+        return "${aggregate_status}"
+    fi
+
+    # Regenerate the CTest and JUnit payloads from the merged index so the shared
+    # report contract sees one node with the full 807-name union.
+    converter="$(build_test_report_converter_path)"
+    python_cmd="$(build_python_command)"
+
+    # Mirror the shared report path: the report version is written into the merged
+    # index.json before the converter runs, so the JUnit/CTest payloads carry it.
+    sync_script="$(build_test_report_sync_script_path)"
+    if [[ -f "${sync_script}" ]]; then
+        "${python_cmd}" "${sync_script}" "${canonical_result_dir}" "$(build_report_version_string)" || return $?
+    fi
+
+    if [[ -f "${converter}" ]]; then
+        "${python_cmd}" "${converter}" \
+            --from-path "${canonical_result_dir}/index.json" \
+            --to-path "${canonical_result_dir}/ctest-report.xml" \
+            --junit-to-path "${canonical_result_dir}/junit-report.xml" || return $?
+    else
+        echo "ERROR: test report converter not found: ${converter}" >&2
+        return 66
+    fi
+
+    # Coverage is a report, not an assertion: merge whatever the shards produced and
+    # never fail the lane because a provider produced no payload.
+    horizon_rpg_merge_shard_coverage "${canonical_report_root}" "${coverage_report_directory}" "${shard_workspace_root}" "${shard_keys[@]}" || true
+
+    # Render the canonical static report and publish the archive exactly once.
+    build_render_static_reports \
+        "${canonical_result_dir}" \
+        "${coverage_report_directory}" \
+        "${slug}" \
+        "${KANOBUILD_GAUNTLET_TARGET_PLATFORM:-${TARGET_PLATFORM}}" \
+        "${TARGET_CONFIGURATION}" \
+        "${KANOBUILD_GAUNTLET_BUILD_KIND:-Standalone}" || return $?
+
+    unset KANOBUILD_SKIP_TAR
+    build_publish_test_report_archive "${canonical_report_root}" "$(build_published_archive_directory)" "${KANOBUILD_GAUNTLET_BUILD_KIND:-Standalone}" || return $?
+
+    if [[ "${failed_shards}" -ne 0 ]]; then
+        build_log "Shard lane: ${failed_shards} shard runner(s) reported a non-zero status; the union gate still passed."
+    fi
+
+    build_log "Shard lane: canonical report published at ${canonical_report_root}"
+    return 0
+}
+
+# Merge the per-shard Cobertura payloads into the canonical coverage directory.
+horizon_rpg_merge_shard_coverage() {
+    local canonical_report_root coverage_report_directory shard_workspace_root
+    local key shard_coverage merged_cobertura merger python_cmd cobertura_entry
+    local -a cobertura_inputs=()
+
+    canonical_report_root="${1}"
+    coverage_report_directory="${2}"
+    shard_workspace_root="${3}"
+    shift 3
+
+    merger="$(build_abs_path "${PROJECT_ROOT}/Build/Script/Validation/merge_cobertura.py")"
+    if [[ ! -f "${merger}" ]]; then
+        build_log "Coverage merge: merger not found at ${merger}; keeping per-shard coverage only."
+        return 0
+    fi
+
+    for key in "$@"; do
+        shard_coverage="${shard_workspace_root}/${key}/Coverage"
+        while IFS= read -r cobertura_entry; do
+            [[ -n "${cobertura_entry}" ]] || continue
+            cobertura_inputs+=("${cobertura_entry}")
+        done < <(find "${shard_coverage}" -name cobertura.xml -type f 2>/dev/null | sort)
+    done
+
+    if [[ "${#cobertura_inputs[@]}" -eq 0 ]]; then
+        build_log "Coverage merge: no shard produced a Cobertura payload; nothing to merge."
+        return 0
+    fi
+
+    mkdir -p "${coverage_report_directory}"
+    merged_cobertura="${coverage_report_directory}/cobertura.xml"
+    python_cmd="$(build_python_command)"
+    if ! "${python_cmd}" "${merger}" --output "${merged_cobertura}" "${cobertura_inputs[@]}"; then
+        build_log "Coverage merge: merging failed; the canonical coverage payload is absent."
+        return 0
+    fi
+
+    build_generate_coverage_summary "${merged_cobertura}" "${coverage_report_directory}/summary.txt" || true
+    build_generate_coverage_html_report "${merged_cobertura}" "${coverage_report_directory}/report-html" || true
+    return 0
+}

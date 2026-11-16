@@ -65,6 +65,34 @@ lanes, focused 13/6-case demo routes,
 fresh `H:` output topology and mandatory complete-report acceptance checks.
 An interrupted wrapper returning zero is not passing evidence.
 
+**CI test lane (Jenkins standalone Gauntlet):**
+
+```sh
+./Build/Script/platform/win64/standalone/gauntlet/run_gauntlet_test_with_msvc_coverage.sh
+```
+
+This is the canonical product entrypoint for the shared Win64 standalone Gauntlet lane.
+It runs the eight authored isolation shards from
+`Build/Script/Validation/ue59-default-shards.json`, one fresh client process
+per shard with that shard's Automation filter and the neutral
+`/Game/_HorizonRPGDemoMinimal/Map/MainMenu` map, and then publishes the single canonical
+node report (`Result/index.json`, `Result/junit-report.xml`, `Result/ctest-report.xml`,
+`Coverage/<node>/`) after the exact 807-name union gate passes.
+
+The Jenkins shared library resolves that entrypoint with
+`scriptRoot = config.scriptRoot` (`Build` in `.jenkins/config.groovy`) and checks
+`<projectRoot>/Build/platform/win64/standalone/gauntlet/<entrypoint>.sh` **before**
+the shared `Build/Base/Script/...` default, so the product lane is reached through
+the thin shim in `Build/platform/win64/standalone/gauntlet/`, which delegates to the
+canonical files above. Without that shim the shared single-process default wins and
+the shard lane never runs.
+
+Run the engine-free contract test for this lane with:
+
+```sh
+./Build/Script/contracts/horizonrpgdemo_shard_ci_contract_test.sh
+```
+
 ## Code Style & Conventions
 
 ### Naming (Unreal Standard)
