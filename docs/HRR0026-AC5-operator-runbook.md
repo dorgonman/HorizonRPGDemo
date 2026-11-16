@@ -120,6 +120,37 @@ mouse-down (return the drag-detect reply), or the viewport has to release its mo
 while a UMG drag is active. No capture-mode setting can replace it - see section 6, where
 every alternative capture mode breaks the UMG clicks altogether.
 
+### 5.4 The implemented fix (Demo C++, HRR-TSK-0026)
+
+`UHorizonListViewItemWidget::NativeOnMouseButtonDown` now consumes the right mouse button
+with the same drag-detect reply the Grid slot widget already uses:
+
+```cpp
+FReply UHorizonListViewItemWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+    FReply Result = Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+    if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton && !Result.IsEventHandled())
+    {
+        Result = UWidgetBlueprintLibrary::DetectDragIfPressed(InMouseEvent, this, EKeys::RightMouseButton).NativeReply;
+    }
+    return Result;
+}
+```
+
+`Super::NativeOnMouseButtonDown` is `UUserWidget::NativeOnMouseButtonDown`, which returns the
+Blueprint event's reply, so a Blueprint that already prepares the press (with its own drag
+payload) keeps it untouched - the replacement only happens when the Blueprint leaves the press
+unhandled, which is exactly the case that let the viewport take the mouse capture. The UE
+5.9 editor target rebuilds clean with this change (119/119 actions, 158 s, Result: Succeeded).
+
+Verification status: the code path is built and loaded by the rendered session, but the
+end-to-end proof still needs one Warehouse-menu session in which the right-button drag from a
+Warehouse tile commits. Opening that menu from the operator side is itself the remaining
+procedural obstacle: the level chest and the summoned Warehouse expose a world "Pick"
+interaction hint (the Enter key picks the crate up) while the original "Interact" hint that
+opened the Warehouse in the earlier session is not reproducible from the current spawn
+position - see section 8.
+
 ## 6. Capture-mode A/B/C result (measured, same session, UE 5.9)
 
 | `DefaultViewportMouseCaptureMode` | MainMenu `New Game` click | UMG clicks in menus |

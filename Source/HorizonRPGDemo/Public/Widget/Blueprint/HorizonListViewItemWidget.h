@@ -41,6 +41,7 @@ public:
 	virtual void NativeOnInitialized() override;
 	virtual FReply NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent) override;
 	virtual void NativeOnListItemObjectSet(UObject* InListItemObject) override;
+	virtual FReply NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent) override;
 
 
 	UFUNCTION(BlueprintCallable, Category = "HorizonPlugin|UI|TileView")

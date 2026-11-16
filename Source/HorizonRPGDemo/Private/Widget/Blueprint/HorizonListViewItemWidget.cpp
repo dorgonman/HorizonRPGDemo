@@ -5,6 +5,8 @@
 #include "HorizonRPGDemoPrivate.h"
 #include "Widget/Components/HorizonTileView.h"
 
+#include "Blueprint/WidgetBlueprintLibrary.h"
+
 #include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonListViewItemWidget)
 
 
@@ -57,6 +59,26 @@ void UHorizonListViewItemWidget::NativeOnListItemObjectSet(UObject* InListItemOb
 {
 	IUserObjectListEntry::NativeOnListItemObjectSet(InListItemObject);
 
+}
+
+FReply UHorizonListViewItemWidget::NativeOnMouseButtonDown(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)
+{
+	FReply Result = Super::NativeOnMouseButtonDown(InGeometry, InMouseEvent);
+
+	// The right mouse button starts a drag from a list entry (the Warehouse TileView entries
+	// drag items into the Grid). The press has to be consumed by the entry widget itself: if it
+	// is not, the viewport takes the mouse capture for the gesture
+	// (DefaultViewportMouseCaptureMode=CaptureDuringMouseDown), restores the cursor position on
+	// release and therefore delivers the release at the restored source position, so the UMG drop
+	// handler never runs and the drag-drop cannot be committed with real mouse input.
+	// Mirrors UHorizonInventoryGridBasedPanelSlotWidget::NativeOnMouseButtonDown, which already
+	// consumes the press for the Grid slots.
+	if (InMouseEvent.GetEffectingButton() == EKeys::RightMouseButton && !Result.IsEventHandled())
+	{
+		Result = UWidgetBlueprintLibrary::DetectDragIfPressed(InMouseEvent, this, EKeys::RightMouseButton).NativeReply;
+	}
+
+	return Result;
 }
 
 
