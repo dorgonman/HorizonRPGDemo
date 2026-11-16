@@ -63,50 +63,62 @@ Measured from the rendered Warehouse menu and confirmed against the input harnes
 * Seeded Grid content: slot0 GridPotion01, slots 1/2/9/10/17/18 GridBlade1 (cols 1-2, rows 0-2);
   Grid capacity 5 kg, baseline 3 kg.
 
-## 5. Open defect: the OS-level drop does not commit
+## 5. The OS-level drop: it commits from a Grid slot and fails from a Warehouse tile
 
-Reproduction (rendered 1280x720 session, manual fixture, Warehouse menu open):
+### 5.1 What works (real OS input, rendered)
 
-1. right-press on the warehouse potion tile (client `104,160`),
-2. move to the Grid cell centre (e.g. `960,153`) — the drag ghost follows and the target
-   cell highlights, so the drag **and** the hover payload are live,
-3. right-release.
+A right-button drag whose **source is a Grid slot widget** commits normally:
 
-Observed: the ghost disappears, **no item moves**, the warehouse and grid contents are
-unchanged, and the engine log contains **no** inventory-operation or rejection feedback
-after the release. The same target highlighted correctly, so the hover/accept path works.
+* Session `accept59-griddrag` (1280x720, manual fixture, `Inventory(GridBased)` page):
+  the seeded `GridPotion01` was dragged with the real right button from Grid slot 0
+  (col 0 row 0) to the empty cell at client `(1087,399)`; the rendered shot
+  `shots/gridcell-drag-dropped.png` shows the potion in the new cell while the blade stayed
+  in place, and the footer still reads `Weight: 3 / 5 kg | Remaining: 2 kg` because the item
+  moved inside the same inventory. The case is recorder-bracketed (`grid-cell-drag`).
 
-Additional measurements (same build, same fixture):
+### 5.2 What fails
 
-* Re-asserting the absolute pointer position on the target cell immediately before the
-  release does not change the outcome.
-* The same right-button press/move/release on the **GameMenuHUD GridBased page** (the
-  `Inventory(GridBased)` debug surface) does not even start a drag: the item tile only
-  highlights, no ghost appears and the pointer does not track the move.
-* A **left**-button drag from the warehouse tile behaves like the right-button drag (ghost
-  and hover only).
-* The operator helper had a real defect of its own: the drag helper released the button
-  with `MOUSEEVENTF_RIGHTDOWN` (`0x0008`) instead of `MOUSEEVENTF_RIGHTUP` (`0x0010`), so
-  those runs never delivered a release at all. Fixed in
-  `D:\_work\_cleanup-20261112\input-helper.ps1` (`Drag-Right`); every result quoted here was
-  reproduced again with a correct release event and still fails.
+A right-button drag whose **source is a Warehouse TileView entry** starts but never commits:
 
-Cross-checks:
+* the drag ghost follows the pointer and the target Grid cell highlights, so the drag
+  payload and the hover accept path are live;
+* the release changes nothing - no item moves, the warehouse and grid contents are
+  unchanged, and the engine log contains **no** inventory-operation or rejection feedback;
+* re-asserting the absolute pointer position on the target immediately before the release
+  changes nothing, and a left-button drag behaves the same;
+* on the `Inventory(GridBased)` page a drag that starts on the **equipment list** does not
+  even start (the tile only highlights, no ghost appears, and the pointer does not track
+  the move).
 
-* The Slate-level drop used by the automation harness *does* reach the operation: the
-  warehouse rejection case renders the typed feedback `Rejected: Weight Capacity Exceeded`
-  and leaves the projection unchanged.
-* Therefore the failure is specific to the **real OS release event**, not to the drop
-  handler, the payload, the weight policy or the target geometry: the UMG drop handler,
-  `UHorizonInventoryGridBasedPanelSlotWidget::NativeOnDrop`, and its
-  `SubmitStackOrSwapItemOperation` call are never reached under OS input.
+The operator helper had a real defect of its own: it released the button with
+`MOUSEEVENTF_RIGHTDOWN` (`0x0008`) instead of `MOUSEEVENTF_RIGHTUP` (`0x0010`), so those
+runs never delivered a release at all. Fixed in `D:\_work\_cleanup-20261112\input-helper.ps1`
+(`Drag-Right`); every result quoted here was reproduced again with a correct release event.
 
-Most likely mechanism (needs an engine-side confirmation): with
-`EMouseCaptureMode::CaptureDuringMouseDown` the viewport owns the mouse capture for the
-duration of the press and restores the cursor position on release, so the release is
-delivered at the restored (source) position and the UMG drop handler is invoked with the
-source widget instead of the hovered Grid slot. The capture mode cannot simply be changed
-to work around this — see §6.
+### 5.3 Diagnosis (bounded, and it names the product fix)
+
+`UHorizonInventoryGridBasedPanelSlotWidget::NativeOnMouseButtonDown` returns the
+`UWidgetBlueprintLibrary::DetectDragIfPressed` reply (Handled + DetectDrag), so the press is
+consumed by the UMG widget, the viewport never takes the mouse capture for that gesture and
+the release is delivered at the hovered cell - which is exactly the working case in 5.1.
+
+The Warehouse entry is a Blueprint list-view item
+(`WBP_InventoryPanel_SlotBased_Slot_C_64`) whose mouse-down is **not** consumed, so with
+`CaptureDuringMouseDown` the viewport owns the mouse capture for the gesture, restores the
+cursor position on release and delivers the release at the restored (source) position. The
+UMG drop handler is then invoked with the source widget instead of the hovered Grid slot,
+`UHorizonInventoryGridBasedPanelSlotWidget::NativeOnDrop` never runs and no operation is
+submitted - which matches the empty engine log.
+
+Cross-check: the Slate-level drop used by the automation harness *does* reach the operation
+(the warehouse rejection case renders the typed feedback `Rejected: Weight Capacity
+Exceeded` and leaves the projection unchanged), so the drop handler, the payload and the
+weight policy are healthy.
+
+The product fix is therefore bounded: the Warehouse entry widget has to consume the
+mouse-down (return the drag-detect reply), or the viewport has to release its mouse capture
+while a UMG drag is active. No capture-mode setting can replace it - see section 6, where
+every alternative capture mode breaks the UMG clicks altogether.
 
 ## 6. Capture-mode A/B/C result (measured, same session, UE 5.9)
 
