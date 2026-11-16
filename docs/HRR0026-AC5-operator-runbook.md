@@ -76,13 +76,30 @@ Observed: the ghost disappears, **no item moves**, the warehouse and grid conten
 unchanged, and the engine log contains **no** inventory-operation or rejection feedback
 after the release. The same target highlighted correctly, so the hover/accept path works.
 
+Additional measurements (same build, same fixture):
+
+* Re-asserting the absolute pointer position on the target cell immediately before the
+  release does not change the outcome.
+* The same right-button press/move/release on the **GameMenuHUD GridBased page** (the
+  `Inventory(GridBased)` debug surface) does not even start a drag: the item tile only
+  highlights, no ghost appears and the pointer does not track the move.
+* A **left**-button drag from the warehouse tile behaves like the right-button drag (ghost
+  and hover only).
+* The operator helper had a real defect of its own: the drag helper released the button
+  with `MOUSEEVENTF_RIGHTDOWN` (`0x0008`) instead of `MOUSEEVENTF_RIGHTUP` (`0x0010`), so
+  those runs never delivered a release at all. Fixed in
+  `D:\_work\_cleanup-20261112\input-helper.ps1` (`Drag-Right`); every result quoted here was
+  reproduced again with a correct release event and still fails.
+
 Cross-checks:
 
 * The Slate-level drop used by the automation harness *does* reach the operation: the
   warehouse rejection case renders the typed feedback `Rejected: Weight Capacity Exceeded`
   and leaves the projection unchanged.
 * Therefore the failure is specific to the **real OS release event**, not to the drop
-  handler, the payload, the weight policy or the target geometry.
+  handler, the payload, the weight policy or the target geometry: the UMG drop handler,
+  `UHorizonInventoryGridBasedPanelSlotWidget::NativeOnDrop`, and its
+  `SubmitStackOrSwapItemOperation` call are never reached under OS input.
 
 Most likely mechanism (needs an engine-side confirmation): with
 `EMouseCaptureMode::CaptureDuringMouseDown` the viewport owns the mouse capture for the
@@ -116,6 +133,24 @@ Session `D:\_work\_cleanup-20261112\runs59\accept59-wh720c` (1280x720, UE 5.9):
 | `shots/05-scalar-5kg.png` | Warehouse menu after the attempted 2 kg drag — unchanged, documenting §5 |
 | `user/Saved/Validation/HRR0026/Manual/accept59-wh720c/operator-session.txt` | recorder rows `BeginCase`/`BeforeCheckpoint`/`EndCase`/`AfterExplicitCheckpoint` for `open-grid`, `warehouse-open`, `scalar2-in` (plus `SessionBegin`, `InitialCheckpoint`) |
 | `.../setup-result.txt` | `MANUAL_SETUP_RESULT|FixtureReady=1|Submitted=7|VerifiedSetupReceipts=7|KnownItems=7`, measured viewport 1280x720, UMG scale 0.666667 |
+
+Session `D:\_work\_cleanup-20261112\runs59\accept59-interact720` (1280x720, recorder
+brackets around every case):
+
+| Case | Artefact | Content |
+|---|---|---|
+| `grid-page-720` | `shots/10-grid-page-3kg.png` | `Inventory(GridBased)` debug surface with the rendered footer `Weight: 3 / 5 kg | Remaining: 2 kg` (AC5 labels) |
+| `warehouse-open-720` | `shots/11-interact-prompt.png`, `shots/12-warehouse-menu.png` | world `Interact` prompt and the open Warehouse surface |
+| `rotation-720` | `shots/13-rotation-middle.png` | GridBased page, middle-click path exercised on the seeded blade |
+| `equipbest-720` | `shots/14-equipbestitem-feedback.png` | GridBased page, `EquipBestItem` control exercised |
+
+Session `D:\_work\_cleanup-20261112\runs59\accept59-droptest3` (1280x720) documents the
+drop defect with the corrected release event: `shots/11-dragging.png` (drag ghost on the
+Grid cell), `shots/12-dropped.png` (release, contents unchanged).
+
+The consolidated evidence pack (screenshots, recorder session, setup result and an index
+with the SHA256 of every file) is stored under
+`C:\Users\dorgon.chang\.agents\skills\kano\_kano\backlog\products\horizon-rpg\artifacts\HRR-TSK-0026\ac5-operator-evidence\2026-11-14-ue59-1280x720`.
 
 Cases still open for AC5: the weight-changing drag cases (exact 5 kg fit, 4 kg stack,
 overweight rejection, return transfers, filled-container transfer, spatial rejection,
