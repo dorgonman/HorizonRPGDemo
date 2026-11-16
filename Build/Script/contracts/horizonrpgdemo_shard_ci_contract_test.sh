@@ -101,6 +101,37 @@ GAUNTLET_NODE="${PROJECT_ROOT}/Build/Script/HorizonRPGDemo.Automation/HorizonRPG
 [[ -f "${GAUNTLET_NODE}" ]] || fail "Gauntlet node is missing: ${GAUNTLET_NODE}"
 grep -Fq 'AutomationFilter' "${GAUNTLET_NODE}" \
     || fail "Gauntlet node does not route the per-shard Automation filter"
+grep -Fq 'HorizonCapacityV2FixtureDir' "${GAUNTLET_NODE}" \
+    || fail "Gauntlet node does not route the frozen published V2 fixture directory"
+
+# ---------------------------------------------------------------- frozen fixture
+# Plugin.HorizonRPG.UseCase.LogicalSnapshot.Capacity.FrozenPublishedV2 reads the
+# frozen published V2 fixture from the client command line. The CI agent has no
+# access to the original producer directory, so the exact published bytes are
+# vendored in the repository and the receipt hash is checked against the manifest.
+FROZEN_FIXTURE_DIR="${PROJECT_ROOT}/Build/Script/Validation/fixtures/frozen-published-v2"
+for fixture_file in fixture-receipt.json PublishedV2Snapshot.bin PublishedV2Inventory.bin PublishedV2SaveGame.bin; do
+    [[ -f "${FROZEN_FIXTURE_DIR}/${fixture_file}" ]] \
+        || fail "frozen published V2 fixture is missing: ${FROZEN_FIXTURE_DIR}/${fixture_file}"
+done
+python - "${MANIFEST}" "${FROZEN_FIXTURE_DIR}/fixture-receipt.json" <<'PY_FROZEN_FIXTURE'
+import hashlib
+import json
+import sys
+
+manifest = json.loads(open(sys.argv[1], encoding="utf-8-sig").read())
+expected = str(manifest.get("frozenFixtureReceiptSha256") or "").lower()
+receipt_bytes = open(sys.argv[2], "rb").read()
+actual = hashlib.sha256(receipt_bytes).hexdigest()
+if not expected:
+    raise SystemExit("FAIL: the manifest does not declare frozenFixtureReceiptSha256")
+if actual != expected:
+    raise SystemExit(f"FAIL: frozen fixture receipt hash {actual} != manifest {expected}")
+receipt = json.loads(receipt_bytes.decode("utf-8-sig"))
+if receipt.get("PublishedSourceRevision") != "4c578bd7a340e8561b9d748e91a76e376b2d2ec6":
+    raise SystemExit("FAIL: the frozen fixture receipt binds an unexpected producer revision")
+print("PASS: the vendored frozen published V2 fixture matches the manifest receipt hash")
+PY_FROZEN_FIXTURE
 
 # The shared default masks Gauntlet test-failure exit code 152; the shard lane must
 # not inherit that mask, because the union gate is the lane's authority.
@@ -251,6 +282,9 @@ for key, extra, additional in rows:
     expected_filter = shard["automationFilter"].replace("^", "^^^^")
     if f"-testparam:AutomationFilter={expected_filter}" not in extra:
         raise SystemExit(f"FAIL: shard {key} did not receive -testparam:AutomationFilter={expected_filter}: {extra}")
+    # The frozen published V2 fixture must reach the client command line.
+    if "-testparam:FixtureDirectory=" not in extra:
+        raise SystemExit(f"FAIL: shard {key} did not receive the frozen fixture directory: {extra}")
     # The Automation command must never travel through AdditionalCommandLine:
     # RunUAT.bat's %* forwarding splits a quoted command at its first space, which
     # left the CI client with "-ExecCmds=automation" and no executed test.

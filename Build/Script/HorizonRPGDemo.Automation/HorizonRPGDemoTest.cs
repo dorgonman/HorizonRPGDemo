@@ -28,6 +28,9 @@ namespace UnrealGame
         [AutoParam]
         public string AutomationFilter = "";
         
+        [AutoParam]
+        public string FixtureDirectory = "";
+        
 
         /// <summary>
         /// Applies these options to the provided app config
@@ -52,6 +55,12 @@ namespace UnrealGame
 				&& AppConfig.CommandLine.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0)
 			{
 				AppConfig.CommandLine += " -ExecCmds=\"" + Command + "\"";
+			}
+			// The frozen published V2 fixture is read from the client command line by
+			// Plugin.HorizonRPG.UseCase.LogicalSnapshot.Capacity.FrozenPublishedV2.
+			if (!string.IsNullOrEmpty(FixtureDirectory ?? string.Empty))
+			{
+				AppConfig.CommandLine += " -HorizonCapacityV2FixtureDir=" + FixtureDirectory;
 			}
 			AppConfig.CommandLine += " -FORCELOGFLUSH " + Additional;
 			

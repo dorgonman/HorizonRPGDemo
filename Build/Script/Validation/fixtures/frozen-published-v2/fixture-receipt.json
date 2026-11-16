@@ -1,0 +1,393 @@
+{
+  "Schema": "hrr0023-published-old-v2-fixtures/v1",
+  "Produced": true,
+  "ReceiptUtc": "2026-10-05T20:25:23.5701837Z",
+  "AcceptanceClaim": false,
+  "PublishedSourceRevision": "4c578bd7a340e8561b9d748e91a76e376b2d2ec6",
+  "PackageRoot": "D:/_work/_Horizon/_artifacts/w11p07",
+  "StagedPluginRoot": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG",
+  "PackageFiles": 1332,
+  "SourceFreezeMatchedFiles": 372,
+  "PredecessorEvidence": [
+    {
+      "Role": "Package07",
+      "Path": "D:/_work/_Horizon/_artifacts/hrr0011-weight-implementation-20261005/weight-plugin-package-07-evidence.json",
+      "SHA256": "6F8B1BB14AB83F53F24805CC98943CC516FAF9D2F087FB220E8E7C1F95776BE7"
+    },
+    {
+      "Role": "PublishedTree",
+      "Path": "D:/_work/_Horizon/_artifacts/hrr0011-weight-implementation-20261005/weight-published-tree-proof-12.json",
+      "SHA256": "9F017F98CAF77B904ADD6102026F09DCBA6DD77CC25045A5DF875CAC6BAB1A4B"
+    },
+    {
+      "Role": "Freeze03",
+      "Path": "D:/_work/_Horizon/_artifacts/hrr0011-weight-implementation-20261005/weight-final-regression-freeze-03.json",
+      "SHA256": "D6B7CBE613A37FD2A9B752F93E977AA8C82C9243AE08ED53278601D63DFFB32A"
+    },
+    {
+      "Role": "SDK10Audit",
+      "Path": "D:/_work/_Horizon/_artifacts/hrr0011-weight-implementation-20261005/weight-package07-sdk10-independent-audit-01.json",
+      "SHA256": "630D4377661095EB44CF594AC41C7C93E22C99A733DA457EF19BEA7FA3FA1C15"
+    }
+  ],
+  "Materials": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\package07-materials.json",
+    "Length": 320136,
+    "SHA256": "558B33E08022BADD69E23D4DFA97A2D472F6550B9A47912865D4B196A575347C"
+  },
+  "StageReceipt": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\stage-receipt.json",
+    "Length": 700,
+    "SHA256": "BF7BFC71C6BC16F88DDEEF358243266994654D820354D020784C5C6E0F1B4A8D"
+  },
+  "ProducerInputs": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\producer-inputs.json",
+    "Length": 3352,
+    "SHA256": "E51FB48C13AED84AEA53EB4C55BB5B0C7385C110A3C9C7ED4D3AA0E653939967"
+  },
+  "ProducerModule": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Binaries\\Win64\\UnrealEditor-HorizonCapacityV2Producer.dll",
+    "Length": 127488,
+    "SHA256": "2472E39F12974264AE435A84559EA254EBF48640EF9F1FA5FC9814FB5967AB03"
+  },
+  "StagedPluginModules": [
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonAbility.dll",
+      "Length": 908288,
+      "SHA256": "8C63DF5732582529ADB4A2BB0BAB6FD0D6C5C04461BF4F623765E0B89F354DCE"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonAbilityEditor.dll",
+      "Length": 52224,
+      "SHA256": "7D47F6A8E8320AB2C39B5DC50B61740A849DF49A8199BF814E1E44242E2B765D"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonAnimation.dll",
+      "Length": 101888,
+      "SHA256": "AD12216C550B78B2494FF974F20ADF8C56ABFA4A9A93CB0C10F14BDAA58C349E"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonAnimationEditor.dll",
+      "Length": 474112,
+      "SHA256": "8E7985E075B2B2FB06C723F3D53A96400E1417BDEA2FF9E785CE267836601408"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonEquipItem.dll",
+      "Length": 662528,
+      "SHA256": "46B9E0B008ACC4EAEB42178208FB5D62E5A1C4439DAC1A550D7FF036A502417A"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonGameItem.dll",
+      "Length": 1326592,
+      "SHA256": "3E034970B327A4DF5116E7A583EF0F9A5A26672A9DD3D4D643F343DB1D80D4DF"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonGameItemEditor.dll",
+      "Length": 173568,
+      "SHA256": "8F0A6C6D99F4C328C6E522CBB19AF152E73A26206E46EDE8F06F8E9CA4400691"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventory.dll",
+      "Length": 1067520,
+      "SHA256": "47A8349CA5178F906A58B34BC7983946F28A4E5E97827686245D8EE33D0C7755"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventoryEditor.dll",
+      "Length": 395776,
+      "SHA256": "77D4D6182B5AB39EA6078FBF2F33C52E758522804EE812946C19A6A708920AE2"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventoryGridBased.dll",
+      "Length": 2046976,
+      "SHA256": "27316D41B1F079E2A5D53753C74366228FFC9C27E4BC5458998E671A688E2EBF"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventoryPolicy.dll",
+      "Length": 108544,
+      "SHA256": "55FD1E0DEE3398F41876BE58C8E90E3E1C0F283987B350F470459ACC150E282A"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventorySlotBased.dll",
+      "Length": 1070592,
+      "SHA256": "5BAA96E9B1CF784A4CE001BD77185D484262C51E9BD6BBA4D47E0B3D704B5785"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonInventoryWeightBased.dll",
+      "Length": 92672,
+      "SHA256": "FF2E305B8E41EA656B020463BEAFD74D8FC03FFFC30873A27E6C946C17546753"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonRPG.dll",
+      "Length": 1339904,
+      "SHA256": "3F830F8CBEF0459A4E62682C7549F09D1EFF13A466978DC5118C5162470D3E83"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonRPGBase.dll",
+      "Length": 84480,
+      "SHA256": "18234C9DB5CAF014F0765B21B790A23D474ED4B100835DB34FC6B325027EEA69"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\Project\\Plugins\\HorizonRPG\\Binaries\\Win64\\UnrealEditor-HorizonRPGEditor.dll",
+      "Length": 52224,
+      "SHA256": "2267248D7AB3D683579C0881A9A9C3C525A9E53FDBD5402E9B8284DE9EAEA0C7"
+    }
+  ],
+  "UnrealExecutable": {
+    "Path": "D:\\_work\\_Horizon\\_validation\\hrr-wave-x-packaged-20261001\\engine\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe",
+    "Length": 512952,
+    "SHA256": "0FB325CF215CC800CE260A1890AF3F3DC314B8CC6331061D4E7E7246489AF2E0"
+  },
+  "RuntimeLog": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\fixtures-guarded-01.unreal.log",
+    "Length": 257287,
+    "SHA256": "033F4B630BA6AB4C33E08DE759FBB566A17D41F6FF7B9D1209205BA90C1CD668"
+  },
+  "ProducerResult": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\fixtures-guarded-01\\producer-result.json",
+    "Length": 5379,
+    "SHA256": "8E4A6FBD249FA2B82BCAA24E0DDDFC628C3D5443040384998178D65E429EA523"
+  },
+  "SampleContract": {
+    "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\sample-contract.json",
+    "Length": 3458,
+    "SHA256": "AC92A1486D81B89554A460A542518BE2ACBA4DEC03DBBED012327AFACBFDE074"
+  },
+  "Versions": {
+    "RPG": 2,
+    "Equipment": 1,
+    "Item": 1,
+    "Inventory": 2
+  },
+  "Outputs": [
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\fixtures-guarded-01\\PublishedV2Snapshot.bin",
+      "Length": 11549,
+      "SHA256": "AE399709BBF98DAD7A97E1199532D6714541A27BA3CD4C23A9F0BD82D07E62EA",
+      "Payload": "FHorizonRPGLogicalSnapshot"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\fixtures-guarded-01\\PublishedV2SaveGame.bin",
+      "Length": 11665,
+      "SHA256": "ED803CA1CDB97794AFD182C8A811B8A176F99A5815D3539481FE9B8129AA5BC1",
+      "Payload": "UHorizonRPGLogicalSaveGame"
+    },
+    {
+      "Path": "D:\\_work\\_Horizon\\_artifacts\\hrr0023-runtime-capacity-20261006\\old-v2-producer\\fixtures-guarded-01\\PublishedV2Inventory.bin",
+      "Length": 1680,
+      "SHA256": "BF949666CFD19BA291BEE8F04CF0236E30F961A7FFB730A95D0920B2B2A8C1E6",
+      "Payload": "FHorizonInventoryLogicalSnapshot"
+    }
+  ],
+  "ProducerResultDocument": {
+    "Schema": "hrr0023-old-v2-producer-result/v1",
+    "Produced": true,
+    "OldPackageRoundTripPassed": true,
+    "InventoryCapacityFieldAbsent": true,
+    "PublishedIntrinsicTypePresent": true,
+    "ProducedUtc": "2026-10-05T20:25:18.276Z",
+    "UnrealVersion": "5.8.1-56057345+++UE5+Release-5.8",
+    "PluginRoot": "D:/_work/_Horizon/_artifacts/hrr0023-runtime-capacity-20261006/old-v2-producer/Project/Plugins/HorizonRPG",
+    "StructSerializer": "FHorizonRPGLogicalSnapshot::StaticStruct()->SerializeItem",
+    "SaveGameSerializer": "UHorizonRPGLogicalSaveGame::Serialize",
+    "InventorySerializer": "FHorizonInventoryLogicalSnapshot::StaticStruct()->SerializeItem",
+    "Archive": "FHorizonRPGBaseArchive",
+    "StructBytes": 11549,
+    "SaveGameBytes": 11665,
+    "InventoryBytes": 1680,
+    "Sample": {
+      "Version": 2,
+      "Items": [
+        {
+          "Version": 1,
+          "InstanceId": "0000000B0000000C0000000D0000000E",
+          "DefinitionId": "HorizonCapacityPublishedV2:LegacyBag",
+          "Amount": 1,
+          "IntrinsicFragments": [
+            {
+              "FragmentTypePath": "/Script/HorizonRPG.HorizonRPGLogicalSnapshotScalarTestFragment",
+              "Fields": [
+                {
+                  "Name": "Durability",
+                  "Kind": "Int32",
+                  "Int32Value": 73,
+                  "DoubleValue": 0
+                },
+                {
+                  "Name": "Roll",
+                  "Kind": "Double",
+                  "Int32Value": 0,
+                  "DoubleValue": 0.875
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Version": 1,
+          "InstanceId": "00000015000000160000001700000018",
+          "DefinitionId": "HorizonCapacityPublishedV2:LegacySword",
+          "Amount": 1,
+          "IntrinsicFragments": [
+            {
+              "FragmentTypePath": "/Script/HorizonRPG.HorizonRPGLogicalSnapshotScalarTestFragment",
+              "Fields": [
+                {
+                  "Name": "Durability",
+                  "Kind": "Int32",
+                  "Int32Value": 37,
+                  "DoubleValue": 0
+                },
+                {
+                  "Name": "Roll",
+                  "Kind": "Double",
+                  "Int32Value": 0,
+                  "DoubleValue": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "Version": 1,
+          "InstanceId": "0000001F000000200000002100000022",
+          "DefinitionId": "HorizonCapacityPublishedV2:LegacyPotion",
+          "Amount": 3,
+          "IntrinsicFragments": [
+            {
+              "FragmentTypePath": "/Script/HorizonRPG.HorizonRPGLogicalSnapshotScalarTestFragment",
+              "Fields": [
+                {
+                  "Name": "Durability",
+                  "Kind": "Int32",
+                  "Int32Value": 5,
+                  "DoubleValue": 0
+                },
+                {
+                  "Name": "Roll",
+                  "Kind": "Double",
+                  "Int32Value": 0,
+                  "DoubleValue": 0.625
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "SlotInventory": {
+        "Version": 2,
+        "ContainerKey": "SlotInventory",
+        "WeightPolicy": {
+          "bEnabled": true,
+          "bHasLimit": true,
+          "MaxWeightUnits": 25000000,
+          "EquippedWeightPolicy": "Exclude",
+          "bCountContainerShell": true,
+          "bCountContainerContents": true
+        },
+        "Layout": "Slot",
+        "EffectiveCapacity": 6,
+        "MaterializedSlotCount": 6,
+        "GridColumns": 0,
+        "GridRows": 0,
+        "Items": [
+          {
+            "ItemInstanceId": "0000000B0000000C0000000D0000000E",
+            "OccupiedSlotIDs": [
+              2
+            ],
+            "FootprintColumns": 0,
+            "FootprintRows": 0,
+            "FootprintLocalSlotIDs": [],
+            "CreatedTimeTicks": 123456789,
+            "LastModifiedTimeTicks": 123456999
+          }
+        ]
+      },
+      "GridInventory": {
+        "Version": 2,
+        "ContainerKey": "GridInventory",
+        "WeightPolicy": {
+          "bEnabled": true,
+          "bHasLimit": true,
+          "MaxWeightUnits": 40000000,
+          "EquippedWeightPolicy": "Count",
+          "bCountContainerShell": true,
+          "bCountContainerContents": true
+        },
+        "Layout": "Grid",
+        "EffectiveCapacity": 32,
+        "MaterializedSlotCount": 32,
+        "GridColumns": 8,
+        "GridRows": 4,
+        "Items": [
+          {
+            "ItemInstanceId": "00000015000000160000001700000018",
+            "OccupiedSlotIDs": [
+              9,
+              17
+            ],
+            "FootprintColumns": 1,
+            "FootprintRows": 2,
+            "FootprintLocalSlotIDs": [
+              0,
+              1
+            ],
+            "CreatedTimeTicks": 123457789,
+            "LastModifiedTimeTicks": 123457999
+          }
+        ]
+      },
+      "OwnedInventories": [
+        {
+          "Reference": {
+            "OwnerItemInstanceId": "0000000B0000000C0000000D0000000E",
+            "ContainerKey": "BagContents"
+          },
+          "Inventory": {
+            "Version": 2,
+            "ContainerKey": "BagContents",
+            "WeightPolicy": {
+              "bEnabled": true,
+              "bHasLimit": true,
+              "MaxWeightUnits": 7000000,
+              "EquippedWeightPolicy": "Count",
+              "bCountContainerShell": true,
+              "bCountContainerContents": true
+            },
+            "Layout": "Slot",
+            "EffectiveCapacity": 3,
+            "MaterializedSlotCount": 3,
+            "GridColumns": 0,
+            "GridRows": 0,
+            "Items": [
+              {
+                "ItemInstanceId": "0000001F000000200000002100000022",
+                "OccupiedSlotIDs": [
+                  1
+                ],
+                "FootprintColumns": 0,
+                "FootprintRows": 0,
+                "FootprintLocalSlotIDs": [],
+                "CreatedTimeTicks": 123458789,
+                "LastModifiedTimeTicks": 123458999
+              }
+            ]
+          }
+        }
+      ],
+      "Equipment": {
+        "Version": 1,
+        "Entries": [
+          {
+            "UsageTypeTag": {
+              "TagName": "GameItem.UsageType.Equippable.Hand"
+            },
+            "ItemInstanceId": "00000015000000160000001700000018",
+            "State": "Inactive"
+          }
+        ]
+      }
+    }
+  },
+  "GuardEvidenceRequired": "Root must bind the enclosing runtimeguard terminal receipt and clean process ledger separately."
+}

@@ -114,7 +114,7 @@ horizon_rpg_strip_execcmds() {
 horizon_rpg_run_shard_suite() {
     local manifest inherited_extra inherited_additional
     local canonical_report_root shard_workspace_root coverage_report_directory
-    local slug rows key expected_count filter map transport_filter
+    local slug rows key expected_count filter map transport_filter fixture_dir
     local shard_root shard_status failed_shards=0 shard_index=0
     local -a shard_report_args=()
     local -a shard_keys=()
@@ -192,10 +192,21 @@ horizon_rpg_run_shard_suite() {
         # %* forwarding splits a quoted Automation command at its first space. The
         # CI client then received a truncated "-ExecCmds=automation", matched no
         # test and never exited (Jenkins Build/Development #137).
+        #
+        # -testparam:FixtureDirectory=... points the frozen published V2 fixture at
+        # the vendored copy. Plugin.HorizonRPG.UseCase.LogicalSnapshot.Capacity.
+        # FrozenPublishedV2 reads that fixture from the client command line and
+        # failed with "Frozen published fixture path supplied" otherwise
+        # (Jenkins Build/Development #139).
+        fixture_dir="${HORIZON_RPG_FROZEN_FIXTURE_DIR:-$(build_abs_path "${PROJECT_ROOT}/Build/Script/Validation/fixtures/frozen-published-v2")}"
+        if [[ ! -f "${fixture_dir}/fixture-receipt.json" ]]; then
+            build_log "Shard lane: frozen published V2 fixture is missing: ${fixture_dir}/fixture-receipt.json"
+            return "${HORIZON_RPG_SHARD_CONTRACT_EXIT_CODE}"
+        fi
         if [[ -n "${inherited_extra}" ]]; then
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} ${inherited_extra}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} -testparam:FixtureDirectory=${fixture_dir} ${inherited_extra}"
         else
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} -testparam:FixtureDirectory=${fixture_dir}"
         fi
 
         # Exactly one Automation command per fresh process, and it is the one the
