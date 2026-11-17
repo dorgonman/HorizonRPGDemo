@@ -58,6 +58,7 @@ def main() -> int:
     neutral_map = contract.get("neutralMap")
     required_union = contract.get("requiredUniqueUnion")
     expected_processes = contract.get("processes")
+    client_processes = contract.get("clientProcesses")
 
     if not neutral_map:
         problems.append("the contract does not declare the neutral map")
@@ -70,9 +71,19 @@ def main() -> int:
 
     if expected_processes is not None and len(shards) != int(expected_processes):
         problems.append(f"the manifest declares {len(shards)} shards but the contract requires {expected_processes}")
+    if client_processes is not None:
+        client_shards = [
+            shard for shard in shards if str(shard.get("topology") or "Client") == "Client"
+        ]
+        if len(client_shards) != int(client_processes):
+            problems.append(
+                f"the manifest declares {len(client_shards)} client shards but the contract "
+                f"requires {client_processes}"
+            )
 
     seen_names: dict[str, str] = {}
     shard_names: set[str] = set()
+    topology_names: dict[str, set[str]] = {}
     for shard in shards:
         key = str(shard.get("key") or "")
         if not key:
@@ -81,6 +92,9 @@ def main() -> int:
         if key in shard_names:
             problems.append(f"duplicate shard key '{key}'")
         shard_names.add(key)
+
+        topology = str(shard.get("topology") or "Client")
+        topology_names.setdefault(topology, set())
 
         if shard.get("freshProcess") is not True:
             problems.append(f"shard '{key}' is not marked freshProcess")
@@ -107,9 +121,21 @@ def main() -> int:
             if name in seen_names:
                 problems.append(f"case '{name}' is claimed by both '{seen_names[name]}' and '{key}'")
             seen_names[name] = key
+            topology_names[topology].add(name)
 
     if required_union is not None and len(seen_names) != int(required_union):
         problems.append(f"the union holds {len(seen_names)} unique names, expected {required_union}")
+
+    # Every topology keeps its own exact union: the client lane must never expect
+    # a case that a packaged client cannot discover, and the Editor-only cases stay
+    # gated in the Editor topology.
+    for topology, names in topology_names.items():
+        expected_topology_union = contract.get(f"{topology.lower()}UniqueUnion")
+        if expected_topology_union is not None and len(names) != int(expected_topology_union):
+            problems.append(
+                f"the {topology} topology holds {len(names)} unique names, "
+                f"expected {expected_topology_union}"
+            )
 
     baseline_count = manifest.get("baselineCount")
     if baseline_count is not None and int(baseline_count) != len(seen_names):

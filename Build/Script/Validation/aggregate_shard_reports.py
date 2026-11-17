@@ -73,6 +73,11 @@ def parse_args() -> argparse.Namespace:
         "--summary-json",
         help="Optional machine-readable acceptance receipt for the merged union",
     )
+    parser.add_argument(
+        "--topology",
+        default="Client",
+        help="Topology whose shards are gated by this merge (default: Client)",
+    )
     return parser.parse_args()
 
 
@@ -106,6 +111,22 @@ def shard_rows(manifest: dict[str, Any]) -> list[dict[str, Any]]:
     if not isinstance(shards, list) or not shards:
         raise ContractError("shard manifest does not declare any shard")
     return shards
+
+
+def shard_topology(shard: dict[str, Any]) -> str:
+    return str(shard.get("topology") or "Client").strip() or "Client"
+
+
+def topology_rows(
+    manifest: dict[str, Any], topology: str
+) -> list[dict[str, Any]]:
+    """Return the shards that belong to one topology.
+
+    The manifest keeps the Editor-only cases in their own shard so the client
+    lane never expects a case that a packaged client cannot discover, while the
+    Editor lane keeps the same names gated.
+    """
+    return [shard for shard in shard_rows(manifest) if shard_topology(shard) == topology]
 
 
 def expected_names_by_key(manifest: dict[str, Any]) -> dict[str, set[str]]:
@@ -314,28 +335,36 @@ def main() -> int:
 
     try:
         manifest = load_json(manifest_path)
+        topology = str(args.topology or "Client").strip() or "Client"
+        topology_shards = topology_rows(manifest, topology)
+        if not topology_shards:
+            raise ContractError(f"the manifest declares no '{topology}' shard")
         expected = expected_names_by_key(manifest)
         reports = collect_shard_reports(args.shard)
 
-        missing_keys = sorted(set(expected) - set(reports))
+        topology_keys = {str(shard.get("key")) for shard in topology_shards}
+        missing_keys = sorted(topology_keys - set(reports))
         if missing_keys:
             raise ContractError(
                 "shard(s) never produced a report: " + ", ".join(missing_keys)
             )
-        unknown_keys = sorted(set(reports) - set(expected))
+        unknown_keys = sorted(set(reports) - topology_keys)
         if unknown_keys:
             raise ContractError(
-                "shard report(s) are not declared in the manifest: " + ", ".join(unknown_keys)
+                "shard report(s) are not declared for topology "
+                f"'{topology}': " + ", ".join(unknown_keys)
             )
 
         contract = manifest.get("contract") or {}
-        required_union = contract.get("requiredUniqueUnion")
+        required_union = contract.get(f"{topology.lower()}UniqueUnion")
+        if required_union is None:
+            required_union = contract.get("requiredUniqueUnion")
         neutral_map = contract.get("neutralMap")
 
         all_tests: list[dict[str, Any]] = []
         shard_payloads: list[dict[str, Any]] = []
         completed: list[str] = []
-        for key in [str(shard.get("key")) for shard in shard_rows(manifest)]:
+        for key in [str(shard.get("key")) for shard in topology_shards]:
             tests, payload = validate_shard(key, reports[key], expected[key])
             all_tests.extend(tests)
             shard_payloads.append(payload)
@@ -348,7 +377,7 @@ def main() -> int:
                 + ", ".join(duplicates[:5])
             )
 
-        baseline = set().union(*expected.values()) if expected else set()
+        baseline = set().union(*(expected[key] for key in topology_keys)) if topology_keys else set()
         if set(completed) != baseline:
             raise ContractError(
                 "union is not the exact expected name set: "
@@ -364,7 +393,7 @@ def main() -> int:
         if contract.get("omissionsAllowed") not in (None, 0):
             raise ContractError("shard manifest allows omissions; the CI lane forbids them")
         if neutral_map:
-            for shard in shard_rows(manifest):
+            for shard in topology_shards:
                 if str(shard.get("map") or "") != str(neutral_map):
                     raise ContractError(
                         f"shard '{shard.get('key')}' does not use the neutral map {neutral_map}"

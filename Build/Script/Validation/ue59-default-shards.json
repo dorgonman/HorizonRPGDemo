@@ -12,7 +12,7 @@
   "shards": [
     {
       "key": "main",
-      "expectedCount": 759,
+      "expectedCount": 722,
       "expectedNames": [
         "Plugin.HorizonRPG.Ability.InputBinding.Managed ability input binding ownership.Activates the one effective ability once for one input press",
         "Plugin.HorizonRPG.Ability.InputBinding.Managed ability input binding ownership.Binds once per effective spec and preserves foreign bindings",
@@ -65,7 +65,6 @@
         "Plugin.HorizonRPG.GameItem.ActionPipeline.Rejects unsafe irreversible placement before mutation",
         "Plugin.HorizonRPG.GameItem.ActionPipeline.Replays a direct terminal request without duplicate execution",
         "Plugin.HorizonRPG.GameItem.ActionPipeline.Retains accountable state when custom compensation cannot restore output",
-        "Plugin.HorizonRPG.GameItem.CapacityShape.ShippedEffectEvidence",
         "Plugin.HorizonRPG.GameItem.EffectiveInventoryDefinition.Distinguishes the composite registry source from its effective physical leaf",
         "Plugin.HorizonRPG.GameItem.EffectiveInventoryDefinition.Distinguishes valid optional absence from an invalid empty entry",
         "Plugin.HorizonRPG.GameItem.EffectiveInventoryDefinition.Preserves the real Demo GridBased reader and reports physical source provenance",
@@ -97,42 +96,6 @@
         "Plugin.HorizonRPG.GameItem.LogicalSnapshot.Unit.Leaves output untouched for an uninitialized item",
         "Plugin.HorizonRPG.GameItem.LogicalSnapshot.Unit.Rejects malformed snapshots without mutating a fresh shell",
         "Plugin.HorizonRPG.GameItem.LogicalSnapshot.Unit.Round-trips item scalar state through a SaveGame archive",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Accepts GameFeature DataTable registrations for DR_GameItem",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Cross-checks RPGDemo_Main active subsets against effective registry sources",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Deduplicates exact inspection errors without collapsing distinct contexts",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Derives valid identities and reports each invalid identity with provenance",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Flattens unique composite leaves and groups duplicates in stable order",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Inspects the configured registry repeatably without asserting corpus findings",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Rejects registry classes and tag-formatted identities outside the raw row-name contract",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Renders registry source context independently of UObject allocation names",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Reports the exact nine-table corpus with stable row provenance and occupancy",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Tracks initial load state and every dirty delegate event per transitive package",
-        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Uses the registry item struct for every table including composite roots",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Accepts a GameItem asset and observes its package without changing dirty state",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Preserves a unique canonical static fragment without mutation",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Produces sorted deterministic provenance-rich findings",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects an asset outside AllowedClasses",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate canonical assets independently of inspection completeness",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate singleton asset classes without removing either reference",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate singleton struct types within one array",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects empty canonical asset entries",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects empty static entries while preserving authored values",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects runtime intrinsic fragments and the excluded static base type",
-        "Plugin.HorizonRPG.GameItem.StaticExtensions.Reports empty canonical collections as valid",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Accepts the optional CatCoin usage tag with Money category and Misc enum",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Deduplicates repeated suite observations without hiding distinct content defects",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Diagnoses swapped category and usage roots without changing them",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Fails baseline drift when an independent expected fixture changes or disappears",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Keeps root-only semantics unverified and rejects unrelated tag domains",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Preserves Comsumable category and absent consumable usage tag",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Preserves all shipped equipment slot leaves including Hand",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Produces sorted repeatable physical provenance",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Rejects a synthetic CatCoin wrong root without a corpus exception",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Rejects malformed findings beyond an independent expected fixture",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports enum and slot contradiction as unproven semantics rather than gameplay rejection",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports missing tags and actions without inventing mandatory capabilities",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports typed action authority and invalid null steps without dispatching actions",
-        "Plugin.HorizonRPG.GameItem.Taxonomy.Separates undefined enum values from unsupported sentinel and custom semantics",
         "Plugin.HorizonRPG.Inventory.Capacity.Contract.CountConfig",
         "Plugin.HorizonRPG.Inventory.Capacity.Contract.Defaults",
         "Plugin.HorizonRPG.Inventory.Capacity.Contract.InvalidStored",
@@ -778,15 +741,15 @@
       "evidenceFilter": "StartsWith:_Game+StartsWith:Plugin.HorizonRPG.Ability+StartsWith:Plugin.HorizonRPG.EquipItem+StartsWith:Plugin.HorizonRPG.GameItem./Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main+StartsWith:Plugin.HorizonRPG.GameItem.ActionPipeline+StartsWith:Plugin.HorizonRPG.GameItem.CapacityShape+StartsWith:Plugin.HorizonRPG.GameItem.EffectiveInventoryDefinition+StartsWith:Plugin.HorizonRPG.GameItem.EndPlayAbilityLease+StartsWith:Plugin.HorizonRPG.GameItem.Identity+StartsWith:Plugin.HorizonRPG.GameItem.IntrinsicFragment+StartsWith:Plugin.HorizonRPG.GameItem.LogicalSnapshot+StartsWith:Plugin.HorizonRPG.GameItem.RegistryDiagnostic+StartsWith:Plugin.HorizonRPG.GameItem.StaticExtensions+StartsWith:Plugin.HorizonRPG.GameItem.Taxonomy+StartsWith:Plugin.HorizonRPG.Inventory+StartsWith:Plugin.HorizonRPG.ItemActionPipeline+StartsWith:Plugin.HorizonRPG.MixedGas+StartsWith:Plugin.HorizonRPG.UseCase+StartsWith:Plugin.HorizonRPGDemo.DefinitionNormalization+StartsWith:Plugin.HorizonRPGDemo.DLCSession+StartsWith:Plugin.HorizonRPGDemo.Purchase+StartsWith:Plugin.HorizonRPGDemo.Sale+StartsWith:Project.Functional Tests",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Runtime corpus with hook-mutating and Registered-entry families isolated"
+      "reason": "Runtime corpus with hook-mutating and Registered-entry families isolated",
+      "topology": "Client"
     },
     {
       "key": "definition-validation",
-      "expectedCount": 25,
+      "expectedCount": 24,
       "expectedNames": [
         "Plugin.HorizonRPG.GameItem.DefinitionValidation.Accepts empty collections and copied canonical rows without changing ordered actions",
         "Plugin.HorizonRPG.GameItem.DefinitionValidation.Accepts one explicit composite with whole-row higher-parent overrides",
-        "Plugin.HorizonRPG.GameItem.DefinitionValidation.Acquires an actually unloaded soft table through native async loading",
         "Plugin.HorizonRPG.GameItem.DefinitionValidation.Cancels a pending world request before native settlement without ending the other world",
         "Plugin.HorizonRPG.GameItem.DefinitionValidation.Compensates executed actions when the provider withdraws before the next effect",
         "Plugin.HorizonRPG.GameItem.DefinitionValidation.Completes a real LocalAsset lease after Pending and preserves shared consumer independence",
@@ -814,7 +777,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPG.GameItem.DefinitionValidation",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Controlled provider hook replacement owns an isolated process"
+      "reason": "Controlled provider hook replacement owns an isolated process",
+      "topology": "Client"
     },
     {
       "key": "dlc-deactivation",
@@ -843,7 +807,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCDeactivation",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Fresh Registered entry; each owned lifecycle restores Registered"
+      "reason": "Fresh Registered entry; each owned lifecycle restores Registered",
+      "topology": "Client"
     },
     {
       "key": "dlc-availability-equipmentpublication",
@@ -855,7 +820,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCAvailability",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored"
+      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored",
+      "topology": "Client"
     },
     {
       "key": "dlc-availability-factoryconstruction",
@@ -867,7 +833,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCAvailability",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored"
+      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored",
+      "topology": "Client"
     },
     {
       "key": "dlc-availability-usebeforeconsumption",
@@ -879,7 +846,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCAvailability",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored"
+      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored",
+      "topology": "Client"
     },
     {
       "key": "dlc-availability-originaldlc01nativelifecycle",
@@ -891,7 +859,8 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCAvailability",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored"
+      "reason": "Each selector requires a fresh Registered process; controlled hooks are deliberately not restored",
+      "topology": "Client"
     },
     {
       "key": "dlc-snapshot",
@@ -903,7 +872,58 @@
       "evidenceFilter": "StartsWith:Plugin.HorizonRPGDemo.DLCSnapshot",
       "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
       "freshProcess": true,
-      "reason": "Controlled /Game and DLC hook replacement ends with process exit"
+      "reason": "Controlled /Game and DLC hook replacement ends with process exit",
+      "topology": "Client"
+    },
+    {
+      "key": "editor-only",
+      "expectedCount": 38,
+      "expectedNames": [
+        "Plugin.HorizonRPG.GameItem.CapacityShape.ShippedEffectEvidence",
+        "Plugin.HorizonRPG.GameItem.DefinitionValidation.Acquires an actually unloaded soft table through native async loading",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Accepts GameFeature DataTable registrations for DR_GameItem",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Cross-checks RPGDemo_Main active subsets against effective registry sources",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Deduplicates exact inspection errors without collapsing distinct contexts",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Derives valid identities and reports each invalid identity with provenance",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Flattens unique composite leaves and groups duplicates in stable order",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Inspects the configured registry repeatably without asserting corpus findings",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Rejects registry classes and tag-formatted identities outside the raw row-name contract",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Renders registry source context independently of UObject allocation names",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Reports the exact nine-table corpus with stable row provenance and occupancy",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Tracks initial load state and every dirty delegate event per transitive package",
+        "Plugin.HorizonRPG.GameItem.RegistryDiagnostic.Uses the registry item struct for every table including composite roots",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Accepts a GameItem asset and observes its package without changing dirty state",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Preserves a unique canonical static fragment without mutation",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Produces sorted deterministic provenance-rich findings",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects an asset outside AllowedClasses",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate canonical assets independently of inspection completeness",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate singleton asset classes without removing either reference",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects duplicate singleton struct types within one array",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects empty canonical asset entries",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects empty static entries while preserving authored values",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Rejects runtime intrinsic fragments and the excluded static base type",
+        "Plugin.HorizonRPG.GameItem.StaticExtensions.Reports empty canonical collections as valid",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Accepts the optional CatCoin usage tag with Money category and Misc enum",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Deduplicates repeated suite observations without hiding distinct content defects",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Diagnoses swapped category and usage roots without changing them",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Fails baseline drift when an independent expected fixture changes or disappears",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Keeps root-only semantics unverified and rejects unrelated tag domains",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Preserves Comsumable category and absent consumable usage tag",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Preserves all shipped equipment slot leaves including Hand",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Produces sorted repeatable physical provenance",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Rejects a synthetic CatCoin wrong root without a corpus exception",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Rejects malformed findings beyond an independent expected fixture",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports enum and slot contradiction as unproven semantics rather than gameplay rejection",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports missing tags and actions without inventing mandatory capabilities",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Reports typed action authority and invalid null steps without dispatching actions",
+        "Plugin.HorizonRPG.GameItem.Taxonomy.Separates undefined enum values from unsupported sentinel and custom semantics"
+      ],
+      "automationFilter": "StartsWith:Plugin.HorizonRPG.GameItem.CapacityShape+StartsWith:Plugin.HorizonRPG.GameItem.RegistryDiagnostic+StartsWith:Plugin.HorizonRPG.GameItem.StaticExtensions+StartsWith:Plugin.HorizonRPG.GameItem.Taxonomy+StartsWith:Plugin.HorizonRPG.GameItem.DefinitionValidation.Acquires an actually unloaded soft table",
+      "evidenceFilter": "StartsWith:Plugin.HorizonRPG.GameItem.CapacityShape+StartsWith:Plugin.HorizonRPG.GameItem.RegistryDiagnostic+StartsWith:Plugin.HorizonRPG.GameItem.StaticExtensions+StartsWith:Plugin.HorizonRPG.GameItem.Taxonomy+StartsWith:Plugin.HorizonRPG.GameItem.DefinitionValidation.Acquires an actually unloaded soft table",
+      "map": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu",
+      "freshProcess": true,
+      "topology": "Editor",
+      "reason": "These cases are compiled for the Editor target only (RegistryDiagnostic, StaticExtensions, Taxonomy, CapacityShape and one DefinitionValidation case); a packaged client never discovers them."
     }
   ],
   "baselineStatus": "COMPLETE_NONPASS_DISCOVERY_ONLY",
@@ -918,7 +938,11 @@
     "requiredUniqueUnion": 807,
     "timeoutSeconds": 3000,
     "failedAllowed": 0,
-    "processes": 8
+    "processes": 9,
+    "clientUniqueUnion": 769,
+    "editorUniqueUnion": 38,
+    "clientProcesses": 8,
+    "editorProcesses": 1
   },
   "frozenFixtureProducerRevision": "4c578bd7a340e8561b9d748e91a76e376b2d2ec6",
   "frozenFixtureOutputs": [

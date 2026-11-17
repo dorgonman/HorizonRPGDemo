@@ -211,6 +211,27 @@ This Client corpus does not exercise Editor-only cases.
 
 ## CI lane: the eight-process partition on Jenkins
 
+### Client and Editor topologies
+
+The shard manifest keeps two topologies. The `Client` topology holds the 769 cases a
+packaged client can discover (eight fresh processes, `contract.clientUniqueUnion`),
+and the `Editor` topology holds the 38 cases that are compiled for the Editor target
+only (`Plugin.HorizonRPG.GameItem.RegistryDiagnostic.*`,
+`Plugin.HorizonRPG.GameItem.StaticExtensions.*`,
+`Plugin.HorizonRPG.GameItem.Taxonomy.*`,
+`Plugin.HorizonRPG.GameItem.CapacityShape.ShippedEffectEvidence` and
+`Plugin.HorizonRPG.GameItem.DefinitionValidation.Acquires an actually unloaded soft
+table through native async loading`). The union of both topologies is still exactly
+the 807 published names (`contract.requiredUniqueUnion`).
+
+Measured on the packaged client (Jenkins Build/Development #143): 769 cases were
+discovered and executed, and the 38 Editor-only cases were never listed by the
+automation controller. They never ran in the earlier packaged-client runs either
+(#134 and #136 executed the same 769 names), so the client lane can never satisfy a
+union that expects them. The client lane therefore gates the Client topology, and
+the Editor-only cases keep their exact names, filter and union gate in the Editor
+topology shard.
+
 The eight-process partition is not only a local validation convention; it is the
 execution model the Jenkins lane must use. The CI Gauntlet lane used to run one
 standalone client process with the broad

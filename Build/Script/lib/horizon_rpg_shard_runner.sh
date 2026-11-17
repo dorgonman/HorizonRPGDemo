@@ -43,7 +43,7 @@ horizon_rpg_shard_manifest_path() {
     build_abs_path "${project_root}/${HORIZON_RPG_SHARD_MANIFEST_REL}"
 }
 
-# Print one TSV row per shard: key, expectedCount, automationFilter, map.
+# Print one TSV row per shard: key, expectedCount, automationFilter, map, topology.
 horizon_rpg_shard_rows() {
     local manifest
     manifest="$(horizon_rpg_shard_manifest_path)"
@@ -55,8 +55,8 @@ horizon_rpg_shard_rows() {
 import json
 import sys
 
-# Windows text-mode stdout would emit CRLF, and the trailing CR would travel into the
-# last TSV column (the map) because the reader splits on tabs only. Force LF.
+# Windows text-mode stdout would emit CRLF, and the trailing CR would travel into
+# the last TSV column (the topology) because the reader splits on tabs only. Force LF.
 try:
     sys.stdout.reconfigure(newline="\n")
 except AttributeError:  # pragma: no cover - Python < 3.7
@@ -69,6 +69,7 @@ for shard in manifest["shards"]:
         str(shard["expectedCount"]),
         str(shard["automationFilter"]),
         str(shard["map"]),
+        str(shard.get("topology") or "Client"),
     ]
     for value in row:
         if "\t" in value or "\n" in value or "\r" in value:
@@ -166,14 +167,22 @@ horizon_rpg_run_shard_suite() {
     build_log "Shard lane: per-shard evidence root=${shard_workspace_root}"
 
     rows="$(horizon_rpg_shard_rows)" || return $?
-    while IFS=$'\t' read -r key expected_count filter map; do
+    topology="${HORIZON_RPG_SHARD_TOPOLOGY:-Client}"
+    while IFS=$'\t' read -r key expected_count filter map shard_topology; do
         # Defensive: a Windows CRLF producer would leave a stray CR on the last column,
         # and the CR would travel into the "-testparam:Map=" value.
         key="${key%$'\r'}"
         expected_count="${expected_count%$'\r'}"
         filter="${filter%$'\r'}"
         map="${map%$'\r'}"
+        shard_topology="${shard_topology%$'\r'}"
         [[ -z "${key}" ]] && continue
+        # The manifest keeps the Editor-only cases in their own shard: a packaged
+        # client never discovers them, so the client lane must not wait for them.
+        if [[ "${shard_topology}" != "${topology}" ]]; then
+            build_log "Shard lane: skipping '${key}' (topology ${shard_topology}, lane ${topology})"
+            continue
+        fi
         shard_index=$((shard_index + 1))
         shard_root="$(build_abs_path "${shard_workspace_root}/${key}")"
         transport_filter="$(horizon_rpg_shard_transport_filter "${filter}")"
@@ -269,6 +278,7 @@ horizon_rpg_run_shard_suite() {
     aggregator="$(build_abs_path "${PROJECT_ROOT}/Build/Script/Validation/aggregate_shard_reports.py")"
     build_python "${aggregator}" \
         --manifest "${manifest}" \
+        --topology "${topology}" \
         "${shard_report_args[@]}" \
         --output-index "${canonical_result_dir}/index.json" \
         --output-html "${canonical_result_dir}/index.html" \

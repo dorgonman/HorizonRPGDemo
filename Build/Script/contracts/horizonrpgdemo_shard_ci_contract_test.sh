@@ -313,7 +313,10 @@ for key, extra, additional in rows:
         raise SystemExit(f"FAIL: shard {key} still routes the Automation command through AdditionalCommandLine: {additional}")
     seen.append(key)
 
-expected_keys = [item["key"] for item in manifest["shards"]]
+expected_keys = [
+    item["key"] for item in manifest["shards"]
+    if str(item.get("topology") or "Client") == "Client"
+]
 if seen != expected_keys:
     raise SystemExit(f"FAIL: shard order changed: {seen} != {expected_keys}")
 print(f"PASS: {len(seen)} fresh-process shard runs with the manifest filter and neutral map")
@@ -335,6 +338,8 @@ manifest = json.loads(open(sys.argv[1], encoding="utf-8-sig").read())
 payload = json.loads(open(sys.argv[2], encoding="utf-8-sig").read())
 baseline = set()
 for shard in manifest["shards"]:
+    if str(shard.get("topology") or "Client") != "Client":
+        continue
     baseline |= set(shard["expectedNames"])
 
 names = [item["fullTestPath"] for item in payload["tests"]]
@@ -345,8 +350,9 @@ if set(names) != baseline:
         f"FAIL: canonical union is not exact: missing {len(baseline - set(names))}, "
         f"unexpected {len(set(names) - baseline)}"
     )
-if len(set(names)) != manifest["contract"]["requiredUniqueUnion"]:
-    raise SystemExit("FAIL: canonical union does not hold the required unique case count")
+client_union = (manifest.get("contract") or {}).get("clientUniqueUnion")
+if client_union is not None and len(set(names)) != int(client_union):
+    raise SystemExit("FAIL: canonical union does not hold the required client case count")
 if any(item.get("state") != "Success" for item in payload["tests"]):
     raise SystemExit("FAIL: canonical union contains a non-success case")
 for counter in ("failed", "notRun", "inProcess", "skipped"):
@@ -357,7 +363,7 @@ root = ET.parse(sys.argv[3]).getroot()
 cases = [element for element in root.iter() if element.tag.rsplit("}", 1)[-1] == "testcase"]
 if len(cases) != len(baseline):
     raise SystemExit(f"FAIL: junit-report.xml holds {len(cases)} cases, expected {len(baseline)}")
-print(f"PASS: canonical node report holds the exact {len(baseline)}-case union")
+print(f"PASS: canonical node report holds the exact {len(baseline)}-case client union")
 PY_CANONICAL
 
 # ---------------------------------------------------------------- fail-closed gate
