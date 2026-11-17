@@ -54,10 +54,13 @@ namespace UnrealGame
 			string Filter = AutomationFilter ?? string.Empty;
 			if (!string.IsNullOrEmpty(AutomationFilterFile ?? string.Empty))
 			{
-				string FilterText;
-				if (FFileHelper::LoadFileToString(FilterText, *AutomationFilterFile))
+				try
 				{
-					Filter = FilterText.Trim();
+					Filter = System.IO.File.ReadAllText(AutomationFilterFile).Trim();
+				}
+				catch (System.Exception error)
+				{
+					System.Console.Error.WriteLine("Unable to read the shard Automation filter file {0}: {1}", AutomationFilterFile, error.Message);
 				}
 			}
 			string Command = string.IsNullOrEmpty(Filter)
