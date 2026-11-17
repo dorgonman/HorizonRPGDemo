@@ -225,8 +225,14 @@ horizon_rpg_run_shard_suite() {
             *) export MSYS2_ARG_CONV_EXCL="${MSYS2_ARG_CONV_EXCL:+${MSYS2_ARG_CONV_EXCL}:}-test=" ;;
         esac
 
+        # Run the shard in a subshell. Build/Base's Gauntlet path can terminate the
+        # whole shell (the coverage/report publication step exits the script), and
+        # that must not abort the remaining shards: the lane still has to run every
+        # shard so the union gate can report exactly which cases are missing.
+        # Without the subshell the lane stopped after shard [1] and the canonical
+        # report was never published (Jenkins Build/Development #140).
         set +e
-        build_run_gauntlet_test
+        ( build_run_gauntlet_test )
         shard_status=$?
         set -e
 

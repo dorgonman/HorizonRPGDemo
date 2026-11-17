@@ -194,6 +194,11 @@ build_run_gauntlet_test() {
     shard_key="$(basename "${shard_root}")"
     printf '%s\t%s\t%s\n' "${shard_key}" "${KANOBUILD_GAUNTLET_EXTRA_ARGS}" "${KANOBUILD_GAUNTLET_ADDITIONAL_COMMAND_LINE}" \
         >> "${SHARD_INVOCATION_LOG}"
+    # A shard that exits hard must not abort the remaining shards: the lane still
+    # has to run every shard so the union gate can report the missing cases.
+    if [[ -n "${HORIZON_RPG_TEST_EXIT_SHARD:-}" && "${shard_key}" == "${HORIZON_RPG_TEST_EXIT_SHARD}" ]]; then
+        exit "${HORIZON_RPG_TEST_EXIT_CODE:-7}"
+    fi
     mkdir -p "${shard_root}/Result"
     python - "${MANIFEST}" "${shard_key}" "${shard_root}/Result/index.json" <<'PY_STUB_REPORT'
 import json
@@ -428,6 +433,31 @@ run_gate_expect_failure "failed-case" \
 run_gate_expect_failure "duplicate-case" \
     "--shard" "main=${TEST_ROOT}/gate/main-duplicate.json" \
     "${shard_args[@]:2}"
+
+# ---------------------------------------------------------------- shard isolation
+# A shard that terminates the runner shell must not skip the remaining shards:
+# the lane still has to execute every shard so the union gate can report the
+# missing cases (Jenkins Build/Development #140 stopped after shard [1]).
+printf '==> shard runner isolation check\n'
+ISOLATION_LOG="${TEST_ROOT}/isolation-invocations.tsv"
+SHARD_INVOCATION_LOG="${ISOLATION_LOG}"
+export HORIZON_RPG_TEST_EXIT_SHARD="definition-validation"
+export HORIZON_RPG_TEST_EXIT_CODE=7
+export KANOBUILD_TEST_REPORT_ROOT_DIRECTORY="${TEST_ROOT}/isolation-report"
+set +e
+( horizon_rpg_run_shard_suite ) >/dev/null 2>&1
+isolation_status=$?
+set -e
+unset HORIZON_RPG_TEST_EXIT_SHARD
+unset HORIZON_RPG_TEST_EXIT_CODE
+isolation_count="$(wc -l < "${ISOLATION_LOG}" | tr -d ' ')"
+if [[ "${isolation_count}" != "8" ]]; then
+    fail "a hard-exiting shard aborted the lane: only ${isolation_count} of 8 shards ran"
+fi
+if [[ "${isolation_status}" -eq 0 ]]; then
+    fail "the lane reported success although one shard terminated early"
+fi
+printf 'PASS: a hard-exiting shard does not abort the remaining shards\n'
 
 # ---------------------------------------------------------------- cobertura merge
 printf '==> cobertura merge check\n'
