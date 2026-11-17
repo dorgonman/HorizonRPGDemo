@@ -77,13 +77,20 @@ for shard in manifest["shards"]:
 PY
 }
 
-# Transport the Automation filter through the Windows batch forwarding boundary.
+# Transport the Automation filter to the client without crossing the Windows batch
+# forwarding boundary with it.
 #
-# WHY four carets: the shared runner hands UAT its arguments through RunUAT.bat, and
-# cmd.exe consumes one caret as an escape character. Measured on this workstation
-# (Git Bash -> echoargs.bat): 1 caret -> 0 carets, 2 carets -> 0 carets, 4 carets -> 1 caret.
-# The UE 5.9 Automation filter needs the single caret to keep "^full.path$" anchored,
-# and the validated local r12-r19 runs used the same four-caret transport.
+# WHY a file instead of the filter text: the shared runner hands UAT its arguments
+# through RunUAT.bat, and cmd.exe both consumes one caret per level and splits the
+# argument at the first space. The shard filters contain both (the anchored leaves
+# use "^full.path$" and the main shard selects "StartsWith:Project.Functional
+# Tests"), so a filter passed inline reached the client truncated: the anchored
+# shards ran zero tests and the main shard missed 41 cases (Jenkins
+# Build/Development #141).
+#
+# The filter is therefore written verbatim into a per-shard file and only the file
+# path (a single token without spaces or carets) crosses the boundary. The Gauntlet
+# node reads the file and builds the Automation command itself.
 horizon_rpg_shard_transport_filter() {
     local filter="${1:-}"
     printf '%s\n' "${filter//^/^^^^}"
@@ -114,7 +121,7 @@ horizon_rpg_strip_execcmds() {
 horizon_rpg_run_shard_suite() {
     local manifest inherited_extra inherited_additional
     local canonical_report_root shard_workspace_root coverage_report_directory
-    local slug rows key expected_count filter map transport_filter fixture_dir
+    local slug rows key expected_count filter map transport_filter fixture_dir filter_file
     local shard_root shard_status failed_shards=0 shard_index=0
     local -a shard_report_args=()
     local -a shard_keys=()
@@ -186,12 +193,10 @@ horizon_rpg_run_shard_suite() {
         # -testparam:Map=... is the inherited Gauntlet AutoParam; it supplies the
         # neutral map without adding project routing code to the Gauntlet node.
         #
-        # -testparam:AutomationFilter=... selects this shard's Automation command
-        # inside the Gauntlet node. The filter must NOT travel through
-        # AdditionalCommandLine: Build/Base hands that string to RunUAT.bat, whose
-        # %* forwarding splits a quoted Automation command at its first space. The
-        # CI client then received a truncated "-ExecCmds=automation", matched no
-        # test and never exited (Jenkins Build/Development #137).
+        # -testparam:AutomationFilterFile=... points the node at the per-shard
+        # filter file. The filter itself never crosses the Windows batch boundary,
+        # so its carets and spaces survive verbatim (see
+        # horizon_rpg_shard_transport_filter for the measured failure).
         #
         # -testparam:FixtureDirectory=... points the frozen published V2 fixture at
         # the vendored copy. Plugin.HorizonRPG.UseCase.LogicalSnapshot.Capacity.
@@ -203,10 +208,12 @@ horizon_rpg_run_shard_suite() {
             build_log "Shard lane: frozen published V2 fixture is missing: ${fixture_dir}/fixture-receipt.json"
             return "${HORIZON_RPG_SHARD_CONTRACT_EXIT_CODE}"
         fi
+        filter_file="$(build_abs_path "${shard_root}/automation-filter.txt")"
+        printf '%s' "${filter}" > "${filter_file}"
         if [[ -n "${inherited_extra}" ]]; then
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} -testparam:FixtureDirectory=${fixture_dir} ${inherited_extra}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilterFile=${filter_file} -testparam:FixtureDirectory=${fixture_dir} ${inherited_extra}"
         else
-            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilter=${transport_filter} -testparam:FixtureDirectory=${fixture_dir}"
+            export KANOBUILD_GAUNTLET_EXTRA_ARGS="-testparam:Map=${map} -testparam:AutomationFilterFile=${filter_file} -testparam:FixtureDirectory=${fixture_dir}"
         fi
 
         # Exactly one Automation command per fresh process, and it is the one the

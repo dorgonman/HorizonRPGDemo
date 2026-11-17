@@ -255,6 +255,7 @@ invocation_count="$(wc -l < "${SHARD_INVOCATION_LOG}" | tr -d ' ')"
 
 python - "${MANIFEST}" "${SHARD_INVOCATION_LOG}" <<'PY_INVOCATIONS'
 import json
+import os
 import sys
 
 manifest = json.loads(open(sys.argv[1], encoding="utf-8-sig").read())
@@ -282,11 +283,26 @@ for key, extra, additional in rows:
         raise SystemExit(f"FAIL: shard {key} does not use the neutral map")
     if f"-testparam:Map={expected_map}" not in extra:
         raise SystemExit(f"FAIL: shard {key} did not receive -testparam:Map={expected_map}: {extra}")
-    # The Windows batch boundary consumes one caret per level, so the runner must
-    # transport four carets for every anchored selector.
-    expected_filter = shard["automationFilter"].replace("^", "^^^^")
-    if f"-testparam:AutomationFilter={expected_filter}" not in extra:
-        raise SystemExit(f"FAIL: shard {key} did not receive -testparam:AutomationFilter={expected_filter}: {extra}")
+    # The filter must reach the client verbatim: the Windows batch boundary eats one
+    # caret per level and splits the argument at the first space, so the filter text
+    # travels in a file and only its path crosses the boundary.
+    if "-testparam:AutomationFilterFile=" not in extra:
+        raise SystemExit(f"FAIL: shard {key} did not receive the automation filter file: {extra}")
+    # The filter must reach the client verbatim: the Windows batch boundary eats one
+    # caret per level and splits the argument at the first space, so the filter text
+    # travels in a file and only its path crosses the boundary.
+    filter_file = next(
+        (token.split("=", 1)[1] for token in extra.split() if token.startswith("-testparam:AutomationFilterFile=")),
+        "",
+    )
+    if not filter_file or not os.path.isfile(filter_file):
+        raise SystemExit(f"FAIL: shard {key} did not receive a readable automation filter file: {filter_file}")
+    with open(filter_file, encoding="utf-8") as handle:
+        delivered_filter = handle.read()
+    if delivered_filter != shard["automationFilter"]:
+        raise SystemExit(
+            f"FAIL: shard {key} delivered a different automation filter: {delivered_filter!r}"
+        )
     # The frozen published V2 fixture must reach the client command line.
     if "-testparam:FixtureDirectory=" not in extra:
         raise SystemExit(f"FAIL: shard {key} did not receive the frozen fixture directory: {extra}")

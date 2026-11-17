@@ -27,7 +27,10 @@ namespace UnrealGame
         
         [AutoParam]
         public string AutomationFilter = "";
-        
+
+        [AutoParam]
+        public string AutomationFilterFile = "";
+
         [AutoParam]
         public string FixtureDirectory = "";
         
@@ -41,15 +44,25 @@ namespace UnrealGame
 			base.ApplyToConfig(AppConfig, ConfigRole, OtherRoles);
 
 			string Additional = AdditionalCommandLine ?? string.Empty;
-			// The CI shard lane selects one Automation filter per fresh client process
-			// through -testparam:AutomationFilter=<filter>. The filter is routed through
-			// this node instead of AdditionalCommandLine because Build/Base hands
-			// AdditionalCommandLine to RunUAT.bat, whose %* forwarding splits a quoted
-			// Automation command at its first space and leaves the client with a
-			// truncated "-ExecCmds=automation" that never runs a test.
-			string Command = string.IsNullOrEmpty(AutomationFilter ?? string.Empty)
+			// The CI shard lane selects one Automation filter per fresh client process.
+			// The filter is read from a per-shard file instead of being passed inline,
+			// because the shared runner forwards UAT arguments through RunUAT.bat and
+			// cmd.exe splits the argument at the first space and eats one caret per
+			// level. An inline filter therefore reached the client truncated: the
+			// anchored shards ran zero tests and the main shard missed cases
+			// (Jenkins Build/Development #137 and #141).
+			string Filter = AutomationFilter ?? string.Empty;
+			if (!string.IsNullOrEmpty(AutomationFilterFile ?? string.Empty))
+			{
+				string FilterText;
+				if (FFileHelper::LoadFileToString(FilterText, *AutomationFilterFile))
+				{
+					Filter = FilterText.Trim();
+				}
+			}
+			string Command = string.IsNullOrEmpty(Filter)
 				? ExecCmds
-				: "automation RunTests " + AutomationFilter + ";Quit";
+				: "automation RunTests " + Filter + ";Quit";
 			// Add the default only when the launch has no explicit ExecCmds.
 			if (Additional.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0
 				&& AppConfig.CommandLine.IndexOf("-ExecCmds=", StringComparison.OrdinalIgnoreCase) < 0)
