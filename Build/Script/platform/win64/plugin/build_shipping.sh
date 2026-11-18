@@ -57,4 +57,15 @@ build_find_plugins() {
     fi
 }
 
+# The plugin build works in a temporary HostProject below
+# Intermediate/BuildPlugin/<plugin>. The shared workspace keeps that tree from an
+# earlier run, and UAT then fails while it copies the plugin intermediates into
+# it with "SafeCopyFile Exception ... access denied" (Jenkins Build/Shipping
+# #106 on UE 5.9). Start every plugin build from a clean staging tree.
+plugin_archive_root="$(build_project_root)/Intermediate/BuildPlugin"
+if [[ -d "${plugin_archive_root}" ]]; then
+    echo "Plugin build: removing the stale plugin staging tree ${plugin_archive_root}"
+    rm -rf -- "${plugin_archive_root}"
+fi
+
 build_run_plugin "$@"
