@@ -382,7 +382,7 @@ public:
             Reason = TEXT("Waiting for the live Warehouse potion entry and the existing 4 kg Grid to render");
             WarehouseEntry = FindWarehouseEntry(WarehouseSourceSlot);
             if (!WarehouseEntry.IsValid() || !InWindow(WarehouseEntry.Get()) || !GridRendered(4000000)) return false;
-            if (!EntryMatchesOwnedPotion()) return false;
+            if (!EntryMatchesOwnedPotion(WarehouseEntry.Get())) return false;
             Records.Add(TEXT("WAREHOUSE_ENTRY|Object=") + WarehouseEntry->GetPathName() +
                 TEXT("|ItemObject=") + WarehouseEntry->GetListItem()->GetPathName());
             return Picture(TEXT("03-warehouse-source-2-and-grid-4kg.png"), EGridUIPhase::WarehouseSeedPicture);
@@ -1908,12 +1908,12 @@ private:
         return nullptr;
     }
 
-    bool EntryMatchesOwnedPotion() const
+    bool EntryMatchesOwnedPotion(UHorizonListViewItemWidget* Entry) const
     {
-        UObject* ItemObject = WarehouseEntry.IsValid() ? WarehouseEntry->GetListItem() : nullptr;
+        UObject* ItemObject = IsValid(Entry) ? Entry->GetListItem() : nullptr;
         return ItemObject && ReadObject(ItemObject, TEXT("ItemInstance")) == WarehousePotion.Get() &&
-            WarehouseEntry->GetCachedWidget().IsValid() &&
-            WarehouseEntry->GetCachedWidget()->GetTickSpaceGeometry().GetLocalSize().GetMin() > 0;
+            Entry->GetCachedWidget().IsValid() &&
+            Entry->GetCachedWidget()->GetTickSpaceGeometry().GetLocalSize().GetMin() > 0;
     }
 
     bool MeasureExactHit(UWidget* Target, FVector2D& Point)
@@ -2083,8 +2083,13 @@ private:
             if (SourceBeforeReject != SourceAfter) RecordDifference(TEXT("Warehouse"), SourceBeforeReject, SourceAfter);
             if (GridBeforeReject != GridAfter) RecordDifference(TEXT("Grid"), GridBeforeReject, GridAfter);
         }
-        const bool bEntry = FindWarehouseEntry(WarehouseSourceSlot) == WarehouseEntry.Get() &&
-            InWindow(WarehouseEntry.Get()) && EntryMatchesOwnedPotion();
+        // The TileView can recycle the source widget when the drag ends. Verify the realized row's binding.
+        auto* CurrentEntry = FindWarehouseEntry(WarehouseSourceSlot);
+        FVector2D CurrentEntryPoint;
+        const bool bEntry = EntryMatchesOwnedPotion(CurrentEntry) && MeasureExactHit(CurrentEntry, CurrentEntryPoint);
+        Records.Add(FString::Printf(TEXT("WAREHOUSE_REJECT_ENTRY|Previous=%s|Current=%s|SameWidget=%d|HitMeasured=%d"),
+            *GetPathNameSafe(WarehouseEntry.Get()), *GetPathNameSafe(CurrentEntry),
+            CurrentEntry == WarehouseEntry.Get(), bEntry));
         const bool bFeedback = Panel->GetOperationFeedbackText().EqualTo(Expected) &&
             Panel->TextBlock_OperationFeedback && Panel->TextBlock_OperationFeedback->GetText().EqualTo(Expected);
         const bool bNoGhost = !FSlateApplication::Get().IsDragDropping();
