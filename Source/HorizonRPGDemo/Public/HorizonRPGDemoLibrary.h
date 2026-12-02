@@ -16,6 +16,7 @@
 #include "HorizonRPGDemoLibrary.generated.h"
 
 class FHorizonRPGSnapshotRestorePreparation;
+class UDragDropOperation;
 class UHorizonInventoryBaseManagerComponent;
 class UHorizonEquipItemManagerComponent;
 
@@ -31,6 +32,12 @@ public:
 	static bool SaveLogicalSnapshotAfterRestore(FHorizonRPGSnapshotRestorePreparation& Restore,
 		const UHorizonInventoryBaseManagerComponent* Slot, const UHorizonInventoryBaseManagerComponent* Grid,
 		const UHorizonEquipItemManagerComponent* Equipment, const FString& SlotName, int32 UserIndex = 0);
+
+	/** Handles a Warehouse row drop and reports Grid-origin results in the source footer. */
+	UFUNCTION(BlueprintCallable, Category = "Horizon|RPGDemo|Inventory")
+	static bool HandleWarehouseSlotDrop(UDragDropOperation* InOperation,
+		UHorizonInventoryBaseManagerComponent* InSourceInventory, int32 InSourceSlotID,
+		UHorizonInventoryBaseManagerComponent* InTargetInventory, int32 InTargetSlotID);
 
 	UFUNCTION(BlueprintPure, Category = "Horizon|RPGDemo|Library")
 	static bool GetItemFragment(const FInstancedStruct& InInstancedStruct, FHorizonRPGDemoGameItemTableRowFragment& OutFragment);

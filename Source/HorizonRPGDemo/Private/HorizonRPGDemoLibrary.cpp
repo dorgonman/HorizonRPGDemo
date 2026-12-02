@@ -2,8 +2,13 @@
 
 
 #include "HorizonRPGDemoLibrary.h"
+#include "Blueprint/DragDropOperation.h"
+#include "Component/HorizonInventoryBaseManagerComponent.h"
+#include "HorizonInventoryDragDropPayload.h"
+#include "HorizonInventoryItemInstance.h"
 #include "Type/HorizonGameItemDefinitionValidation.h"
 #include "Serialization/HorizonRPGLogicalSnapshot.h"
+#include "Widget/HorizonInventoryGridBasedPanelWidget.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/StrongObjectPtr.h"
 
@@ -28,6 +33,48 @@ bool UHorizonRPGDemoLibrary::SaveLogicalSnapshotAfterRestore(FHorizonRPGSnapshot
 	return FHorizonRPGLogicalSnapshotService::CaptureSaveGameForLayouts(Slot, Grid, Equipment, *Save.Get())
 		&& Restore.IsCommittedForLayouts(Slot, Grid, Equipment)
 		&& UGameplayStatics::SaveGameToSlot(Save.Get(), SlotName, UserIndex);
+}
+
+bool UHorizonRPGDemoLibrary::HandleWarehouseSlotDrop(UDragDropOperation* InOperation,
+	UHorizonInventoryBaseManagerComponent* InSourceInventory, int32 InSourceSlotID,
+	UHorizonInventoryBaseManagerComponent* InTargetInventory, int32 InTargetSlotID)
+{
+	if (!IsValid(InSourceInventory))
+	{
+		return false;
+	}
+
+	const UWidget* DragVisual = IsValid(InOperation) ? InOperation->DefaultDragVisual.Get() : nullptr;
+	auto* GridPanel = IsValid(DragVisual) ? Cast<UHorizonInventoryGridBasedPanelWidget>(DragVisual->GetOuter()) : nullptr;
+	if (!IsValid(GridPanel))
+	{
+		return InSourceInventory->StackOrSwapItemInstanceWithTargetInventory(InSourceSlotID, InTargetInventory, InTargetSlotID);
+	}
+
+	const auto* Payload = Cast<UHorizonInventoryDragDropPayload>(InOperation->Payload);
+	const bool bValidTarget = IsValid(InTargetInventory) && InTargetInventory != InSourceInventory &&
+		InTargetInventory->GetInventoryItemSlotDatas().IsValidIndex(InTargetSlotID);
+	const bool bValidSource = GridPanel->GetCachedLayoutInventoryManager() == InSourceInventory &&
+		IsValid(Payload) && Payload->InventoryManager == InSourceInventory && Payload->InventorySlotID == InSourceSlotID &&
+		IsValid(Payload->ItemInstance) && InSourceInventory->GetItemInstanceBySlotID(InSourceSlotID) == Payload->ItemInstance;
+	FHorizonInventoryOperationResult Result;
+	if (bValidSource && bValidTarget)
+	{
+		Result = InSourceInventory->SubmitStackOrSwapItemOperation(InSourceSlotID, InTargetInventory, InTargetSlotID);
+	}
+	else
+	{
+		Result.Operation = EHorizonInventoryOperationType::Move;
+		Result.Status = EHorizonInventoryOperationStatus::Rejected;
+		Result.Error = bValidTarget ? EHorizonInventoryOperationError::InvalidItem : EHorizonInventoryOperationError::InvalidRequest;
+	}
+	if (IsValid(GridPanel) && GridPanel->GetCachedLayoutInventoryManager() == InSourceInventory)
+	{
+		GridPanel->SetOperationFeedback(Result);
+	}
+
+	// Consume the routed drop even on refusal, so a parent handler cannot submit it again.
+	return true;
 }
 
 

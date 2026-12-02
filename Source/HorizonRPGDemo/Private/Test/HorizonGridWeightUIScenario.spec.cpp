@@ -85,7 +85,7 @@ enum class EGridUIPhase : uint8
     EquipmentHoverSettle, EquipmentObserve, EquipmentPicture, EquipmentClosed,
     WarehouseOverlap, WarehousePickupObserve, WarehouseEntry, WarehouseSeedRender, WarehouseSeedPicture,
     WarehouseDragActivate, WarehouseDragTarget, WarehouseDragRelease,
-    WarehouseRejectObserve, WarehouseRejectPicture, WarehouseClosed
+    WarehouseRejectObserve, WarehouseRejectPicture, WarehouseReturnObserve, WarehouseReturnPicture, WarehouseClosed
 };
 
 struct FOriginalEquipmentInput
@@ -399,22 +399,25 @@ public:
             MoveTo(EGridUIPhase::WarehouseDragTarget);
             return false;
         case EGridUIPhase::WarehouseDragTarget:
-            Reason = TEXT("Waiting for an actual Slate drag before moving onto the empty Grid cell");
+            Reason = bReturningToWarehouse
+                ? TEXT("Waiting for a Grid Slate drag before moving onto the empty Warehouse row")
+                : TEXT("Waiting for a Warehouse Slate drag before moving onto the empty Grid cell");
             if (GFrameCounter <= StageFrame) return false;
             if (!FSlateApplication::Get().IsDragDropping())
                 return FailWithPicture(TEXT("Right-button threshold movement did not create a Slate drag; no right-up was sent"));
             if (!TailRequireActivePayload()) return bFinished;
             if (!MeasureExactHit(DragTarget.Get(), DragEnd))
-                return FailWithPicture(TEXT("Empty Grid drag target is absent or blocked in desktop hit testing"));
+                return FailWithPicture(TEXT("The intended drop target is absent or blocked in desktop hit testing"));
             if (!TailMovePointerChecked(DragEnd, {EKeys::RightMouseButton})) return bFinished;
             {
                 const auto QuantizedTargetHit = FSlateApplication::Get().LocateWindowUnderMouse(DragEnd,
                     FSlateApplication::Get().GetInteractiveTopLevelWindows());
                 if (!DragTarget.IsValid() || !QuantizedTargetHit.ContainsWidget(DragTarget->GetCachedWidget().Get()))
-                    return FailWithPicture(TEXT("Integral native destination no longer hits the measured empty Grid cell"));
+                    return FailWithPicture(TEXT("Integral native destination no longer hits the measured drop target"));
             }
-            Records.Add(FString::Printf(TEXT("DRAG|Stage=OverGrid|SlateDragDropping=%d|TargetSlot=%d|Frame=%llu"),
-                FSlateApplication::Get().IsDragDropping(), WarehouseTargetSlot, GFrameCounter));
+            Records.Add(FString::Printf(TEXT("DRAG|Stage=%s|SlateDragDropping=%d|TargetSlot=%d|Frame=%llu"),
+                bReturningToWarehouse ? TEXT("OverWarehouse") : TEXT("OverGrid"), FSlateApplication::Get().IsDragDropping(),
+                bReturningToWarehouse ? WarehouseReturnSlot : WarehouseTargetSlot, GFrameCounter));
             MoveTo(EGridUIPhase::WarehouseDragRelease);
             return false;
         case EGridUIPhase::WarehouseDragRelease:
@@ -428,8 +431,10 @@ public:
                         DragEnd, DragEnd, {}, EKeys::RightMouseButton, 0, {}));
                 bRightHeld = false;
                 Records.Add(FString::Printf(TEXT("DRAG|Stage=Drop|UpHandled=%d|Frame=%llu"), bHandled, GFrameCounter));
+                if (bReturningToWarehouse && !bHandled)
+                    return FailWithPicture(TEXT("The authored Warehouse row did not handle the outgoing drop"));
             }
-            MoveTo(EGridUIPhase::WarehouseRejectObserve);
+            MoveTo(bReturningToWarehouse ? EGridUIPhase::WarehouseReturnObserve : EGridUIPhase::WarehouseRejectObserve);
             return false;
         case EGridUIPhase::WarehouseRejectObserve:
             Reason = TEXT("Waiting for natural post-drop paint and unchanged overweight projections");
@@ -437,6 +442,15 @@ public:
             if (!VerifyWarehouseRejection()) return bFinished;
             return Picture(TEXT("04-warehouse-overweight-rejected.png"), EGridUIPhase::WarehouseRejectPicture);
         case EGridUIPhase::WarehouseRejectPicture:
+            if (!PictureSaved()) return false;
+            bWarehouseRejectPassed = true;
+            return BeginWarehouseReturnDrag();
+        case EGridUIPhase::WarehouseReturnObserve:
+            Reason = TEXT("Waiting for the authored Warehouse row to commit the outgoing Grid drag and refresh the footer");
+            if (!Rendered()) return false;
+            if (!VerifyWarehouseReturn()) return bFinished;
+            return Picture(TEXT("05-warehouse-return-committed.png"), EGridUIPhase::WarehouseReturnPicture);
+        case EGridUIPhase::WarehouseReturnPicture:
             if (!PictureSaved()) return false;
             OldPanel = Panel;
             return Click(FindButton(WarehouseMenu.Get(), TEXT("Button_Close")), EGridUIPhase::WarehouseClosed);
@@ -446,7 +460,6 @@ public:
             if (OldPanel.IsValid() && (Manager->OnInventoryContainerDirtyEventNative.IsBoundToObject(OldPanel.Get()) ||
                 Manager->OnNetworkReplicatedEventNative.IsBoundToObject(OldPanel.Get()))) return false;
             Record(TEXT("WarehouseClosed"));
-            bWarehouseRejectPassed = true;
             return Finish(true);
         default:
             return Fail(TEXT("Invalid normal-entry scenario phase"));
@@ -2092,6 +2105,90 @@ private:
         return true;
     }
 
+    bool BeginWarehouseReturnDrag()
+    {
+        TArray<UHorizonInventoryItemInstance*> Items;
+        Manager->GetItemInstances(Items);
+        const FDataRegistryId PotionDefinition(FName(TEXT("DR_GameItem")), FName(TEXT("HealingPotion01")));
+        auto** Potion = Items.FindByPredicate([&](const UHorizonInventoryItemInstance* Item)
+        {
+            return IsValid(Item) && FixtureIds.Contains(Item->GetInstanceId()) && Item->GetGameItemAmount() > 0 &&
+                Item->GetGameItemDefinition().RegistryId == PotionDefinition;
+        });
+        if (!Potion)
+            return FailWithPicture(TEXT("The bound Grid has no owned positive-quantity potion for the return drag"));
+        auto* Item = *Potion;
+        const int32 SourceSlot = Manager->GetInventorySlotID(Item);
+        auto* SourceEntry = Panel->GetGridSlotWidget(SourceSlot);
+        WarehouseReturnSlot = WarehouseManager->FindFirstFreeInventorySlotID();
+        DragTarget = FindWarehouseEntry(WarehouseReturnSlot);
+        if (SourceSlot == INDEX_NONE || WarehouseReturnSlot == INDEX_NONE ||
+            !IsValid(SourceEntry) || !DragTarget.IsValid() || !MeasureExactHit(SourceEntry, DragStart))
+            return FailWithPicture(TEXT("Could not resolve the potion Grid cell and a live empty Warehouse row"));
+
+        ReturnItemId = Item->GetInstanceId();
+        ReturnAmount = Item->GetGameItemAmount();
+        ReturnExpectedWeight = Manager->QueryInventoryWeight().CurrentWeightUnits - int64(ReturnAmount) * 1000000;
+        GridBeforeReturn = SetupOtherState(Manager.Get(), Item);
+        WarehouseBeforeReturn = SetupOtherState(WarehouseManager.Get(), nullptr);
+        TailExpectedInventory = Manager.Get();
+        TailExpectedItem = Item;
+        TailExpectedSlot = SourceSlot;
+        bReturningToWarehouse = true;
+
+        if (!TailMovePointerChecked(DragStart, {})) return bFinished;
+        auto& Slate = FSlateApplication::Get();
+        const auto Hit = Slate.LocateWindowUnderMouse(DragStart, Slate.GetInteractiveTopLevelWindows());
+        if (!Hit.ContainsWidget(SourceEntry->GetCachedWidget().Get()))
+            return FailWithPicture(TEXT("Integral native source no longer hits the measured Grid cell"));
+        bRightHeld = true;
+        DragFrame = GFrameCounter;
+        const bool bHandled = Slate.ProcessMouseButtonDownEvent(Window.Pin()->GetNativeWindow(),
+            FPointerEvent(FSlateApplication::CursorPointerIndex,
+                DragStart, DragStart, {EKeys::RightMouseButton}, EKeys::RightMouseButton, 0, {}));
+        if (!bHandled) return FailWithPicture(TEXT("The live Grid cell did not handle right-button down"));
+        MoveTo(EGridUIPhase::WarehouseDragActivate);
+        return false;
+    }
+
+    bool VerifyWarehouseReturn()
+    {
+        auto* Returned = WarehouseManager->GetItemInstanceBySlotID(WarehouseReturnSlot);
+        const bool bCustody = IsValid(Returned) && Returned->GetInstanceId() == ReturnItemId &&
+            Returned->GetGameItemAmount() == ReturnAmount && Returned->GetOuter() == WarehouseManager.Get() &&
+            Returned->GetInventoryManager() == WarehouseManager.Get() &&
+            WarehouseManager->GetInventoryItemPlacement(Returned).OccupiedSlotIDs == TArray<int32>{WarehouseReturnSlot} &&
+            Manager->GetItemInstanceBySlotID(TailExpectedSlot) == nullptr;
+        const bool bOtherState = bCustody && GridBeforeReturn == SetupOtherState(Manager.Get(), nullptr) &&
+            WarehouseBeforeReturn == SetupOtherState(WarehouseManager.Get(), Returned);
+        const auto* Receipt = GridReceipts.Num() == 1 ? &GridReceipts[0] : nullptr;
+        const bool bReceipt = Receipt && WarehouseReceipts.IsEmpty() && Receipt->OperationId.IsValid() &&
+            Receipt->Operation == EHorizonInventoryOperationType::Move &&
+            Receipt->Status == EHorizonInventoryOperationStatus::Committed &&
+            Receipt->Error == EHorizonInventoryOperationError::None && Receipt->RequestedAmount == ReturnAmount &&
+            Receipt->AcceptedAmount == ReturnAmount && Receipt->RemainderAmount == 0 && Receipt->ItemDeltas.Num() == 1 &&
+            Receipt->ItemDeltas[0].ItemInstanceId == ReturnItemId &&
+            Receipt->ItemDeltas[0].AfterAnchorSlotID == WarehouseReturnSlot;
+        const FText Expected = NSLOCTEXT("HorizonInventoryGridBasedPanelWidget", "OperationCommitted", "Committed");
+        const bool bFeedback = Panel->GetOperationFeedbackText().EqualTo(Expected) &&
+            Panel->TextBlock_OperationFeedback && Panel->TextBlock_OperationFeedback->GetText().EqualTo(Expected);
+        const bool bNoGhost = !FSlateApplication::Get().IsDragDropping();
+        const bool bWeight = GridMatches(ReturnExpectedWeight);
+        Records.Add(FString::Printf(TEXT("WAREHOUSE_RETURN|Id=%s|Slot=%d|Amount=%d|Operation=%s|Receipts=%d")
+            TEXT("|Custody=%d|OtherState=%d|Weight=%d|NoSlateGhost=%d|TypedFeedbackMatches=%d|Feedback=%s"),
+            *ReturnItemId.ToString(), WarehouseReturnSlot, ReturnAmount,
+            Receipt ? *Receipt->OperationId.ToString() : TEXT(""), GridReceipts.Num(),
+            bCustody, bOtherState, bWeight, bNoGhost, bFeedback, *Panel->GetOperationFeedbackText().ToString()));
+        bWarehouseReturnPassed = bCustody && bOtherState && bReceipt && bFeedback && bNoGhost && bWeight;
+        if (!bWarehouseReturnPassed)
+        {
+            FailWithPicture(TEXT("Grid return did not update the Warehouse row and Grid footer from one typed commit"));
+            return false;
+        }
+        Record(TEXT("WarehouseReturnCommitted"));
+        return true;
+    }
+
     void ReleaseMouse()
     {
         if (!bMouseHeld || !FSlateApplication::IsInitialized()) return;
@@ -2338,10 +2435,11 @@ private:
             bPawnMoved = false;
         }
         Records.Add(FString::Printf(TEXT("RESULT|Passed=%d|Reason=%s|Coverage=NormalEntry,GridRender,CloseReopen")
-            TEXT("|WarehouseRequested=%d|OriginalEquipmentUnequipCommitted=%d|WarehouseOverweightDragPassed=%d")
-            TEXT("|RemainingAC=ExactWeightTransfer,ReturnTransfer,SpatialReject,QuantityInput,Rotation,DisabledInput,Package")
+            TEXT("|WarehouseRequested=%d|OriginalEquipmentUnequipCommitted=%d|WarehouseOverweightDragPassed=%d|WarehouseReturnPassed=%d")
+            TEXT("|RemainingAC=ExactWeightTransfer,SpatialReject,QuantityInput,Rotation,DisabledInput,Package%s")
             TEXT("|Cleanup=Fixture items belong to this standalone world and are released on its process exit"),
-            bSuccess, bSuccess ? TEXT("") : *Reason, bWarehouseRequested, CompletedUnequipIds.Num(), bWarehouseRejectPassed));
+            bSuccess, bSuccess ? TEXT("") : *Reason, bWarehouseRequested, CompletedUnequipIds.Num(),
+            bWarehouseRejectPassed, bWarehouseReturnPassed, bWarehouseReturnPassed ? TEXT("") : TEXT(",ReturnTransfer")));
         for (const FGuid& Id : FixtureIds) Records.Add(TEXT("FIXTURE|OwnedItem=") + Id.ToString());
         if (!Output.IsEmpty() && !FFileHelper::SaveStringToFile(FString::Join(Records, TEXT("\n")),
             *FPaths::Combine(Output, TEXT("result.txt")), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
@@ -2438,6 +2536,8 @@ private:
     FString GridBeforeReject;
     FString SourceRecipeBeforeReject;
     FString GridRecipeBeforeReject;
+    FString GridBeforeReturn;
+    FString WarehouseBeforeReturn;
     TWeakObjectPtr<UHorizonInventoryBaseManagerComponent> TailExpectedInventory;
     TWeakObjectPtr<UHorizonInventoryItemInstance> TailExpectedItem;
     int32 TailExpectedSlot = INDEX_NONE;
@@ -2447,6 +2547,7 @@ private:
     FString PendingPickupActorPath;
     FString PendingPickupComponentPath;
     FGuid PendingPickupId;
+    FGuid ReturnItemId;
     FVector2D MousePoint;
     FVector2D EquipmentInputPoint;
     FVector2D DragStart;
@@ -2463,6 +2564,8 @@ private:
     int32 IndexBeforeClick = INDEX_NONE;
     int32 WarehouseSourceSlot = INDEX_NONE;
     int32 WarehouseTargetSlot = INDEX_NONE;
+    int32 WarehouseReturnSlot = INDEX_NONE;
+    int32 ReturnAmount = 0;
     int32 PickupInputCount = 0;
     int32 PendingPickupAmount = 0;
     int32 UnequipIndex = 0;
@@ -2470,6 +2573,7 @@ private:
     int32 EquipmentReleasedCount = 0;
     int32 EquipmentClickedCount = 0;
     int64 ReadyWeight = INDEX_NONE;
+    int64 ReturnExpectedWeight = INDEX_NONE;
     double Deadline = 0;
     double FailurePictureDeadline = 0;
     EGridUIPhase Phase = EGridUIPhase::MainMenu;
@@ -2481,6 +2585,8 @@ private:
     bool bFailurePicturePending = false;
     bool bWarehouseRequested = false;
     bool bWarehouseRejectPassed = false;
+    bool bReturningToWarehouse = false;
+    bool bWarehouseReturnPassed = false;
     bool bEnterHeld = false;
     bool bRightHeld = false;
     bool bPawnMoved = false;
