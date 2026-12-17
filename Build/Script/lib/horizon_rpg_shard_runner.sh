@@ -376,42 +376,92 @@ horizon_rpg_merge_shard_coverage() {
     build_generate_coverage_summary "${merged_cobertura}" "${coverage_report_directory}/summary.txt" || true
     build_generate_coverage_html_report "${merged_cobertura}" "${coverage_report_directory}/report-html" || true
 
-    # The shared pipeline checks one canonical payload at KANO_COVERAGE_XML. The shard
-    # lane publishes its merged payload under the canonical report root, which can
-    # differ from that path (branch/revision naming), so mirror the merged payload to
-    # the pipeline-expected location as well. Coverage stays a report, never an
+    # The shared pipeline asserts one canonical payload. The shard lane publishes its
+    # merged payload under the canonical report root, and the pipeline can resolve its
+    # expected path either absolutely (KANO_COVERAGE_XML) or relative to a different
+    # root than PROJECT_ROOT (agent workspace, engine project junction). Mirror the
+    # merged payload to every candidate location. Coverage stays a report, never an
     # assertion: a failed mirror is logged and does not fail the lane.
-    horizon_rpg_mirror_coverage_to_expected_path "${merged_cobertura}" || true
+    horizon_rpg_mirror_coverage_to_expected_path "${merged_cobertura}" "${canonical_report_root}" "${coverage_report_directory}" || true
     return 0
 }
 
-# Copy the merged Cobertura payload to the pipeline-expected coverage path.
+# Copy the merged Cobertura payload to every location the shared pipeline may assert.
 horizon_rpg_mirror_coverage_to_expected_path() {
     local merged_cobertura="${1}"
-    local expected_path expected_dir
+    local canonical_report_root="${2}"
+    local coverage_report_directory="${3}"
+    local slug report_suffix candidate_root target_path target_dir project_name
+    local -a candidate_roots=()
+    local -a mirrored_paths=()
 
     [[ -n "${merged_cobertura}" ]] && [[ -f "${merged_cobertura}" ]] || return 0
-    [[ -n "${KANO_COVERAGE_XML:-}" ]] || return 0
 
-    expected_path="${KANO_COVERAGE_XML}"
-    case "${expected_path}" in
-        /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
-        *) expected_path="${PROJECT_ROOT}/${expected_path}" ;;
-    esac
-    expected_path="$(build_abs_path "${expected_path}")"
-    expected_dir="$(dirname "${expected_path}")"
+    project_name="${PROJECT_NAME:-$(basename "${PROJECT_ROOT}")}"
+    slug="$(basename "${coverage_report_directory}")"
 
-    if [[ "${expected_path}" == "${merged_cobertura}" ]]; then
-        return 0
+    # Relative form of the canonical report root, so it can be re-rooted elsewhere.
+    report_suffix=""
+    if [[ -n "${PROJECT_ROOT}" ]] && [[ "${canonical_report_root}" == "${PROJECT_ROOT}/"* ]]; then
+        report_suffix="${canonical_report_root#"${PROJECT_ROOT}/"}"
+    elif [[ "${canonical_report_root}" == *"/Intermediate/"* ]]; then
+        report_suffix="Intermediate/${canonical_report_root#*/Intermediate/}"
     fi
-    if ! mkdir -p "${expected_dir}"; then
-        build_log "Coverage mirror: unable to create ${expected_dir}; the pipeline-expected payload stays absent."
-        return 0
+    [[ -n "${report_suffix}" ]] || report_suffix="Intermediate/BuildArtifacts"
+
+    # 1. The explicit pipeline variable, absolute or relative to PROJECT_ROOT.
+    if [[ -n "${KANO_COVERAGE_XML:-}" ]]; then
+        target_path="${KANO_COVERAGE_XML}"
+        case "${target_path}" in
+            /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+            *) target_path="${PROJECT_ROOT}/${target_path}" ;;
+        esac
+        candidate_roots+=("__EXPLICIT__")
     fi
-    if cp -f "${merged_cobertura}" "${expected_path}"; then
-        build_log "Coverage mirror: merged payload copied to the pipeline-expected path ${expected_path}"
-    else
-        build_log "Coverage mirror: copying to ${expected_path} failed; the pipeline-expected payload stays absent."
+
+    # 2. Every root the pipeline may resolve a relative report path against.
+    candidate_roots+=("${PROJECT_ROOT}")
+    [[ -n "${KANOBUILD_REAL_PROJECT_ROOT:-}" ]] && candidate_roots+=("${KANOBUILD_REAL_PROJECT_ROOT}")
+    [[ -n "${REAL_PROJECT_ROOT:-}" ]] && candidate_roots+=("${REAL_PROJECT_ROOT}")
+    [[ -n "${KANOBUILD_PROJECT_ROOT:-}" ]] && candidate_roots+=("${KANOBUILD_PROJECT_ROOT}")
+    [[ -n "${WORKSPACE:-}" ]] && candidate_roots+=("${WORKSPACE}")
+    if [[ -n "${UNREAL_ENGINE_ROOT:-}" ]]; then
+        candidate_roots+=("${UNREAL_ENGINE_ROOT}/Projects/${project_name}")
+        candidate_roots+=("${UNREAL_ENGINE_ROOT}/${project_name}")
     fi
+
+    for candidate_root in "${candidate_roots[@]}"; do
+        if [[ "${candidate_root}" == "__EXPLICIT__" ]]; then
+            target_path="${KANO_COVERAGE_XML}"
+            case "${target_path}" in
+                /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+                *) target_path="${PROJECT_ROOT}/${target_path}" ;;
+            esac
+        else
+            [[ -n "${candidate_root}" ]] || continue
+            target_path="${candidate_root}/${report_suffix}/Coverage/${slug}/cobertura.xml"
+        fi
+
+        target_path="$(build_abs_path "${target_path}")"
+        [[ "${target_path}" == "${merged_cobertura}" ]] && continue
+
+        local already_mirrored=0
+        for mirrored in "${mirrored_paths[@]:-}"; do
+            [[ "${mirrored}" == "${target_path}" ]] && already_mirrored=1 && break
+        done
+        [[ "${already_mirrored}" -eq 1 ]] && continue
+        mirrored_paths+=("${target_path}")
+
+        target_dir="$(dirname "${target_path}")"
+        if ! mkdir -p "${target_dir}" 2>/dev/null; then
+            build_log "Coverage mirror: unable to create ${target_dir}; that candidate stays absent."
+            continue
+        fi
+        if cp -f "${merged_cobertura}" "${target_path}" 2>/dev/null; then
+            build_log "Coverage mirror: merged payload copied to ${target_path}"
+        else
+            build_log "Coverage mirror: copying to ${target_path} failed; that candidate stays absent."
+        fi
+    done
     return 0
 }
