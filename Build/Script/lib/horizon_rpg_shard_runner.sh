@@ -375,5 +375,43 @@ horizon_rpg_merge_shard_coverage() {
 
     build_generate_coverage_summary "${merged_cobertura}" "${coverage_report_directory}/summary.txt" || true
     build_generate_coverage_html_report "${merged_cobertura}" "${coverage_report_directory}/report-html" || true
+
+    # The shared pipeline checks one canonical payload at KANO_COVERAGE_XML. The shard
+    # lane publishes its merged payload under the canonical report root, which can
+    # differ from that path (branch/revision naming), so mirror the merged payload to
+    # the pipeline-expected location as well. Coverage stays a report, never an
+    # assertion: a failed mirror is logged and does not fail the lane.
+    horizon_rpg_mirror_coverage_to_expected_path "${merged_cobertura}" || true
+    return 0
+}
+
+# Copy the merged Cobertura payload to the pipeline-expected coverage path.
+horizon_rpg_mirror_coverage_to_expected_path() {
+    local merged_cobertura="${1}"
+    local expected_path expected_dir
+
+    [[ -n "${merged_cobertura}" ]] && [[ -f "${merged_cobertura}" ]] || return 0
+    [[ -n "${KANO_COVERAGE_XML:-}" ]] || return 0
+
+    expected_path="${KANO_COVERAGE_XML}"
+    case "${expected_path}" in
+        /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
+        *) expected_path="${PROJECT_ROOT}/${expected_path}" ;;
+    esac
+    expected_path="$(build_abs_path "${expected_path}")"
+    expected_dir="$(dirname "${expected_path}")"
+
+    if [[ "${expected_path}" == "${merged_cobertura}" ]]; then
+        return 0
+    fi
+    if ! mkdir -p "${expected_dir}"; then
+        build_log "Coverage mirror: unable to create ${expected_dir}; the pipeline-expected payload stays absent."
+        return 0
+    fi
+    if cp -f "${merged_cobertura}" "${expected_path}"; then
+        build_log "Coverage mirror: merged payload copied to the pipeline-expected path ${expected_path}"
+    else
+        build_log "Coverage mirror: copying to ${expected_path} failed; the pipeline-expected payload stays absent."
+    fi
     return 0
 }
