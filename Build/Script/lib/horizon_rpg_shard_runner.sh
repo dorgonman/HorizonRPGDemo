@@ -471,6 +471,16 @@ horizon_rpg_mirror_coverage_to_expected_path() {
         target_path="$(build_abs_path "${target_path}")"
         [[ "${target_path}" == "${merged_cobertura}" ]] && continue
 
+        # Never create a candidate root that is absent: the engine-drive project
+        # path is a Gauntlet-managed junction (created/deleted by the wrapper).
+        # mkdir -p would materialise it as a real directory, and the next shard
+        # then fails with "a non-junction directory already exists there"
+        # (HorizonRPGDemo Build/Development #163).
+        if [[ "${candidate_root}" != "__EXPLICIT__" ]] && [[ ! -d "${candidate_root}" ]]; then
+            build_log "Coverage mirror: candidate root ${candidate_root} does not exist; not creating it."
+            continue
+        fi
+
         local already_mirrored=0
         for mirrored in "${mirrored_paths[@]:-}"; do
             [[ "${mirrored}" == "${target_path}" ]] && already_mirrored=1 && break
