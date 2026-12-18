@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
     <channel>
-      <title>HorizonUIPluginDemo Release</title>
-      <link>https://dorgonman.github.io/HorizonUIPluginDemo</link>
-      <description>Last 10 notes on HorizonUIPluginDemo Release</description>
+      <title>HorizonRPGDemo Release</title>
+      <link>https://ue-horizonrpgplugin.kanohorizonia.com</link>
+      <description>Last 10 notes on HorizonRPGDemo Release</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>HorizonRPGDemo Technical Release</title>
+    <link>https://ue-horizonrpgplugin.kanohorizonia.com/</link>
+    <guid>https://ue-horizonrpgplugin.kanohorizonia.com/</guid>
+    <description>HorizonRPGDemo Technical Release Horizon RPG is an integrated RPG framework for Unreal Engine: item definitions, Gameplay Ability System integration, equipment, slot-based ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:30:35 GMT</pubDate>
+  </item><item>
     <title>Coverage Summary</title>
-    <link>https://dorgonman.github.io/HorizonUIPluginDemo/coverage</link>
-    <guid>https://dorgonman.github.io/HorizonUIPluginDemo/coverage</guid>
-    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonRPGDemo.5.8.0.230.nupkg-5Release version[build-pages] deploy-HorizonRPGDemo.5.8.0.230.nupkg-5Published ...</description>
-    <pubDate>Fri, 19 Jun 2026 06:08:44 GMT</pubDate>
+    <link>https://ue-horizonrpgplugin.kanohorizonia.com/coverage</link>
+    <guid>https://ue-horizonrpgplugin.kanohorizonia.com/coverage</guid>
+    <description>Coverage Summary Publish identity FieldValuePublish build[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9Release version[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9Published ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:30:35 GMT</pubDate>
   </item><item>
     <title>Automation Test Results</title>
-    <link>https://dorgonman.github.io/HorizonUIPluginDemo/testing</link>
-    <guid>https://dorgonman.github.io/HorizonUIPluginDemo/testing</guid>
-    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonRPGDemo.5.8.0.230.nupkg-5Release version[build-pages] deploy-HorizonRPGDemo.5.8.0.230.nupkg-5Published ...</description>
-    <pubDate>Fri, 19 Jun 2026 06:08:44 GMT</pubDate>
-  </item><item>
-    <title>HorizonUIPluginDemo Technical Release</title>
-    <link>https://dorgonman.github.io/HorizonUIPluginDemo/</link>
-    <guid>https://dorgonman.github.io/HorizonUIPluginDemo/</guid>
-    <description>HorizonUIPluginDemo Technical Release HorizonUI is an Unreal Engine UMG plugin demo focused on rich dialogue text, decorators, flipbook widgets, and UI components that are continuously ...</description>
-    <pubDate>Fri, 19 Jun 2026 06:08:44 GMT</pubDate>
+    <link>https://ue-horizonrpgplugin.kanohorizonia.com/testing</link>
+    <guid>https://ue-horizonrpgplugin.kanohorizonia.com/testing</guid>
+    <description>Automation Test Results Publish identity FieldValuePublish build[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9Release version[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9Published ...</description>
+    <pubDate>Fri, 18 Dec 2026 15:30:35 GMT</pubDate>
   </item><item>
     <title>readme</title>
-    <link>https://dorgonman.github.io/HorizonUIPluginDemo/readme</link>
-    <guid>https://dorgonman.github.io/HorizonUIPluginDemo/readme</guid>
+    <link>https://ue-horizonrpgplugin.kanohorizonia.com/readme</link>
+    <guid>https://ue-horizonrpgplugin.kanohorizonia.com/readme</guid>
     <description>Marketplace public feed: nuget.org Introduction: HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for ...</description>
-    <pubDate>Fri, 19 Jun 2026 06:08:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 15:30:35 GMT</pubDate>
   </item><item>
     <title>project-readme</title>
-    <link>https://dorgonman.github.io/HorizonUIPluginDemo/project-readme</link>
-    <guid>https://dorgonman.github.io/HorizonUIPluginDemo/project-readme</guid>
+    <link>https://ue-horizonrpgplugin.kanohorizonia.com/project-readme</link>
+    <guid>https://ue-horizonrpgplugin.kanohorizonia.com/project-readme</guid>
     <description>Marketplace public feed: nuget.org Introduction: HorizonRPG is composed of a suite of highly integrated systems designed to provide the foundational infrastructure needed for ...</description>
-    <pubDate>Fri, 19 Jun 2026 06:08:44 GMT</pubDate>
+    <pubDate>Fri, 18 Dec 2026 15:30:35 GMT</pubDate>
   </item>
     </channel>
   </rss>

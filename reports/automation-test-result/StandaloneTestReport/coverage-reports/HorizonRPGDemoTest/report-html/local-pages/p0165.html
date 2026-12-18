@@ -1,0 +1,3390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>static void `anonymous namespace&#x27; Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>static void `anonymous namespace&#x27;</h1>
+        <p>Plugins/HorizonRPG/Source/InventorySystem/HorizonInventoryGridBased/Private/Test/HorizonInventoryPanelResizeViewport.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 10000.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Plugins/HorizonRPG/Source/InventorySystem</a><span class="sep">/</span><span>static void `anonymous namespace&#x27;</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonRPG/Source/InventorySystem</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">10000.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Created by dorgon.chang, All Rights Reserved.</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Test/HorizonInventoryPanelResizeViewportTestTypes.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInventoryGridBasedManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryGridBasedItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;DataTable/HorizonGameItemTableRow.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;DataRegistry.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;DataRegistrySource_DataTable.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;DataRegistrySubsystem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Components/Overlay.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Components/UniformGridPanel.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Components/UniformGridSlot.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/Engine.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/GameViewportClient.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/World.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Framework/Application/SlateApplication.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameFramework/Actor.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameFramework/PlayerController.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HAL/FileManager.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryOperation.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;ImageUtils.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Layout/Children.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/App.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/CommandLine.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/FileHelper.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/Parse.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/Paths.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Rendering/SlateRenderer.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/StrongObjectPtr.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/UnrealType.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>namespace</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>constexpr double LayoutTolerance = 1.0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool Near(const FVector2D&amp; A, const FVector2D&amp; B)</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return A.Equals(B, LayoutTolerance);</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FVector2D OriginIn(const FGeometry&amp; Space, const FGeometry&amp; Geometry)</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return Space.AbsoluteToLocal(Geometry.LocalToAbsolute(FVector2D::ZeroVector));</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FString JsonString(FString Value)</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Value.ReplaceInline(TEXT(&quot;\\&quot;), TEXT(&quot;\\\\&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Value.ReplaceInline(TEXT(&quot;\&quot;&quot;), TEXT(&quot;\\\&quot;&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Value.ReplaceInline(TEXT(&quot;\r&quot;), TEXT(&quot;\\r&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Value.ReplaceInline(TEXT(&quot;\n&quot;), TEXT(&quot;\\n&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Value.ReplaceInline(TEXT(&quot;\t&quot;), TEXT(&quot;\\t&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return TEXT(&quot;\&quot;&quot;) + Value + TEXT(&quot;\&quot;&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FPanelViewportRun : TSharedFromThis&lt;FPanelViewportRun&gt;</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FAutomationTestBase* Test = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bAutoSize = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UWorld&gt; World;</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;APlayerController&gt; Controller;</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;AActor&gt; Owner;</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonInventoryGridBasedManagerComponent&gt; Manager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UDataTable&gt; Table;</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UDataRegistry&gt; Registry;</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FName RegistryType;</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bRegistryRegistered = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonInventoryPanelResizeViewportHostWidget&gt; Host;</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonInventoryPanelResizeViewportPanelWidget&gt; Panel;</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;FGuid&gt; Ids;</pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;TWeakObjectPtr&lt;UWidget&gt;&gt; RetainedSlots;</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;TWeakObjectPtr&lt;UWidget&gt;&gt; RetainedItems;</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;FString&gt; Records;</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FString EvidenceDirectory;</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FString LastReason;</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle PostSlateHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle WindowRenderedHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakPtr&lt;SWindow&gt; ViewportWindow;</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;uint64&gt; MatchedRenderFrames;</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bCapturingScreenshot = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle DirtyHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>84</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 PostSlateCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	uint64 LastPostSlateFrame = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 DirtyCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 Stage = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 ExpectedColumns = 2;</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 ExpectedRows = 6;</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartTickCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartSlotRebuildCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartItemRebuildCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartPaintCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartDirtyCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 StartPostSlateCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	uint64 StartFrame = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	double Deadline = 0.0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FString StageName;</pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bRequireRefresh = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bFinished = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool bSucceeded = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	~FPanelViewportRun() { Cleanup(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	void UnbindRendererObservations()</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (WindowRenderedHandle.IsValid() &amp;&amp; FSlateApplication::IsInitialized()</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			&amp;&amp; FSlateApplication::Get().GetRenderer())</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FSlateApplication::Get().GetRenderer()-&gt;OnSlateWindowRendered().Remove(WindowRenderedHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			WindowRenderedHandle.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool BindRendererObservations()</pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (WindowRenderedHandle.IsValid()) { return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FSlateRenderer* Renderer = FSlateApplication::Get().GetRenderer();</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Renderer) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const TWeakPtr&lt;FPanelViewportRun&gt; Weak = AsShared();</pre></td>
+</tr><tr class="source-neutral">
+  <td>121</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		WindowRenderedHandle = Renderer-&gt;OnSlateWindowRendered().AddLambda([Weak](SWindow&amp; Window)</pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>123</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			// A loading Slate thread is not allowed to read fixture UObjects.</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!IsInGameThread()) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (const auto Run = Weak.Pin(); Run &amp;&amp; !Run-&gt;bFinished &amp;&amp; !Run-&gt;bCapturingScreenshot</pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				&amp;&amp; Run-&gt;ViewportWindow.Pin().Get() == &amp;Window &amp;&amp; !Run-&gt;StageName.IsEmpty()</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				&amp;&amp; GFrameCounter &gt; Run-&gt;StartFrame &amp;&amp; Run-&gt;Host.IsValid() &amp;&amp; Run-&gt;Host-&gt;IsInViewport())</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				// The actual window draw may reuse cached widget paint. Check its</pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				// current layout here, rather than only at a later CPU tick.</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (!Run-&gt;LayoutMatches()) { Run-&gt;MatchedRenderFrames.Reset(); return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (Run-&gt;MatchedRenderFrames.IsEmpty() || Run-&gt;MatchedRenderFrames.Last() != GFrameCounter)</pre></td>
+</tr><tr class="source-neutral">
+  <td>133</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{ Run-&gt;MatchedRenderFrames.Add(GFrameCounter); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>137</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	void Cleanup()</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>141</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UnbindRendererObservations();</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (PostSlateHandle.IsValid() &amp;&amp; FSlateApplication::IsInitialized())</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FSlateApplication::Get().OnPostTick().Remove(PostSlateHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PostSlateHandle.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Manager.IsValid() &amp;&amp; DirtyHandle.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Manager-&gt;OnInventoryContainerDirtyEventNative.Remove(DirtyHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			DirtyHandle.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Host.IsValid()) { Host-&gt;RemoveFromParent(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Host.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>154</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Owner.IsValid()) { Owner-&gt;Destroy(); Owner.Reset(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (bRegistryRegistered)</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (auto* Subsystem = UDataRegistrySubsystem::Get())</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Subsystem-&gt;IgnoreRegistryPath(FSoftObjectPath(Registry.Get())); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bRegistryRegistered = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>162</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Registry.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>164</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Table.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>167</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Fail(const FString&amp; Reason)</pre></td>
+</tr><tr class="source-neutral">
+  <td>168</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		LastReason = Reason;</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Test-&gt;AddError(Reason);</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Finish(false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	void Finish(bool bSuccess)</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (bFinished) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		bFinished = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		bSucceeded = bSuccess;</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FString Report = FString::Printf(</pre></td>
+</tr><tr class="source-neutral">
+  <td>181</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TEXT(&quot;{\&quot;Schema\&quot;:\&quot;hrr0019-rendered-panel/v1\&quot;,\&quot;AutoSize\&quot;:%s,\&quot;Succeeded\&quot;:%s,\&quot;World\&quot;:%s,\&quot;Player\&quot;:%s,\&quot;LastStage\&quot;:%s,\&quot;Reason\&quot;:%s,\&quot;Stages\&quot;:[%s]}&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>182</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bAutoSize ? TEXT(&quot;true&quot;) : TEXT(&quot;false&quot;), bSuccess ? TEXT(&quot;true&quot;) : TEXT(&quot;false&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*JsonString(World.IsValid() ? World-&gt;GetPathName() : TEXT(&quot;&quot;)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*JsonString(Controller.IsValid() ? Controller-&gt;GetPathName() : TEXT(&quot;&quot;)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*JsonString(StageName), *JsonString(bSuccess ? TEXT(&quot;&quot;) : LastReason),</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*FString::Join(Records, TEXT(&quot;,&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!EvidenceDirectory.IsEmpty() &amp;&amp; !FFileHelper::SaveStringToFile(Report,</pre></td>
+</tr><tr class="source-neutral">
+  <td>188</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*FPaths::Combine(EvidenceDirectory, TEXT(&quot;result.json&quot;)), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))</pre></td>
+</tr><tr class="source-neutral">
+  <td>189</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Test-&gt;AddError(TEXT(&quot;Could not save rendered panel evidence.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>191</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>192</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Cleanup();</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>195</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool OpenPanel()</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Controller.IsValid() || !Manager.IsValid()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>198</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Host.Reset(CreateWidget&lt;UHorizonInventoryPanelResizeViewportHostWidget&gt;(Controller.Get()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel.Reset(CreateWidget&lt;UHorizonInventoryPanelResizeViewportPanelWidget&gt;(Controller.Get()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>200</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Host.IsValid() || !Panel.IsValid()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>201</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel-&gt;BuildVisualTree();</pre></td>
+</tr><tr class="source-neutral">
+  <td>202</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel-&gt;bAutoCalculateGameItemWidgetSize = bAutoSize;</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel-&gt;ItemGridWidgetSize = FVector2D(32.0, 32.0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Panel-&gt;InitByInventoryManager(Manager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Host-&gt;AttachPanel(Panel.Get(), bAutoSize);</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Host-&gt;AddToViewport(10000);</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return Host-&gt;IsInViewport();</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>209</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	void BeginStage(const TCHAR* Name, bool bRefresh)</pre></td>
+</tr><tr class="source-neutral">
+  <td>211</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>212</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StageName = Name;</pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		bRequireRefresh = bRefresh;</pre></td>
+</tr><tr class="source-neutral">
+  <td>214</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartFrame = GFrameCounter;</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartPostSlateCount = PostSlateCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartTickCount = Panel-&gt;TickCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>217</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartSlotRebuildCount = Panel-&gt;SlotRebuildCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>218</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartItemRebuildCount = Panel-&gt;ItemRebuildCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>219</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartPaintCount = Panel-&gt;Paint.Count;</pre></td>
+</tr><tr class="source-neutral">
+  <td>220</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		StartDirtyCount = DirtyCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>221</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		MatchedRenderFrames.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Deadline = FPlatformTime::Seconds() + 30.0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>223</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>224</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Setup()</pre></td>
+</tr><tr class="source-neutral">
+  <td>226</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!FApp::CanEverRender() || !FSlateApplication::IsInitialized())</pre></td>
+</tr><tr class="source-neutral">
+  <td>228</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return Fail(TEXT(&quot;Rendered panel acceptance requires RHI rendering and an initialized Slate application; NullRHI cannot pass.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UGameViewportClient* Viewport = GEngine ? GEngine-&gt;GameViewport : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UWorld* LiveWorld = Viewport ? Viewport-&gt;GetWorld() : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		APlayerController* Player = LiveWorld ? LiveWorld-&gt;GetFirstPlayerController() : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!LiveWorld || (LiveWorld-&gt;WorldType != EWorldType::Game &amp;&amp; LiveWorld-&gt;WorldType != EWorldType::PIE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| !Player || !Player-&gt;IsLocalController() || !Player-&gt;GetLocalPlayer()</pre></td>
+</tr><tr class="source-neutral">
+  <td>236</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| !Viewport-&gt;GetWindow().IsValid() || !Viewport-&gt;GetGameViewportWidget().IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return Fail(TEXT(&quot;Run this selector in a real rendered -game viewport with a local player; a detached test world cannot pass.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		World = LiveWorld;</pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Controller = Player;</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ViewportWindow = Viewport-&gt;GetWindow();</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Table.Reset(NewObject&lt;UDataTable&gt;());</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Table-&gt;RowStruct = FHorizonGameItemTableRow::StaticStruct();</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FHorizonGameItemTableRow Row;</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Row.UsageType = EHorizonGameItemUsageType::Misc;</pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Row.MaxStackAmount = 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Row.bAutoCreateGameItemActor = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Table-&gt;AddRow(TEXT(&quot;Single&quot;), Row);</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Registry.Reset(NewObject&lt;UDataRegistry&gt;(GetTransientPackage(), NAME_None, RF_Transient));</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		RegistryType = FName(*FString::Printf(TEXT(&quot;HRR0019Viewport_%s&quot;), *FGuid::NewGuid().ToString(EGuidFormats::Digits)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FindFProperty&lt;FNameProperty&gt;(UDataRegistry::StaticClass(), TEXT(&quot;RegistryType&quot;))</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			-&gt;SetPropertyValue_InContainer(Registry.Get(), RegistryType);</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FindFProperty&lt;FObjectPropertyBase&gt;(UDataRegistry::StaticClass(), TEXT(&quot;ItemStruct&quot;))</pre></td>
+</tr><tr class="source-neutral">
+  <td>255</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			-&gt;SetObjectPropertyValue_InContainer(Registry.Get(), FHorizonGameItemTableRow::StaticStruct());</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		auto* Source = NewObject&lt;UDataRegistrySource_DataTable&gt;(Registry.Get(), NAME_None, RF_Transient);</pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FDataRegistrySource_DataTableRules Rules;</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Rules.bPrecacheTable = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Rules.CachedTableKeepSeconds = -1.0f;</pre></td>
+</tr><tr class="source-neutral">
+  <td>260</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Source-&gt;SetSourceTable(Table.Get(), Rules);</pre></td>
+</tr><tr class="source-neutral">
+  <td>261</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FindFProperty&lt;FArrayProperty&gt;(UDataRegistry::StaticClass(), TEXT(&quot;DataSources&quot;))</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			-&gt;ContainerPtrToValuePtr&lt;TArray&lt;TObjectPtr&lt;UDataRegistrySource&gt;&gt;&gt;(Registry.Get())-&gt;Add(Source);</pre></td>
+</tr><tr class="source-neutral">
+  <td>263</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (auto* Subsystem = UDataRegistrySubsystem::Get())</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ bRegistryRegistered = Subsystem-&gt;LoadRegistryPath(FSoftObjectPath(Registry.Get())); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!bRegistryRegistered) { return Fail(TEXT(&quot;The transient typed item registry must register before public inventory admission.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>266</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Owner = LiveWorld-&gt;SpawnActor&lt;AActor&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>267</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Owner.IsValid() || !Owner-&gt;HasAuthority()) { return Fail(TEXT(&quot;A live authoritative fixture owner is required.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>268</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager.Reset(NewObject&lt;UHorizonInventoryGridBasedManagerComponent&gt;(Owner.Get()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Owner-&gt;AddInstanceComponent(Manager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager-&gt;InitInventoryGrid(FHorizonInventoryGridBasedGridSize(2, 6), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FHorizonGameItemDefinition Definition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>273</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Definition.RegistryId = FDataRegistryId(RegistryType, TEXT(&quot;Single&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>274</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Definition.RegistryId.IsValid() || !Definition.GetGameItemTableRow())</pre></td>
+</tr><tr class="source-neutral">
+  <td>275</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Fail(TEXT(&quot;The viewport seed definition must resolve through the registered typed item registry.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>276</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FHorizonInventoryOperationRequest SeedRequest;</pre></td>
+</tr><tr class="source-neutral">
+  <td>277</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SeedRequest.Operation = EHorizonInventoryOperationType::Add;</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SeedRequest.ItemDefinition = Definition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>279</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SeedRequest.Amount = 3;</pre></td>
+</tr><tr class="source-neutral">
+  <td>280</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SeedRequest.AmountPolicy = EHorizonInventoryAmountPolicy::AllOrNothing;</pre></td>
+</tr><tr class="source-neutral">
+  <td>281</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		SeedRequest.bPreferExistingStacks = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FHorizonInventoryOperationResult SeedResult = Manager-&gt;SubmitInventoryOperation(SeedRequest);</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!SeedResult.IsCommitted() || SeedResult.RemainderAmount != 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return Fail(FString::Printf(TEXT(&quot;Three nonstacked 1x1 items must be seeded through the public inventory API. Status=%s Error=%s Requested=%d Accepted=%d Remainder=%d Registry=%s&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*StaticEnum&lt;EHorizonInventoryOperationStatus&gt;()-&gt;GetNameStringByValue(static_cast&lt;int64&gt;(SeedResult.Status)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>287</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*StaticEnum&lt;EHorizonInventoryOperationError&gt;()-&gt;GetNameStringByValue(static_cast&lt;int64&gt;(SeedResult.Error)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>288</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SeedResult.RequestedAmount, SeedResult.AcceptedAmount, SeedResult.RemainderAmount, *Definition.RegistryId.ToString()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>289</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>290</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;UHorizonInventoryItemInstance*&gt; Items;</pre></td>
+</tr><tr class="source-neutral">
+  <td>291</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager-&gt;GetItemInstances(Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (const auto* Item : Items) { Ids.Add(Item-&gt;GetInstanceId()); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>293</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Ids.Num() != 3) { return Fail(TEXT(&quot;Expected three distinct contained item instances.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FString Root;</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FParse::Value(FCommandLine::Get(), TEXT(&quot;HorizonInventoryPanelResizeEvidenceDir=&quot;), Root);</pre></td>
+</tr><tr class="source-neutral">
+  <td>296</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Root.IsEmpty()) { Root = FPaths::Combine(FPaths::ProjectSavedDir(), TEXT(&quot;Automation/PanelResizeViewport&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>297</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		EvidenceDirectory = FPaths::Combine(Root, bAutoSize ? TEXT(&quot;AutoSize&quot;) : TEXT(&quot;FixedSize&quot;), FGuid::NewGuid().ToString(EGuidFormats::Digits));</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!IFileManager::Get().MakeDirectory(*EvidenceDirectory, true)) { return Fail(TEXT(&quot;Could not create a fresh rendered panel evidence directory.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const TWeakPtr&lt;FPanelViewportRun&gt; Weak = AsShared();</pre></td>
+</tr><tr class="source-neutral">
+  <td>300</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		PostSlateHandle = FSlateApplication::Get().OnPostTick().AddLambda([Weak](float)</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>302</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (const auto Run = Weak.Pin(); Run &amp;&amp; Run-&gt;LastPostSlateFrame != GFrameCounter)</pre></td>
+</tr><tr class="source-neutral">
+  <td>303</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>304</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Run-&gt;LastPostSlateFrame = GFrameCounter;</pre></td>
+</tr><tr class="source-neutral">
+  <td>305</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				++Run-&gt;PostSlateCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>306</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>307</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!BindRendererObservations()) { return Fail(TEXT(&quot;A real Slate renderer is required.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>309</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		DirtyHandle = Manager-&gt;OnInventoryContainerDirtyEventNative.AddLambda([Weak]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (const auto Run = Weak.Pin()) { ++Run-&gt;DirtyCount; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>312</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!OpenPanel()) { return Fail(TEXT(&quot;The concrete native UMG host must attach to the actual player viewport.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>314</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Test-&gt;AddInfo(FString::Printf(TEXT(&quot;PANEL_VIEWPORT_EVIDENCE|Mode=%s|Directory=%s|World=%s&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			bAutoSize ? TEXT(&quot;AutoSize&quot;) : TEXT(&quot;FixedSize&quot;), *EvidenceDirectory, *LiveWorld-&gt;GetPathName()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>316</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		BeginStage(TEXT(&quot;Initial2x6&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>317</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>319</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>320</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool LayoutMatches()</pre></td>
+</tr><tr class="source-neutral">
+  <td>321</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>322</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		auto Reject = [this](const TCHAR* Reason) { LastReason = Reason; return false; };</pre></td>
+</tr><tr class="source-neutral">
+  <td>323</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!World.IsValid() || !Controller.IsValid() || !Manager.IsValid() || !Panel.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>324</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| !Host.IsValid() || !Host-&gt;IsInViewport() || !Panel-&gt;IsVisible()</pre></td>
+</tr><tr class="source-neutral">
+  <td>325</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;GetOwningPlayer() != Controller.Get() || Panel-&gt;ConstructCount != 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>326</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Attached widget/player/constructed lifecycle is missing.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>327</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const auto SlatePanel = Panel-&gt;GetCachedWidget();</pre></td>
+</tr><tr class="source-neutral">
+  <td>328</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UGameViewportClient* Viewport = GEngine ? GEngine-&gt;GameViewport : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>329</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!SlatePanel.IsValid() || !Viewport</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| FSlateApplication::Get().FindWidgetWindow(SlatePanel.ToSharedRef()) != Viewport-&gt;GetWindow())</pre></td>
+</tr><tr class="source-neutral">
+  <td>331</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Panel is not attached to the real viewport Slate window.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>332</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const auto&amp; Size = Manager-&gt;GetInventoryGridSize();</pre></td>
+</tr><tr class="source-neutral">
+  <td>333</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Size.Column != ExpectedColumns || Size.Row != ExpectedRows</pre></td>
+</tr><tr class="source-neutral">
+  <td>334</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;InventoryGridSize.Column != Size.Column || Panel-&gt;InventoryGridSize.Row != Size.Row</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Manager-&gt;GetNumInventorySlot() != ExpectedColumns * ExpectedRows</pre></td>
+</tr><tr class="source-neutral">
+  <td>336</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;UniformGridPanel_Slot-&gt;GetChildrenCount() != ExpectedColumns * ExpectedRows)</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Manager/panel grid dimensions or capacity differ.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Panel-&gt;Paint.Count == 0 || (bRequireRefresh &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>339</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			(Panel-&gt;Paint.Count &lt;= StartPaintCount || Panel-&gt;Paint.Frame &lt; StartFrame</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;TickCount &lt;= StartTickCount || Panel-&gt;SlotRebuildCount &lt;= StartSlotRebuildCount</pre></td>
+</tr><tr class="source-neutral">
+  <td>341</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;ItemRebuildCount &lt;= StartItemRebuildCount)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;The expected engine-dispatched refresh and later actual paint have not occurred.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>343</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FGeometry Grid = Panel-&gt;UniformGridPanel_Slot-&gt;GetPaintSpaceGeometry();</pre></td>
+</tr><tr class="source-neutral">
+  <td>344</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FVector2D GridSize = Grid.GetLocalSize();</pre></td>
+</tr><tr class="source-neutral">
+  <td>345</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (GridSize.X &lt;= 0.0 || GridSize.Y &lt;= 0.0 || !Near(Panel-&gt;Paint.Geometry.GetLocalSize(), GridSize)</pre></td>
+</tr><tr class="source-neutral">
+  <td>346</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| !Near(SlatePanel-&gt;GetPaintSpaceGeometry().GetLocalSize(), GridSize))</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Observed native Slate/UMG paint geometry is absent or inconsistent.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const auto GridSlate = Panel-&gt;UniformGridPanel_Slot-&gt;GetCachedWidget();</pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const auto OverlaySlate = Panel-&gt;Overlay_Item-&gt;GetCachedWidget();</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!GridSlate.IsValid() || GridSlate-&gt;GetTypeAsString() != TEXT(&quot;SUniformGridPanel&quot;)</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| GridSlate-&gt;GetChildren()-&gt;Num() != ExpectedColumns * ExpectedRows</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| !OverlaySlate.IsValid() || OverlaySlate-&gt;GetChildren()-&gt;Num() != Ids.Num())</pre></td>
+</tr><tr class="source-neutral">
+  <td>353</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Actual Slate grid/overlay child projections differ.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FVector2D Cell(GridSize.X / ExpectedColumns, GridSize.Y / ExpectedRows);</pre></td>
+</tr><tr class="source-neutral">
+  <td>355</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!bAutoSize &amp;&amp; !Near(Cell, FVector2D(32.0, 32.0)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Fixed-size desired cells do not arrange at 32 logical units.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>357</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (bAutoSize &amp;&amp; !Near(GridSize, FVector2D(480.0, 360.0)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Automatic sizing lost its actual non-square host allocation.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 SlotId = 0; SlotId &lt; ExpectedColumns * ExpectedRows; ++SlotId)</pre></td>
+</tr><tr class="source-neutral">
+  <td>360</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* Slot = Cast&lt;UHorizonInventoryPanelResizeViewportSlotWidget&gt;(Panel-&gt;GetGridSlotWidget(SlotId));</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* GridSlot = Slot ? Cast&lt;UUniformGridSlot&gt;(Slot-&gt;Slot) : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Position((SlotId % ExpectedColumns) * Cell.X, (SlotId / ExpectedColumns) * Cell.Y);</pre></td>
+</tr><tr class="source-neutral">
+  <td>364</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!Slot || !GridSlot || Slot-&gt;Paint.Count == 0 || Slot-&gt;GetSlotID() != SlotId</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| GridSlot-&gt;GetColumn() != SlotId % ExpectedColumns || GridSlot-&gt;GetRow() != SlotId / ExpectedColumns</pre></td>
+</tr><tr class="source-neutral">
+  <td>366</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| Slot-&gt;IsSlotOccupied() != (Manager-&gt;GetItemInstanceBySlotID(SlotId) != nullptr)</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !Near(OriginIn(Grid, Slot-&gt;Paint.Geometry), Position) || !Near(Slot-&gt;Paint.Geometry.GetLocalSize(), Cell)</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !Near(OriginIn(Grid, Slot-&gt;GetPaintSpaceGeometry()), Position))</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ return Reject(TEXT(&quot;Painted row-major cell position, bounds or occupancy differ.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;UHorizonInventoryItemInstance*&gt; Items;</pre></td>
+</tr><tr class="source-neutral">
+  <td>372</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Manager-&gt;GetItemInstances(Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>373</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Items.Num() != Ids.Num() || Panel-&gt;Overlay_Item-&gt;GetChildrenCount() != Items.Num()</pre></td>
+</tr><tr class="source-neutral">
+  <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Manager-&gt;GetNumFreeInventorySlot() != ExpectedColumns * ExpectedRows - Items.Num())</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Reject(TEXT(&quot;Item projection count or physical free count differs.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Items.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* Item = Cast&lt;UHorizonInventoryGridBasedItemInstance&gt;(Items[Index]);</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* Widget = Cast&lt;UHorizonInventoryPanelResizeViewportItemWidget&gt;(Panel-&gt;Overlay_Item-&gt;GetChildAt(Index));</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!Item || !Widget || Item-&gt;GetInstanceId() != Ids[Index] || Item-&gt;GetOuter() != Manager.Get()</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| Item-&gt;GetInventoryManager() != Manager.Get() || Item-&gt;GetGameItemAmount() != 1</pre></td>
+</tr><tr class="source-neutral">
+  <td>382</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !Item-&gt;HasNormalizedLiveItemGrid() || Widget-&gt;GetItemInstance() != Item || Widget-&gt;Paint.Count == 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ return Reject(TEXT(&quot;Ordered item identity, custody, quantity or painted visual differs.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto Placement = Manager-&gt;GetInventoryItemPlacement(Item);</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Placement.OccupiedSlotIDs.Num() != 1 || Placement.OccupiedSlotIDs != Item-&gt;CachedOccupiedInventorySlotIDs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ return Reject(TEXT(&quot;Canonical and derived single-cell placements differ.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>387</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const int32 Anchor = Placement.OccupiedSlotIDs[0];</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Position((Anchor % ExpectedColumns) * Cell.X, (Anchor / ExpectedColumns) * Cell.Y);</pre></td>
+</tr><tr class="source-neutral">
+  <td>389</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Widget-&gt;GetSlotID() != Anchor || Manager-&gt;GetItemInstanceBySlotID(Anchor) != Item</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !Near(OriginIn(Grid, Widget-&gt;Paint.Geometry), Position) || !Near(Widget-&gt;Paint.Geometry.GetLocalSize(), Cell)</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !Near(OriginIn(Grid, Widget-&gt;GetPaintSpaceGeometry()), Position))</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ return Reject(TEXT(&quot;Rendered item overlay origin or bounds differs from independently observed cells.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>394</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>395</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>396</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>397</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool SettledLayout()</pre></td>
+</tr><tr class="source-neutral">
+  <td>398</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>399</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		// Slate may reuse cached widget paint. Require two real window-renderer</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		// draws with matching layout on distinct post-request engine frames.</pre></td>
+</tr><tr class="source-neutral">
+  <td>401</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return MatchedRenderFrames.Num() &gt;= 2 &amp;&amp; PostSlateCount &gt; StartPostSlateCount</pre></td>
+</tr><tr class="source-neutral">
+  <td>402</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			&amp;&amp; LastPostSlateFrame &gt;= MatchedRenderFrames.Last() &amp;&amp; LayoutMatches();</pre></td>
+</tr><tr class="source-neutral">
+  <td>403</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>404</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>405</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Capture()</pre></td>
+</tr><tr class="source-neutral">
+  <td>406</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>407</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const FGeometry Grid = Panel-&gt;UniformGridPanel_Slot-&gt;GetPaintSpaceGeometry();</pre></td>
+</tr><tr class="source-neutral">
+  <td>408</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;FString&gt; Slots;</pre></td>
+</tr><tr class="source-neutral">
+  <td>409</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Panel-&gt;UniformGridPanel_Slot-&gt;GetChildrenCount(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>410</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>411</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* Slot = CastChecked&lt;UHorizonInventoryPanelResizeViewportSlotWidget&gt;(Panel-&gt;GetGridSlotWidget(Index));</pre></td>
+</tr><tr class="source-neutral">
+  <td>412</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Position = OriginIn(Grid, Slot-&gt;Paint.Geometry);</pre></td>
+</tr><tr class="source-neutral">
+  <td>413</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Size = Slot-&gt;Paint.Geometry.GetLocalSize();</pre></td>
+</tr><tr class="source-neutral">
+  <td>414</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Slots.Add(FString::Printf(TEXT(&quot;{\&quot;Slot\&quot;:%d,\&quot;X\&quot;:%.3f,\&quot;Y\&quot;:%.3f,\&quot;W\&quot;:%.3f,\&quot;H\&quot;:%.3f,\&quot;PaintFrame\&quot;:%llu}&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>415</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Index, Position.X, Position.Y, Size.X, Size.Y, Slot-&gt;Paint.Frame));</pre></td>
+</tr><tr class="source-neutral">
+  <td>416</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>417</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;FString&gt; Items;</pre></td>
+</tr><tr class="source-neutral">
+  <td>418</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Panel-&gt;Overlay_Item-&gt;GetChildrenCount(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>419</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>420</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const auto* Widget = CastChecked&lt;UHorizonInventoryPanelResizeViewportItemWidget&gt;(Panel-&gt;Overlay_Item-&gt;GetChildAt(Index));</pre></td>
+</tr><tr class="source-neutral">
+  <td>421</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Position = OriginIn(Grid, Widget-&gt;Paint.Geometry);</pre></td>
+</tr><tr class="source-neutral">
+  <td>422</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FVector2D Size = Widget-&gt;Paint.Geometry.GetLocalSize();</pre></td>
+</tr><tr class="source-neutral">
+  <td>423</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Items.Add(FString::Printf(TEXT(&quot;{\&quot;Id\&quot;:\&quot;%s\&quot;,\&quot;Anchor\&quot;:%d,\&quot;Amount\&quot;:1,\&quot;ManagerCustody\&quot;:true,\&quot;X\&quot;:%.3f,\&quot;Y\&quot;:%.3f,\&quot;W\&quot;:%.3f,\&quot;H\&quot;:%.3f}&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>424</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*Ids[Index].ToString(EGuidFormats::Digits), Widget-&gt;GetSlotID(), Position.X, Position.Y, Size.X, Size.Y));</pre></td>
+</tr><tr class="source-neutral">
+  <td>425</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>426</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		// Record the naturally observed state BEFORE screenshot&#x27;s internal draw.</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;FString&gt; RenderFrames;</pre></td>
+</tr><tr class="source-neutral">
+  <td>428</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (const uint64 Frame : MatchedRenderFrames) { RenderFrames.Add(FString::Printf(TEXT(&quot;%llu&quot;), Frame)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>429</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		Records.Add(FString::Printf(TEXT(&quot;{\&quot;Stage\&quot;:\&quot;%s\&quot;,\&quot;RequestFrame\&quot;:%llu,\&quot;ObservedFrame\&quot;:%llu,\&quot;PostSlateFrames\&quot;:%d,\&quot;RendererDrawFrames\&quot;:[%s],\&quot;Columns\&quot;:%d,\&quot;Rows\&quot;:%d,\&quot;Capacity\&quot;:%d,\&quot;Free\&quot;:%d,\&quot;Tick\&quot;:%d,\&quot;SlotRebuild\&quot;:%d,\&quot;ItemRebuild\&quot;:%d,\&quot;NaturalPaint\&quot;:%d,\&quot;Dirty\&quot;:%d,\&quot;Slots\&quot;:[%s],\&quot;Items\&quot;:[%s]}&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>430</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*StageName, StartFrame, LastPostSlateFrame, PostSlateCount - StartPostSlateCount,</pre></td>
+</tr><tr class="source-neutral">
+  <td>431</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			*FString::Join(RenderFrames, TEXT(&quot;,&quot;)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>432</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectedColumns, ExpectedRows, Manager-&gt;GetNumInventorySlot(), Manager-&gt;GetNumFreeInventorySlot(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>433</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Panel-&gt;TickCount - StartTickCount, Panel-&gt;SlotRebuildCount - StartSlotRebuildCount,</pre></td>
+</tr><tr class="source-neutral">
+  <td>434</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Panel-&gt;ItemRebuildCount - StartItemRebuildCount, Panel-&gt;Paint.Count - StartPaintCount,</pre></td>
+</tr><tr class="source-neutral">
+  <td>435</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			DirtyCount - StartDirtyCount, *FString::Join(Slots, TEXT(&quot;,&quot;)), *FString::Join(Items, TEXT(&quot;,&quot;))));</pre></td>
+</tr><tr class="source-neutral">
+  <td>436</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray&lt;FColor&gt; Pixels;</pre></td>
+</tr><tr class="source-neutral">
+  <td>437</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FIntVector Size = FIntVector::ZeroValue;</pre></td>
+</tr><tr class="source-neutral">
+  <td>438</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TGuardValue&lt;bool&gt; CaptureGuard(bCapturingScreenshot, true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>439</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!FSlateApplication::Get().TakeScreenshot(Panel-&gt;GetCachedWidget().ToSharedRef(), Pixels, Size)</pre></td>
+</tr><tr class="source-neutral">
+  <td>440</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Size.X &lt;= 0 || Size.Y &lt;= 0 || Pixels.Num() &lt; Size.X * Size.Y)</pre></td>
+</tr><tr class="source-neutral">
+  <td>441</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Fail(TEXT(&quot;Actual attached Slate panel screenshot failed.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>442</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		bool bVariedPixels = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>443</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (const FColor&amp; Pixel : Pixels) { if (Pixel != Pixels[0]) { bVariedPixels = true; break; } }</pre></td>
+</tr><tr class="source-neutral">
+  <td>444</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!bVariedPixels) { return Fail(TEXT(&quot;Rendered panel screenshot contains no visible grid/item variation.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>445</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		TArray64&lt;uint8&gt; Png;</pre></td>
+</tr><tr class="source-neutral">
+  <td>446</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		FImageUtils::PNGCompressImageArray(Size.X, Size.Y, TArrayView64&lt;const FColor&gt;(Pixels.GetData(), Pixels.Num()), Png);</pre></td>
+</tr><tr class="source-neutral">
+  <td>447</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Png.IsEmpty() || !FFileHelper::SaveArrayToFile(Png, *FPaths::Combine(EvidenceDirectory, StageName + TEXT(&quot;.png&quot;))))</pre></td>
+</tr><tr class="source-neutral">
+  <td>448</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Fail(TEXT(&quot;Could not save actual rendered panel PNG.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>449</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>450</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>451</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>452</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	void RetainChildren()</pre></td>
+</tr><tr class="source-neutral">
+  <td>453</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		RetainedSlots.Reset(); RetainedItems.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>455</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Panel-&gt;UniformGridPanel_Slot-&gt;GetChildrenCount(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>456</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ RetainedSlots.Add(Panel-&gt;UniformGridPanel_Slot-&gt;GetChildAt(Index)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>457</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Panel-&gt;Overlay_Item-&gt;GetChildrenCount(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>458</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ RetainedItems.Add(Panel-&gt;Overlay_Item-&gt;GetChildAt(Index)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>459</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>460</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>461</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool ChildrenRetained() const</pre></td>
+</tr><tr class="source-neutral">
+  <td>462</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>463</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Panel-&gt;UniformGridPanel_Slot-&gt;GetChildrenCount() != RetainedSlots.Num()</pre></td>
+</tr><tr class="source-neutral">
+  <td>464</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			|| Panel-&gt;Overlay_Item-&gt;GetChildrenCount() != RetainedItems.Num()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; RetainedSlots.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>466</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ if (Panel-&gt;UniformGridPanel_Slot-&gt;GetChildAt(Index) != RetainedSlots[Index].Get()) { return false; } }</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; RetainedItems.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>468</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ if (Panel-&gt;Overlay_Item-&gt;GetChildAt(Index) != RetainedItems[Index].Get()) { return false; } }</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>470</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>471</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>472</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Resize(const TCHAR* Name, int32 Columns, int32 Rows)</pre></td>
+</tr><tr class="source-neutral">
+  <td>473</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>474</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		BeginStage(Name, true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ExpectedColumns = Columns; ExpectedRows = Rows;</pre></td>
+</tr><tr class="source-neutral">
+  <td>476</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Manager-&gt;SetInventoryGridSizeWithResult(FHorizonInventoryGridBasedGridSize(Columns, Rows)).IsCommitted())</pre></td>
+</tr><tr class="source-neutral">
+  <td>477</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{ return Fail(FString::Printf(TEXT(&quot;Public live resize failed at %s.&quot;), Name)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>478</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>479</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>480</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>481</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Update()</pre></td>
+</tr><tr class="source-neutral">
+  <td>482</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>483</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (bFinished) { return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>484</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (FPlatformTime::Seconds() &gt; Deadline)</pre></td>
+</tr><tr class="source-neutral">
+  <td>485</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>486</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Fail(FString::Printf(TEXT(&quot;Rendered stage %s timed out: %s. Wanted=%dx%d Panel=%dx%d Tick=%d SlotRebuild=%d ItemRebuild=%d Paint=%d Frame=%llu PostSlate=%d&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>487</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*StageName, *LastReason, ExpectedColumns, ExpectedRows,</pre></td>
+</tr><tr class="source-neutral">
+  <td>488</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel.IsValid() ? Panel-&gt;InventoryGridSize.Column : -1,</pre></td>
+</tr><tr class="source-neutral">
+  <td>489</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel.IsValid() ? Panel-&gt;InventoryGridSize.Row : -1,</pre></td>
+</tr><tr class="source-neutral">
+  <td>490</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel.IsValid() ? Panel-&gt;TickCount : -1, Panel.IsValid() ? Panel-&gt;SlotRebuildCount : -1,</pre></td>
+</tr><tr class="source-neutral">
+  <td>491</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel.IsValid() ? Panel-&gt;ItemRebuildCount : -1, Panel.IsValid() ? Panel-&gt;Paint.Count : -1,</pre></td>
+</tr><tr class="source-neutral">
+  <td>492</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				GFrameCounter, PostSlateCount));</pre></td>
+</tr><tr class="source-neutral">
+  <td>493</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>494</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>495</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Stage == 6)</pre></td>
+</tr><tr class="source-neutral">
+  <td>496</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>497</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			LastReason = TEXT(&quot;Waiting for natural Slate release and NativeDestruct after host removal.&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>498</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Panel-&gt;DestructCount == 0) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>499</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Panel-&gt;DestructCount != 1 || Host-&gt;IsInViewport())</pre></td>
+</tr><tr class="source-neutral">
+  <td>500</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Fail(TEXT(&quot;The actual removed host must destruct its panel exactly once.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>501</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			BeginStage(TEXT(&quot;DetachedNoDispatch&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>502</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!Manager-&gt;SetInventoryGridSizeWithResult(FHorizonInventoryGridBasedGridSize(2, 6)).IsCommitted())</pre></td>
+</tr><tr class="source-neutral">
+  <td>503</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Fail(TEXT(&quot;Live resize after panel teardown failed.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>504</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Stage = 7;</pre></td>
+</tr><tr class="source-neutral">
+  <td>505</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>506</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>507</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (Stage == 5 || Stage == 7 || Stage == 9)</pre></td>
+</tr><tr class="source-neutral">
+  <td>508</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>509</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (GFrameCounter &lt; StartFrame + 3 || PostSlateCount &lt; StartPostSlateCount + 2) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>510</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Panel-&gt;TickCount != StartTickCount || Panel-&gt;SlotRebuildCount != StartSlotRebuildCount</pre></td>
+</tr><tr class="source-neutral">
+  <td>511</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| Panel-&gt;ItemRebuildCount != StartItemRebuildCount)</pre></td>
+</tr><tr class="source-neutral">
+  <td>512</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Fail(TEXT(&quot;No-change or detached panel performed an unexpected refresh.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>513</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Stage == 5 || Stage == 9)</pre></td>
+</tr><tr class="source-neutral">
+  <td>514</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>515</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (MatchedRenderFrames.Num() &lt; 2 || LastPostSlateFrame &lt; MatchedRenderFrames.Last()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>516</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (!LayoutMatches() || !ChildrenRetained() || DirtyCount != StartDirtyCount)</pre></td>
+</tr><tr class="source-neutral">
+  <td>517</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{ Fail(TEXT(&quot;Equivalent or rejected resize must retain actual widget identities, layout and dirty notifications.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>518</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (!Capture()) { return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>519</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (Stage == 5)</pre></td>
+</tr><tr class="source-neutral">
+  <td>520</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>521</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					BeginStage(TEXT(&quot;RejectedNoChange&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>522</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					if (Manager-&gt;SetInventoryGridSizeWithResult(FHorizonInventoryGridBasedGridSize(0, 0)).IsCommitted())</pre></td>
+</tr><tr class="source-neutral">
+  <td>523</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					{ Fail(TEXT(&quot;Invalid resize unexpectedly committed.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>524</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					Stage = 9;</pre></td>
+</tr><tr class="source-neutral">
+  <td>525</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>526</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				}</pre></td>
+</tr><tr class="source-neutral">
+  <td>527</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				UnbindRendererObservations();</pre></td>
+</tr><tr class="source-neutral">
+  <td>528</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Host-&gt;RemoveFromParent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>529</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				BeginStage(TEXT(&quot;DetachedAwaitDestruct&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>530</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Stage = 6;</pre></td>
+</tr><tr class="source-neutral">
+  <td>531</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>532</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>533</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Panel-&gt;InventoryGridSize.Column != 3 || Panel-&gt;InventoryGridSize.Row != 4)</pre></td>
+</tr><tr class="source-neutral">
+  <td>534</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Fail(TEXT(&quot;Detached panel observed a manager event after unbinding.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>535</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Records.Add(FString::Printf(TEXT(&quot;{\&quot;Stage\&quot;:\&quot;DetachedNoDispatch\&quot;,\&quot;RequestFrame\&quot;:%llu,\&quot;ObservedFrame\&quot;:%llu,\&quot;PostSlateFrames\&quot;:%d,\&quot;Destruct\&quot;:%d,\&quot;Tick\&quot;:%d,\&quot;SlotRebuild\&quot;:%d,\&quot;ItemRebuild\&quot;:%d,\&quot;HostInViewport\&quot;:false,\&quot;ManagerColumns\&quot;:2,\&quot;ManagerRows\&quot;:6,\&quot;PanelColumns\&quot;:3,\&quot;PanelRows\&quot;:4}&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>536</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				StartFrame, LastPostSlateFrame, PostSlateCount - StartPostSlateCount, Panel-&gt;DestructCount,</pre></td>
+</tr><tr class="source-neutral">
+  <td>537</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel-&gt;TickCount - StartTickCount, Panel-&gt;SlotRebuildCount - StartSlotRebuildCount,</pre></td>
+</tr><tr class="source-neutral">
+  <td>538</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Panel-&gt;ItemRebuildCount - StartItemRebuildCount));</pre></td>
+</tr><tr class="source-neutral">
+  <td>539</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Host.Reset(); Panel.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>540</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!OpenPanel() || !BindRendererObservations()) { Fail(TEXT(&quot;A fresh real viewport panel could not reopen.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>541</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectedColumns = 2; ExpectedRows = 6;</pre></td>
+</tr><tr class="source-neutral">
+  <td>542</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			BeginStage(TEXT(&quot;Reopened2x6&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>543</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Stage = 8;</pre></td>
+</tr><tr class="source-neutral">
+  <td>544</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>545</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>546</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!SettledLayout()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>547</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!Capture()) { return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>548</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		switch (Stage)</pre></td>
+</tr><tr class="source-neutral">
+  <td>549</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>550</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 0: Stage = 1; Resize(TEXT(&quot;EqualCapacity3x4&quot;), 3, 4); break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>551</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 1: Stage = 2; Resize(TEXT(&quot;Reverse2x6&quot;), 2, 6); break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>552</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 2: Stage = 3; Resize(TEXT(&quot;Grown4x4&quot;), 4, 4); break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>553</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 3: Stage = 4; Resize(TEXT(&quot;Shrunk3x4&quot;), 3, 4); break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>554</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 4:</pre></td>
+</tr><tr class="source-neutral">
+  <td>555</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RetainChildren();</pre></td>
+</tr><tr class="source-neutral">
+  <td>556</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			BeginStage(TEXT(&quot;EquivalentNoChange&quot;), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>557</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!Manager-&gt;SetInventoryGridSizeWithResult(FHorizonInventoryGridBasedGridSize(3, 4)).IsCommitted())</pre></td>
+</tr><tr class="source-neutral">
+  <td>558</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{ Fail(TEXT(&quot;Equivalent same-geometry resize must still commit its canonical receipt.&quot;)); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>559</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Stage = 5;</pre></td>
+</tr><tr class="source-neutral">
+  <td>560</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>561</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		case 8:</pre></td>
+</tr><tr class="source-neutral">
+  <td>562</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Test-&gt;AddInfo(TEXT(&quot;Natural Slate/UMG dispatch, fixed/auto geometry, unchanged identity, capacity refresh and teardown passed. Network reconnect remains a separate suite.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>563</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Finish(true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>564</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>565</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		default: Fail(TEXT(&quot;Unexpected rendered panel test stage.&quot;)); return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>566</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>567</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return bFinished;</pre></td>
+</tr><tr class="source-neutral">
+  <td>568</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>569</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>570</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>571</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>class FPanelViewportCommand final : public IAutomationLatentCommand</pre></td>
+</tr><tr class="source-neutral">
+  <td>572</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>573</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>public:</pre></td>
+</tr><tr class="source-neutral">
+  <td>574</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	explicit FPanelViewportCommand(TSharedRef&lt;FPanelViewportRun&gt; InRun) : Run(MoveTemp(InRun)) {}</pre></td>
+</tr><tr class="source-neutral">
+  <td>575</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	virtual bool Update() override { return Run-&gt;Update(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>576</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>private:</pre></td>
+</tr><tr class="source-neutral">
+  <td>577</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TSharedRef&lt;FPanelViewportRun&gt; Run;</pre></td>
+</tr><tr class="source-neutral">
+  <td>578</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>579</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>580</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool RunViewportCase(FAutomationTestBase* Test, bool bAutoSize)</pre></td>
+</tr><tr class="source-neutral">
+  <td>581</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>582</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	const auto Run = MakeShared&lt;FPanelViewportRun&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>583</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Run-&gt;Test = Test;</pre></td>
+</tr><tr class="source-neutral">
+  <td>584</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Run-&gt;bAutoSize = bAutoSize;</pre></td>
+</tr><tr class="source-neutral">
+  <td>585</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (!Run-&gt;Setup()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>586</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FAutomationTestFramework::Get().EnqueueLatentCommand(MakeShared&lt;FPanelViewportCommand&gt;(Run));</pre></td>
+</tr><tr class="source-neutral">
+  <td>587</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>588</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>589</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>590</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>591</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonInventoryPanelFixedViewportTest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>592</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonRPG.Inventory.PanelResize.Viewport.FixedSizeNaturalFrames&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>593</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)</pre></td>
+</tr><tr class="source-neutral">
+  <td>594</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>595</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool FHorizonInventoryPanelFixedViewportTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-neutral">
+  <td>596</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>597</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	(void)Parameters;</pre></td>
+</tr><tr class="source-neutral">
+  <td>598</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return RunViewportCase(this, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>599</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>600</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>601</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonInventoryPanelAutoViewportTest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>602</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonRPG.Inventory.PanelResize.Viewport.AutoSizeNaturalFrames&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>603</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)</pre></td>
+</tr><tr class="source-neutral">
+  <td>604</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>605</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool FHorizonInventoryPanelAutoViewportTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-neutral">
+  <td>606</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>607</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	(void)Parameters;</pre></td>
+</tr><tr class="source-neutral">
+  <td>608</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return RunViewportCase(this, true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>609</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>610</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventoryGridBased\Private\Test\HorizonInventoryPanelResizeViewport.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventoryGridBased\Private\Test\HorizonInventoryPanelResizeViewport.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\InventorySystem\HorizonInventoryGridBased\Private\Test\HorizonInventoryPanelResizeViewport.spec.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

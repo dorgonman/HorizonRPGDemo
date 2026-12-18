@@ -1,0 +1,3165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>static void `anonymous namespace&#x27; Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>static void `anonymous namespace&#x27;</h1>
+        <p>Plugins/HorizonRPG/Source/InventorySystem/HorizonInventorySlotBased/Private/Test/HorizonInventoryServerRpc.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 10000.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Plugins/HorizonRPG/Source/InventorySystem</a><span class="sep">/</span><span>static void `anonymous namespace&#x27;</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonRPG/Source/InventorySystem</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">10000.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Created by dorgon.chang, All Rights Reserved.</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventorySlotBasedPrivate.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// HorizonInventory</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInventorySlotBasedManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonEquipItemManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Core</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/StrongObjectPtr.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Engine</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/World.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &lt;limits&gt;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>namespace</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FInventorySlotSnapshot</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 SlotID = INDEX_NONE;</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventoryItemInstance&gt; ItemInstance;</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 Amount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt; CachedManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;int32&gt; CachedSlotIDs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FInventorySnapshot</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	explicit FInventorySnapshot(UHorizonInventoryBaseManagerComponent* InManager)</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		: Manager(InManager)</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!InManager) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NumFreeSlots = InManager-&gt;GetNumFreeInventorySlot();</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (const FHorizonInventoryItemSlotData&amp; SlotData : InManager-&gt;GetInventoryItemSlotDatas())</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FInventorySlotSnapshot&amp; Snapshot = Slots.AddDefaulted_GetRef();</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Snapshot.SlotID = SlotData.SlotID;</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			Snapshot.ItemInstance = SlotData.ItemInstance;</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (SlotData.ItemInstance)</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Snapshot.Amount = SlotData.ItemInstance-&gt;GetGameItemAmount();</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Snapshot.CachedManager = SlotData.ItemInstance-&gt;CachedInventoryManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Snapshot.CachedSlotIDs = SlotData.ItemInstance-&gt;CachedOccupiedInventorySlotIDs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	bool Matches() const</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const UHorizonInventoryBaseManagerComponent* ManagerPtr = Manager.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!ManagerPtr || ManagerPtr-&gt;GetNumFreeInventorySlot() != NumFreeSlots)</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		const TArray&lt;FHorizonInventoryItemSlotData&gt;&amp; CurrentSlots = ManagerPtr-&gt;GetInventoryItemSlotDatas();</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (CurrentSlots.Num() != Slots.Num())</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		for (int32 Index = 0; Index &lt; Slots.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FInventorySlotSnapshot&amp; Before = Slots[Index];</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FHorizonInventoryItemSlotData&amp; Current = CurrentSlots[Index];</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Current.SlotID != Before.SlotID || Current.ItemInstance != Before.ItemInstance.Get())</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (Current.ItemInstance</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				&amp;&amp; (Current.ItemInstance-&gt;GetGameItemAmount() != Before.Amount</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					|| Current.ItemInstance-&gt;CachedInventoryManager != Before.CachedManager.Get()</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					|| Current.ItemInstance-&gt;CachedOccupiedInventorySlotIDs != Before.CachedSlotIDs))</pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		}</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>84</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt; Manager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 NumFreeSlots = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TArray&lt;FInventorySlotSnapshot&gt; Slots;</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FInventoryCommandEventProbe</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	explicit FInventoryCommandEventProbe(UHorizonInventoryBaseManagerComponent* InManager)</pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		: Manager(InManager)</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!InManager) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		AddHandle = InManager-&gt;OnAddItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this](UHorizonInventoryItemInstance*, int32) { ++AddCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		RemoveHandle = InManager-&gt;OnRemoveItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this](const UHorizonInventoryItemInstance*, int32) { ++RemoveCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		DirtyHandle = InManager-&gt;OnInventoryContainerDirtyEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this]() { ++DirtyCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		OperationHandle = InManager-&gt;OnInventoryOperationCommittedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this](const FHorizonInventoryOperationResult&amp;) { ++OperationCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		NetworkHandle = InManager-&gt;OnNetworkReplicatedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this]() { ++NetworkCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UseHandle = InManager-&gt;OnUseItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this](bool, int32, const FHorizonGameItemDefinition&amp;) { ++UseCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		DropHandle = InManager-&gt;OnDropItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			[this](AHorizonGameItem*) { ++DropCount; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	~FInventoryCommandEventProbe()</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		UHorizonInventoryBaseManagerComponent* ManagerPtr = Manager.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		if (!ManagerPtr) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnAddItemEventNative.Remove(AddHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnRemoveItemEventNative.Remove(RemoveHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnInventoryContainerDirtyEventNative.Remove(DirtyHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnInventoryOperationCommittedEventNative.Remove(OperationHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>121</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnNetworkReplicatedEventNative.Remove(NetworkHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnUseItemEventNative.Remove(UseHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>123</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		ManagerPtr-&gt;OnDropItemEventNative.Remove(DropHandle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 Total() const</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return AddCount + RemoveCount + DirtyCount + OperationCount + NetworkCount + UseCount + DropCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt; Manager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle AddHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>133</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle RemoveHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle DirtyHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle OperationHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle NetworkHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>137</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle UseHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FDelegateHandle DropHandle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 AddCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 RemoveCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>141</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 DirtyCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 OperationCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 NetworkCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 UseCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	int32 DropCount = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool StageEquippedItem(</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonEquipItemManagerComponent* InEquipManager,</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	UHorizonInventoryItemInstance* InItemInstance)</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	if (!IsValid(InEquipManager) || !IsValid(InItemInstance))</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>154</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	}</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	FHorizonEquipItemHandle&amp; Handle = InEquipManager-&gt;GetEquipItemHandles().AddDefaulted_GetRef();</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Handle.UsageTypeTag = InEquipManager-&gt;GetEquipItemUsageTypeTag(InItemInstance);</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Handle.GameItemInstance = InItemInstance;</pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Handle.State = EHorizonEquipItemState::Active;</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	return Handle.UsageTypeTag.IsValid() &amp;&amp; InEquipManager-&gt;HasEquipItem(InItemInstance);</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>162</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>164</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>BEGIN_DEFINE_SPEC(FHorizonInventoryServerRpcAutomationSpec,</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	&quot;Plugin.HorizonRPG.Inventory.ServerRPC.Validation&quot;,</pre></td>
+</tr><tr class="source-neutral">
+  <td>167</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</pre></td>
+</tr><tr class="source-neutral">
+  <td>168</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UWorld&gt; TestWorld;</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;AHorizonGameItem&gt; PrimaryOwner;</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventorySlotBasedManagerComponent&gt; PrimaryManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventorySlotBasedManagerComponent&gt; SameOwnerManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventorySlotBasedManagerComponent&gt; ForeignManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonEquipItemManagerComponent&gt; EquipManager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;AHorizonGameItem&gt; ForeignOwner;</pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TStrongObjectPtr&lt;UHorizonInventoryItemInstance&gt; StaleItem;</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TWeakObjectPtr&lt;UHorizonInventoryItemInstance&gt; ReplacementItem;</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TUniquePtr&lt;FHorizonGameItemDefinition&gt; ConsumableDefinition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TUniquePtr&lt;FHorizonGameItemDefinition&gt; EquippableDefinition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TUniquePtr&lt;FInventoryCommandEventProbe&gt; PrimaryProbe;</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TUniquePtr&lt;FInventoryCommandEventProbe&gt; SameOwnerProbe;</pre></td>
+</tr><tr class="source-neutral">
+  <td>181</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	TUniquePtr&lt;FInventoryCommandEventProbe&gt; ForeignProbe;</pre></td>
+</tr><tr class="source-covered">
+  <td>182</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>END_DEFINE_SPEC(FHorizonInventoryServerRpcAutomationSpec)</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void FHorizonInventoryServerRpcAutomationSpec::Define()</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	Describe(TEXT(&quot;AuthorityFixture&quot;), [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>188</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	{</pre></td>
+</tr><tr class="source-neutral">
+  <td>189</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		BeforeEach([this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>191</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UWorld::InitializationValues InitializationValues;</pre></td>
+</tr><tr class="source-neutral">
+  <td>192</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InitializationValues</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.RequiresHitProxies(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.ShouldSimulatePhysics(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>195</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.EnableTraceCollision(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.CreateNavigation(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.CreateAISystem(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>198</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.AllowAudioPlayback(false)</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				.CreatePhysicsScene(false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>200</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FName WorldName = MakeUniqueObjectName(</pre></td>
+</tr><tr class="source-neutral">
+  <td>201</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				GetTransientPackage(), UWorld::StaticClass(), TEXT(&quot;HorizonInventoryServerRpcTestWorld&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>202</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestWorld.Reset(UWorld::CreateWorld(</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EWorldType::Game, false, WorldName, GetTransientPackage(), false,</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ERHIFeatureLevel::Num, &amp;InitializationValues));</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Test world&quot;), TestWorld.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!TestWorld.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryOwner = TestWorld-&gt;SpawnActor&lt;AHorizonGameItem&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>209</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Primary inventory owner&quot;), PrimaryOwner.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryOwner.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>211</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>212</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager = NewObject&lt;UHorizonInventorySlotBasedManagerComponent&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryOwner.Get(), TEXT(&quot;ServerRpcPrimaryInventory&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>214</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Primary inventory manager&quot;), PrimaryManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryManager.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ItemInstanceClass = UHorizonInventoryItemInstance::StaticClass();</pre></td>
+</tr><tr class="source-neutral">
+  <td>217</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryOwner-&gt;AddInstanceComponent(PrimaryManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>218</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>219</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;InitInventorySlot(8, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>220</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>221</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			SameOwnerManager = NewObject&lt;UHorizonInventorySlotBasedManagerComponent&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryOwner.Get(), TEXT(&quot;ServerRpcSameOwnerInventory&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>223</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Same-owner inventory manager&quot;), SameOwnerManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>224</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (SameOwnerManager.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>226</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerManager-&gt;ItemInstanceClass = PrimaryManager-&gt;ItemInstanceClass;</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryOwner-&gt;AddInstanceComponent(SameOwnerManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>228</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerManager-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerManager-&gt;InitInventorySlot(4, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			EquipManager = NewObject&lt;UHorizonEquipItemManagerComponent&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryOwner.Get(), TEXT(&quot;ServerRpcEquipManager&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Equip manager&quot;), EquipManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (EquipManager.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>236</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryOwner-&gt;AddInstanceComponent(EquipManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EquipManager-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ForeignOwner = TestWorld-&gt;SpawnActor&lt;AHorizonGameItem&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Foreign inventory owner&quot;), ForeignOwner.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (ForeignOwner.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ForeignManager = NewObject&lt;UHorizonInventorySlotBasedManagerComponent&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ForeignOwner.Get(), TEXT(&quot;ServerRpcForeignInventory&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestNotNull(TEXT(&quot;Foreign inventory manager&quot;), ForeignManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				if (ForeignManager.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				{</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ForeignManager-&gt;ItemInstanceClass = PrimaryManager-&gt;ItemInstanceClass;</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ForeignOwner-&gt;AddInstanceComponent(ForeignManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ForeignManager-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ForeignManager-&gt;InitInventorySlot(4, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				}</pre></td>
+</tr><tr class="source-neutral">
+  <td>255</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConsumableDefinition = MakeUnique&lt;FHorizonGameItemDefinition&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			EquippableDefinition = MakeUnique&lt;FHorizonGameItemDefinition&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConsumableDefinition-&gt;RegistryId.ItemName = TEXT(&quot;HealingPotion01&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>260</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			EquippableDefinition-&gt;RegistryId.ItemName = TEXT(&quot;Blade_BlackKnight&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>261</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Consumable definition&quot;), ConsumableDefinition-&gt;GetGameItemTableRow());</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Equippable definition&quot;), EquippableDefinition-&gt;GetGameItemTableRow());</pre></td>
+</tr><tr class="source-neutral">
+  <td>263</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!SameOwnerManager.IsValid() || !ForeignManager.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !ConsumableDefinition-&gt;GetGameItemTableRow()</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !EquippableDefinition-&gt;GetGameItemTableRow()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>266</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>267</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add primary consumable&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>268</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;AddItem(*ConsumableDefinition, 3, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add primary equippable&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;AddItem(*EquippableDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add same-owner target item&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerManager-&gt;AddItem(*EquippableDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>273</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add foreign item&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>274</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ForeignManager-&gt;AddItem(*ConsumableDefinition, 2, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>275</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>276</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add stale fixture&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>277</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;AddItem(*ConsumableDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* StaleItemPtr = PrimaryManager-&gt;GetItemInstanceBySlotID(2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>279</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestNotNull(TEXT(&quot;Stale fixture item&quot;), StaleItemPtr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>280</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (StaleItemPtr)</pre></td>
+</tr><tr class="source-neutral">
+  <td>281</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				StaleItem = TStrongObjectPtr&lt;UHorizonInventoryItemInstance&gt;(StaleItemPtr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestTrue(TEXT(&quot;Remove stale fixture&quot;), PrimaryManager-&gt;RemoveItem(StaleItemPtr, 1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestTrue(TEXT(&quot;Reuse stale slot&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					PrimaryManager-&gt;AddItem(*EquippableDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ReplacementItem = PrimaryManager-&gt;GetItemInstanceBySlotID(2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>287</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestNotNull(TEXT(&quot;Replacement item&quot;), ReplacementItem.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>288</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestTrue(TEXT(&quot;Replacement differs from stale handle&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>289</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					ReplacementItem.Get() != StaleItem.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>290</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>291</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryProbe = MakeUnique&lt;FInventoryCommandEventProbe&gt;(PrimaryManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>293</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			SameOwnerProbe = MakeUnique&lt;FInventoryCommandEventProbe&gt;(SameOwnerManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ForeignProbe = MakeUnique&lt;FInventoryCommandEventProbe&gt;(ForeignManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>296</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>297</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(TEXT(&quot;Validates transport payload shape for all nine RPC families&quot;), [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryManager.IsValid() || !SameOwnerManager.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>300</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInventoryRemoveItemParam RemoveParam;</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FTransform InvalidTransform = FTransform::Identity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>302</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InvalidTransform.SetTranslation(FVector(std::numeric_limits&lt;float&gt;::quiet_NaN(), 0.0f, 0.0f));</pre></td>
+</tr><tr class="source-neutral">
+  <td>303</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonGameItemDefinition InvalidDefinition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>304</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			InvalidDefinition.RegistryId.ItemName = NAME_None;</pre></td>
+</tr><tr class="source-neutral">
+  <td>305</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>306</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Add accepts bounded shape&quot;), PrimaryManager-&gt;ServerAddItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>307</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Add rejects invalid definition&quot;), PrimaryManager-&gt;ServerAddItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>309</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				InvalidDefinition, 1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Add rejects zero&quot;), PrimaryManager-&gt;ServerAddItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, 0, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>312</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Add rejects negative amount&quot;), PrimaryManager-&gt;ServerAddItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, -1, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>314</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Add rejects excessive amount&quot;), PrimaryManager-&gt;ServerAddItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, MAX_int32, false, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>316</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>317</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Remove accepts bounded default policy&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerRemoveItemWithParam_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>319</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam));</pre></td>
+</tr><tr class="source-neutral">
+  <td>320</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Remove rejects zero&quot;), PrimaryManager-&gt;ServerRemoveItemWithParam_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>321</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 0, RemoveParam));</pre></td>
+</tr><tr class="source-neutral">
+  <td>322</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Remove rejects negative amount&quot;), PrimaryManager-&gt;ServerRemoveItemWithParam_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>323</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), -1, RemoveParam));</pre></td>
+</tr><tr class="source-neutral">
+  <td>324</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam.bAllowRemoveEquipped = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>325</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Remove defers privileged policy to command validation&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>326</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerRemoveItemWithParam_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>327</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam));</pre></td>
+</tr><tr class="source-neutral">
+  <td>328</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>329</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Drop accepts bounded shape&quot;), PrimaryManager-&gt;ServerDropItemByDefinition_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, FTransform::Identity, 1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>331</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Drop rejects invalid transform&quot;), PrimaryManager-&gt;ServerDropItemByDefinition_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>332</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, InvalidTransform, 1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>333</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Drop rejects negative amount&quot;), PrimaryManager-&gt;ServerDropItemByDefinition_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>334</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, FTransform::Identity, -1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Drop rejects excessive amount&quot;), PrimaryManager-&gt;ServerDropItemByDefinition_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>336</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, FTransform::Identity, MAX_int32));</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Swap accepts bounded shape&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>339</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerSwapItemInstanceWithTargetInventory_Validate(0, SameOwnerManager.Get(), 0));</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestFalse(TEXT(&quot;Swap rejects invalid source slot&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>341</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerSwapItemInstanceWithTargetInventory_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					INDEX_NONE, SameOwnerManager.Get(), 0));</pre></td>
+</tr><tr class="source-neutral">
+  <td>343</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;StackOrSwap accepts bounded shape&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>344</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerStackOrSwapItemInstanceWithTargetInventory_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>345</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					0, SameOwnerManager.Get(), 1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>346</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;StackOrSwap defers stale target to command validation&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerStackOrSwapItemInstanceWithTargetInventory_Validate(0, nullptr, 1));</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;EquipBest endpoint is valid&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerEquipBestItem_Validate(PrimaryOwner.Get()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;UnequipAll endpoint is valid&quot;), PrimaryManager-&gt;ServerUnequipAllItem_Validate());</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Unequip endpoint is valid&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>353</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ServerUnequipItem_Validate(PrimaryManager-&gt;GetItemInstanceBySlotID(1)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Use accepts ordinary transport policy&quot;), PrimaryManager-&gt;ServerUseItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>355</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), PrimaryOwner.Get(), false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Use defers remote force to command validation&quot;), PrimaryManager-&gt;ServerUseItem_Validate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>357</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), PrimaryOwner.Get(), true));</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>360</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(TEXT(&quot;Reports structured ownership, stale-state, and permission rejections&quot;), [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryManager.IsValid() || !SameOwnerManager.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !ForeignManager.IsValid() || !EquipManager.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>364</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !PrimaryOwner.IsValid() || !ForeignOwner.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			auto ExpectResult = [this](const TCHAR* Label,</pre></td>
+</tr><tr class="source-neutral">
+  <td>366</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				const EHorizonInventoryServerCommandValidationResult Actual,</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				const EHorizonInventoryServerCommandValidationResult Expected)</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestTrue(Label, Actual == Expected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			};</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInventoryRemoveItemParam RemoveParam;</pre></td>
+</tr><tr class="source-neutral">
+  <td>372</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* ForeignItem = ForeignManager-&gt;GetItemInstanceBySlotID(0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>373</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			AHorizonGameItem* ItemTarget = PrimaryOwner.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Add grant is server-only&quot;), PrimaryManager-&gt;ValidateServerAddItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, 1, false, false),</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::UnauthorizedOperation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Add partial-fill grant remains server-only&quot;), PrimaryManager-&gt;ValidateServerAddItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, 1, false, true),</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::UnauthorizedOperation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove foreign item&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>382</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ForeignItem, 1, RemoveParam), EHorizonInventoryServerCommandValidationResult::ForeignInventory);</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove stale item after slot reuse&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerRemoveItemCommand(StaleItem.Get(), 1, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::StaleItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove excessive amount&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>387</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 4, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::InvalidAmount);</pre></td>
+</tr><tr class="source-neutral">
+  <td>389</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam.bSkipGameItemAmountChangedCallback = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove callback bypass&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::PrivilegedInput);</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam = {};</pre></td>
+</tr><tr class="source-neutral">
+  <td>394</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam.bAllowRemoveEquipped = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>395</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove equipped-item bypass&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>396</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>397</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::PrivilegedInput);</pre></td>
+</tr><tr class="source-neutral">
+  <td>398</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam = {};</pre></td>
+</tr><tr class="source-neutral">
+  <td>399</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam.bAllowRemovePartialAmount = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove partial-amount policy&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>401</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>402</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::PrivilegedInput);</pre></td>
+</tr><tr class="source-neutral">
+  <td>403</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam = {};</pre></td>
+</tr><tr class="source-neutral">
+  <td>404</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			RemoveParam.bUnequipOnAllItemRemoved = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>405</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Remove unequip bypass&quot;), PrimaryManager-&gt;ValidateServerRemoveItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>406</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), 1, RemoveParam),</pre></td>
+</tr><tr class="source-neutral">
+  <td>407</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::PrivilegedInput);</pre></td>
+</tr><tr class="source-neutral">
+  <td>408</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>409</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Definition drop is server-only&quot;), PrimaryManager-&gt;ValidateServerDropItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>410</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, FTransform::Identity, 1),</pre></td>
+</tr><tr class="source-neutral">
+  <td>411</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::UnauthorizedOperation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>412</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Swap rejects foreign inventory&quot;), PrimaryManager-&gt;ValidateServerSwapItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>413</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, ForeignManager.Get(), 0), EHorizonInventoryServerCommandValidationResult::ForeignInventory);</pre></td>
+</tr><tr class="source-neutral">
+  <td>414</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Swap rejects empty target&quot;), PrimaryManager-&gt;ValidateServerSwapItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>415</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, SameOwnerManager.Get(), 1), EHorizonInventoryServerCommandValidationResult::StaleItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>416</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;StackOrSwap accepts same-owner empty target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>417</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerStackOrSwapItemCommand(0, SameOwnerManager.Get(), 1),</pre></td>
+</tr><tr class="source-neutral">
+  <td>418</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>419</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;StackOrSwap rejects foreign inventory&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>420</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerStackOrSwapItemCommand(0, ForeignManager.Get(), 1),</pre></td>
+</tr><tr class="source-neutral">
+  <td>421</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::ForeignInventory);</pre></td>
+</tr><tr class="source-neutral">
+  <td>422</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* EquippedTarget = SameOwnerManager-&gt;GetItemInstanceBySlotID(0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>423</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Stage occupied equipped target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>424</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				StageEquippedItem(EquipManager.Get(), EquippedTarget));</pre></td>
+</tr><tr class="source-neutral">
+  <td>425</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;StackOrSwap rejects occupied equipped target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>426</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerStackOrSwapItemCommand(0, SameOwnerManager.Get(), 0),</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::InvalidState);</pre></td>
+</tr><tr class="source-neutral">
+  <td>428</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>429</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Owner target implements item context&quot;), IsValid(ItemTarget)</pre></td>
+</tr><tr class="source-neutral">
+  <td>430</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				&amp;&amp; ItemTarget-&gt;GetClass()-&gt;ImplementsInterface(UHorizonGameItemContextInterface::StaticClass()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>431</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Foreign target implements item context&quot;), ForeignOwner.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>432</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				&amp;&amp; ForeignOwner-&gt;GetClass()-&gt;ImplementsInterface(UHorizonGameItemContextInterface::StaticClass()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>433</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;EquipBest accepts owner target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>434</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerEquipBestItemCommand(ItemTarget),</pre></td>
+</tr><tr class="source-neutral">
+  <td>435</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>436</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;EquipBest rejects foreign target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>437</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerEquipBestItemCommand(ForeignOwner.Get()),</pre></td>
+</tr><tr class="source-neutral">
+  <td>438</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::UnauthorizedTarget);</pre></td>
+</tr><tr class="source-neutral">
+  <td>439</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;UnequipAll accepts authoritative endpoint&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>440</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerUnequipAllItemCommand(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>441</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>442</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Unequip accepts owned equippable&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>443</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerUnequipItemCommand(PrimaryManager-&gt;GetItemInstanceBySlotID(1)),</pre></td>
+</tr><tr class="source-neutral">
+  <td>444</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>445</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Unequip rejects stale item&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>446</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerUnequipItemCommand(StaleItem.Get()),</pre></td>
+</tr><tr class="source-neutral">
+  <td>447</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::StaleItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>448</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Use accepts owner item and target&quot;), PrimaryManager-&gt;ValidateServerUseItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>449</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), ItemTarget, false),</pre></td>
+</tr><tr class="source-neutral">
+  <td>450</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>451</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Use rejects remote force&quot;), PrimaryManager-&gt;ValidateServerUseItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>452</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), ItemTarget, true),</pre></td>
+</tr><tr class="source-neutral">
+  <td>453</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::PrivilegedInput);</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Use rejects foreign item&quot;), PrimaryManager-&gt;ValidateServerUseItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>455</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ForeignItem, ItemTarget, false), EHorizonInventoryServerCommandValidationResult::ForeignInventory);</pre></td>
+</tr><tr class="source-neutral">
+  <td>456</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ExpectResult(TEXT(&quot;Use rejects foreign target&quot;), PrimaryManager-&gt;ValidateServerUseItemCommand(</pre></td>
+</tr><tr class="source-neutral">
+  <td>457</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), ForeignOwner.Get(), false),</pre></td>
+</tr><tr class="source-neutral">
+  <td>458</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				EHorizonInventoryServerCommandValidationResult::UnauthorizedTarget);</pre></td>
+</tr><tr class="source-neutral">
+  <td>459</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>460</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>461</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(TEXT(&quot;Rejects every invalid implementation without state or inventory events&quot;), [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>462</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>463</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryManager.IsValid() || !SameOwnerManager.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>464</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !ForeignManager.IsValid() || !EquipManager.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				|| !PrimaryOwner.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>466</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Stage equipped target for implementation rejection&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				StageEquippedItem(</pre></td>
+</tr><tr class="source-neutral">
+  <td>468</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					EquipManager.Get(), SameOwnerManager-&gt;GetItemInstanceBySlotID(0)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FInventorySnapshot PrimaryBefore(PrimaryManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>470</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FInventorySnapshot SameOwnerBefore(SameOwnerManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>471</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const FInventorySnapshot ForeignBefore(ForeignManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>472</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const int32 PrimaryEventsBefore = PrimaryProbe ? PrimaryProbe-&gt;Total() : 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>473</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const int32 SameOwnerEventsBefore = SameOwnerProbe ? SameOwnerProbe-&gt;Total() : 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>474</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const int32 ForeignEventsBefore = ForeignProbe ? ForeignProbe-&gt;Total() : 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInventoryRemoveItemParam RemoveParam;</pre></td>
+</tr><tr class="source-neutral">
+  <td>476</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>477</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerAddItem_Implementation(*ConsumableDefinition, 1, false, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>478</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerRemoveItemWithParam_Implementation(StaleItem.Get(), 1, RemoveParam);</pre></td>
+</tr><tr class="source-neutral">
+  <td>479</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerDropItemByDefinition_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>480</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				*ConsumableDefinition, FTransform::Identity, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>481</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerSwapItemInstanceWithTargetInventory_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>482</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, ForeignManager.Get(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>483</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerStackOrSwapItemInstanceWithTargetInventory_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>484</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, ForeignManager.Get(), 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>485</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerStackOrSwapItemInstanceWithTargetInventory_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>486</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, SameOwnerManager.Get(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>487</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerEquipBestItem_Implementation(ForeignOwner.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>488</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerUnequipItem_Implementation(StaleItem.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>489</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerUseItem_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>490</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(1), PrimaryOwner.Get(), true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>491</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>492</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TStrongObjectPtr&lt;UHorizonInventorySlotBasedManagerComponent&gt; UnregisteredManager(</pre></td>
+</tr><tr class="source-neutral">
+  <td>493</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				NewObject&lt;UHorizonInventorySlotBasedManagerComponent&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>494</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					PrimaryOwner.Get(), TEXT(&quot;ServerRpcUnregisteredInventory&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>495</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Unregistered endpoint reports not authoritative&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>496</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				UnregisteredManager-&gt;ValidateServerUnequipAllItemCommand()</pre></td>
+</tr><tr class="source-neutral">
+  <td>497</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					== EHorizonInventoryServerCommandValidationResult::NotAuthoritative);</pre></td>
+</tr><tr class="source-neutral">
+  <td>498</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UnregisteredManager-&gt;ServerUnequipAllItem_Implementation();</pre></td>
+</tr><tr class="source-neutral">
+  <td>499</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>500</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Primary inventory state unchanged&quot;), PrimaryBefore.Matches());</pre></td>
+</tr><tr class="source-neutral">
+  <td>501</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Same-owner inventory state unchanged&quot;), SameOwnerBefore.Matches());</pre></td>
+</tr><tr class="source-neutral">
+  <td>502</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Foreign inventory state unchanged&quot;), ForeignBefore.Matches());</pre></td>
+</tr><tr class="source-neutral">
+  <td>503</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Primary emitted no inventory events&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>504</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryProbe ? PrimaryProbe-&gt;Total() : 0, PrimaryEventsBefore);</pre></td>
+</tr><tr class="source-neutral">
+  <td>505</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Same-owner emitted no inventory events&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>506</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerProbe ? SameOwnerProbe-&gt;Total() : 0, SameOwnerEventsBefore);</pre></td>
+</tr><tr class="source-neutral">
+  <td>507</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Foreign emitted no inventory events&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>508</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				ForeignProbe ? ForeignProbe-&gt;Total() : 0, ForeignEventsBefore);</pre></td>
+</tr><tr class="source-neutral">
+  <td>509</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>510</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>511</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		It(TEXT(&quot;Allows valid owner removal and same-owner swap on authoritative state&quot;), [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>512</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>513</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (!PrimaryManager.IsValid() || !SameOwnerManager.IsValid()) return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>514</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			FHorizonInventoryRemoveItemParam RemoveParam;</pre></td>
+</tr><tr class="source-neutral">
+  <td>515</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* Consumable = PrimaryManager-&gt;GetItemInstanceBySlotID(0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>516</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			const int32 AmountBefore = Consumable ? Consumable-&gt;GetGameItemAmount() : 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>517</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Valid remove command accepted&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>518</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerRemoveItemCommand(Consumable, 1, RemoveParam)</pre></td>
+</tr><tr class="source-neutral">
+  <td>519</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					== EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>520</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerRemoveItemWithParam_Implementation(Consumable, 1, RemoveParam);</pre></td>
+</tr><tr class="source-neutral">
+  <td>521</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Valid remove mutates authoritative amount&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>522</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				Consumable ? Consumable-&gt;GetGameItemAmount() : 0, AmountBefore - 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>523</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>524</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* SourceItem = PrimaryManager-&gt;GetItemInstanceBySlotID(0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>525</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			UHorizonInventoryItemInstance* TargetItem = SameOwnerManager-&gt;GetItemInstanceBySlotID(0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>526</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Valid same-owner swap accepted&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>527</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;ValidateServerSwapItemCommand(0, SameOwnerManager.Get(), 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>528</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>					== EHorizonInventoryServerCommandValidationResult::Accepted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>529</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager-&gt;ServerSwapItemInstanceWithTargetInventory_Implementation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>530</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				0, SameOwnerManager.Get(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>531</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Swap moves source item to target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>532</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SameOwnerManager-&gt;GetItemInstanceBySlotID(0), SourceItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>533</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestEqual(TEXT(&quot;Swap moves target item to source&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>534</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				PrimaryManager-&gt;GetItemInstanceBySlotID(0), TargetItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>535</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Source item cache follows target&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>536</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				SourceItem &amp;&amp; SourceItem-&gt;CachedInventoryManager == SameOwnerManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>537</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestTrue(TEXT(&quot;Target item cache follows source&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>538</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TargetItem &amp;&amp; TargetItem-&gt;CachedInventoryManager == PrimaryManager.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>539</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>540</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>541</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		AfterEach([this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>542</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		{</pre></td>
+</tr><tr class="source-neutral">
+  <td>543</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryProbe.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>544</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			SameOwnerProbe.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>545</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ForeignProbe.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>546</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			StaleItem.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>547</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ReplacementItem.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>548</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ConsumableDefinition.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>549</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			EquippableDefinition.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>550</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryManager.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>551</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			SameOwnerManager.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>552</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ForeignManager.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>553</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			EquipManager.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>554</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			PrimaryOwner.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>555</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			ForeignOwner.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>556</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			if (TestWorld.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>557</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			{</pre></td>
+</tr><tr class="source-neutral">
+  <td>558</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>				TestWorld-&gt;DestroyWorld(false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>559</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			}</pre></td>
+</tr><tr class="source-neutral">
+  <td>560</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>			TestWorld.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>561</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>		});</pre></td>
+</tr><tr class="source-neutral">
+  <td>562</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>	});</pre></td>
+</tr><tr class="source-neutral">
+  <td>563</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>564</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>565</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif // WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventorySlotBased\Private\Test\HorizonInventoryServerRpc.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventorySlotBased\Private\Test\HorizonInventoryServerRpc.spec.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\InventorySystem\HorizonInventorySlotBased\Private\Test\HorizonInventoryServerRpc.spec.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

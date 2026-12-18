@@ -1,0 +1,2895 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HorizonRPGContentShutdown.FInspection Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>HorizonRPGContentShutdown.FInspection</h1>
+        <p>Plugins/HorizonRPG/Source/RPGFramework/HorizonRPG/Private/Type/HorizonRPGContentDeactivation.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 9317.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonrpg-source-rpgframework-74c50273607c.html">Plugins/HorizonRPG/Source/RPGFramework</a><span class="sep">/</span><span>HorizonRPGContentShutdown.FInspection</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonRPG/Source/RPGFramework</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">9317.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Type/HorizonRPGContentDeactivation.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;AssetRegistry/AssetRegistryModule.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;AssetRegistry/IAssetRegistry.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;AttributeSet.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInventoryBaseManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonAbilitySystemComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonAbility.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonEquipItemManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItemLibrary.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItemUseAction.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Type/HorizonGameItemInventoryDefinition.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Engine/World.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameFramework/Actor.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameplayAbilitySpec.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameplayEffect.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameplayEffectExtension.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;GameplayTagContainer.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;StructUtils/InstancedStruct.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/UObjectIterator.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/FieldPathProperty.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/UnrealType.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>namespace HorizonRPGContentShutdown</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool IsGameplayObject(const UObject* Object)</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsValid(Object) || Object-&gt;IsTemplate()) return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const UWorld* World = Object-&gt;GetWorld();</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return World &amp;&amp; World-&gt;IsGameWorld() &amp;&amp; !World-&gt;bIsTearingDown;</pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>class FInspection</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>public:</pre></td>
+</tr><tr class="source-covered">
+  <td>39</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    explicit FInspection(FName Root)</pre></td>
+</tr><tr class="source-covered">
+  <td>40</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Result.ProviderRoot = Root; Result.bTraversalComplete = true; Result.bCoverageComplete = true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonRPGContentDeactivationResult Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>42</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const UObject* Owner = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FGuid ItemId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FString PropertyPath;</pre></td>
+</tr><tr class="source-covered">
+  <td>45</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const UObject* ReferencedObject = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FString DefinitionId, SourceTablePath;</pre></td>
+</tr><tr class="source-covered">
+  <td>47</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    uint64 ProviderRegistrationId = 0, ProviderEpoch = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>48</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    EHorizonRPGContentDependencyKind Kind = EHorizonRPGContentDependencyKind::UnknownCoverage;</pre></td>
+</tr><tr class="source-covered">
+  <td>49</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    int32 Nodes = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;FName&gt; Packages;</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;const UObject*&gt; Objects;</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Only stable UObject values actually scanned in this synchronous inspection are memoized.</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Definition views own short-lived row copies and must never use address memoization.</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;const UObject*&gt; ScannedObjectValues;</pre></td>
+</tr><tr class="source-covered">
+  <td>55</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bExhausted = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool Block(const FString&amp; Path, const FString&amp; Reason,</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        EHorizonRPGContentDependencyKind InKind = EHorizonRPGContentDependencyKind::UnknownCoverage)</pre></td>
+</tr><tr class="source-covered">
+  <td>59</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>60</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ++Result.TotalBlockerCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>61</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (InKind == EHorizonRPGContentDependencyKind::UnknownCoverage) Result.bCoverageComplete = false;</pre></td>
+</tr><tr class="source-covered">
+  <td>62</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Result.Blockers.Num() &gt;= 64) { Result.bBlockersTruncated = true; return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>63</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonRPGContentDependency Entry;</pre></td>
+</tr><tr class="source-covered">
+  <td>64</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.Kind = InKind; Entry.ItemInstanceId = ItemId;</pre></td>
+</tr><tr class="source-covered">
+  <td>65</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.ObjectPath = GetPathNameSafe(Owner);</pre></td>
+</tr><tr class="source-covered">
+  <td>66</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.WorldPath = Owner ? GetPathNameSafe(Owner-&gt;GetWorld()) : FString();</pre></td>
+</tr><tr class="source-covered">
+  <td>67</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.DependencyPath = Path; Entry.Reason = Reason;</pre></td>
+</tr><tr class="source-covered">
+  <td>68</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.PropertyPath = PropertyPath; Entry.ReferencedObjectPath = GetPathNameSafe(ReferencedObject);</pre></td>
+</tr><tr class="source-covered">
+  <td>69</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.DefinitionId = DefinitionId; Entry.SourceTablePath = SourceTablePath;</pre></td>
+</tr><tr class="source-covered">
+  <td>70</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Entry.ProviderRegistrationId = ProviderRegistrationId; Entry.ProviderEpoch = ProviderEpoch;</pre></td>
+</tr><tr class="source-covered">
+  <td>71</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Blockers.Add(MoveTemp(Entry));</pre></td>
+</tr><tr class="source-covered">
+  <td>72</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>73</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool Step(int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>75</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>76</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (bExhausted) return false;</pre></td>
+</tr><tr class="source-covered">
+  <td>77</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.InspectedNodeCount = ++Nodes;</pre></td>
+</tr><tr class="source-covered">
+  <td>78</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.MaxInspectedDepth = FMath::Max(Result.MaxInspectedDepth, Depth);</pre></td>
+</tr><tr class="source-covered">
+  <td>79</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Nodes &lt;= 16384 &amp;&amp; Depth &lt;= 48) return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>80</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        bExhausted = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.bTraversalComplete = false; Result.bTraversalBudgetExhausted = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>82</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Block(TEXT(&quot;DependencyClosure&quot;), TEXT(&quot;Dependency node/depth budget exhausted&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>83</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return false;</pre></td>
+</tr><tr class="source-covered">
+  <td>84</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Package(FName Name, int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>86</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>87</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FString Path = Name.ToString();</pre></td>
+</tr><tr class="source-covered">
+  <td>88</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Path.StartsWith(Result.ProviderRoot.ToString(), ESearchCase::IgnoreCase))</pre></td>
+</tr><tr class="source-covered">
+  <td>89</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Block(Path, TEXT(&quot;Live gameplay value references the provider&quot;), Kind); return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Name.IsNone() || Path.StartsWith(TEXT(&quot;/Script/&quot;)) || Path == TEXT(&quot;/Engine/Transient&quot;)</pre></td>
+</tr><tr class="source-covered">
+  <td>91</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            || Packages.Contains(Name) || !Step(Depth)) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>92</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Packages.Add(Name);</pre></td>
+</tr><tr class="source-covered">
+  <td>93</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto* Module = FModuleManager::GetModulePtr&lt;FAssetRegistryModule&gt;(TEXT(&quot;AssetRegistry&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>94</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Module) { Block(Path, TEXT(&quot;AssetRegistry metadata is unavailable&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>95</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;FName&gt; Dependencies;</pre></td>
+</tr><tr class="source-covered">
+  <td>96</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Module-&gt;Get().GetDependencies(Name, Dependencies))</pre></td>
+</tr><tr class="source-covered">
+  <td>97</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Block(Path, TEXT(&quot;Serialized package dependency closure is unknown&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>98</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (FName Dependency : Dependencies) Package(Dependency, Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>99</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Path(const FSoftObjectPath&amp; Value, int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>101</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>102</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Value.IsNull()) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>103</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Package(FName(Value.GetLongPackageName()), Depth);</pre></td>
+</tr><tr class="source-covered">
+  <td>104</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Class = Cast&lt;UClass&gt;(Value.ResolveObject())) Object(Class, Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>105</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Object(const UObject* Value, int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>107</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>108</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Value || Objects.Contains(Value) || !Step(Depth)) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>109</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;const UObject*&gt; Referenced(ReferencedObject, Value);</pre></td>
+</tr><tr class="source-covered">
+  <td>110</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Value)) { Block(TEXT(&quot;Object&quot;), TEXT(&quot;Invalid live reference&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>111</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Objects.Add(Value);</pre></td>
+</tr><tr class="source-covered">
+  <td>112</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Package(Value-&gt;GetOutermost()-&gt;GetFName(), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>113</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Package(Value-&gt;GetClass()-&gt;GetOutermost()-&gt;GetFName(), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>114</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Class = Cast&lt;UClass&gt;(Value))</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>116</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Class-&gt;IsChildOf(UHorizonGameItemUseAction::StaticClass()))</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const UClass* NativeAction = Class;</pre></td>
+</tr><tr class="source-covered">
+  <td>119</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                int32 NativeDepth = Depth + 1;</pre></td>
+</tr><tr class="source-covered">
+  <td>120</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                while (NativeAction &amp;&amp; !NativeAction-&gt;HasAnyClassFlags(CLASS_Native))</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { if (!Step(NativeDepth++)) return; NativeAction = NativeAction-&gt;GetSuperClass(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!NativeAction)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>123</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { Block(Class-&gt;GetPathName(), TEXT(&quot;Action native implementation owner is unknown&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>124</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (NativeAction != UHorizonGameItemUseAction_ApplyGAS::StaticClass())</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>126</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const auto* Action = Cast&lt;UHorizonGameItemUseAction&gt;(Class-&gt;GetDefaultObject(false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    TArray&lt;FSoftObjectPath&gt; Dependencies;</pre></td>
+</tr><tr class="source-covered">
+  <td>128</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (!Action || !Action-&gt;CollectContentDependencyPaths(Dependencies) || Dependencies.Num() &gt; 64)</pre></td>
+</tr><tr class="source-covered">
+  <td>129</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    { Block(Class-&gt;GetPathName(), TEXT(&quot;Native custom action has opaque or unbounded executable dependencies&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>130</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    for (const auto&amp; Dependency : Dependencies)</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    {</pre></td>
+</tr><tr class="source-covered">
+  <td>132</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        if (Dependency.IsNull() || !Dependency.IsValid())</pre></td>
+</tr><tr class="source-uncovered">
+  <td>133</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                            Block(Class-&gt;GetPathName(), TEXT(&quot;Native action dependency declaration contains an invalid path&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>134</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        else Path(Dependency, Depth + 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    }</pre></td>
+</tr><tr class="source-covered">
+  <td>136</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>137</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>138</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (const UObject* Defaults = Class-&gt;GetDefaultObject(false))</pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>140</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!ScannedObjectValues.Contains(Defaults))</pre></td>
+</tr><tr class="source-covered">
+  <td>141</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { Struct(Class, Defaults, Depth + 1); if (!bExhausted) ScannedObjectValues.Add(Defaults); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else ++Result.ReusedObjectValueCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>144</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            else Block(Class-&gt;GetPathName(), TEXT(&quot;Class defaults are not loaded for dependency inspection&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        // Actor/component owner graphs are inspected through their authoritative owners below.</pre></td>
+</tr><tr class="source-covered">
+  <td>148</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Value-&gt;IsA&lt;AActor&gt;() || Value-&gt;IsA&lt;UActorComponent&gt;() || Value-&gt;IsA&lt;UWorld&gt;()) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>149</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!ScannedObjectValues.Contains(Value))</pre></td>
+</tr><tr class="source-covered">
+  <td>150</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Struct(Value-&gt;GetClass(), Value, Depth + 1); if (!bExhausted) ScannedObjectValues.Add(Value); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else ++Result.ReusedObjectValueCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>152</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Struct(const UStruct* Type, const void* Memory, int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>154</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>155</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Type || !Memory || !Step(Depth)) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>156</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Package(Type-&gt;GetOutermost()-&gt;GetFName(), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>157</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FProperty* HandledAttributeField = nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>158</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Script = Cast&lt;UScriptStruct&gt;(Type))</pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>160</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script == FGameplayAttribute::StaticStruct())</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>162</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const auto* Field = FindFProperty&lt;FFieldPathProperty&gt;(Script, TEXT(&quot;Attribute&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>163</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const auto* CachedOwner = FindFProperty&lt;FObjectPropertyBase&gt;(Script, TEXT(&quot;AttributeOwner&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>164</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!Field || !CachedOwner)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>165</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { Block(Script-&gt;GetPathName(), TEXT(&quot;GameplayAttribute field schema is unsupported&quot;)); return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                HandledAttributeField = Field;</pre></td>
+</tr><tr class="source-neutral">
+  <td>167</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const auto&amp; Attribute = *static_cast&lt;const FGameplayAttribute*&gt;(Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>168</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const auto&amp; FieldPath = Field-&gt;GetPropertyValue_InContainer(Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>169</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const UObject* AttributeOwner = CachedOwner-&gt;GetObjectPropertyValue_InContainer(Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>170</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                TGuardValue&lt;FString&gt; AttributePath(PropertyPath, PropertyPath + TEXT(&quot;.Attribute&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>171</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (FieldPath.IsStale())</pre></td>
+</tr><tr class="source-uncovered">
+  <td>172</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Block(Field-&gt;GetPathName(), TEXT(&quot;GameplayAttribute field is stale&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>173</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else if (FieldPath.IsPathToFieldEmpty())</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>175</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (AttributeOwner || !Attribute.AttributeName.IsEmpty())</pre></td>
+</tr><tr class="source-covered">
+  <td>176</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        Block(Field-&gt;GetPathName(), TEXT(&quot;Empty GameplayAttribute field has nonempty cached identity&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>177</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    // Engine field-path resolution only finds already-loaded owners; never load content here.</pre></td>
+</tr><tr class="source-covered">
+  <td>181</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const auto* Target = CastField&lt;FProperty&gt;(FieldPath.GetTyped(FProperty::StaticClass()));</pre></td>
+</tr><tr class="source-covered">
+  <td>182</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const auto* TargetOwner = Target ? Cast&lt;UClass&gt;(Target-&gt;GetOwnerStruct()) : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (!Target || !TargetOwner || !FGameplayAttribute::IsSupportedProperty(Target)</pre></td>
+</tr><tr class="source-covered">
+  <td>184</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        || (!TargetOwner-&gt;IsChildOf(UAttributeSet::StaticClass())</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                            &amp;&amp; !TargetOwner-&gt;IsChildOf(UAbilitySystemComponent::StaticClass())))</pre></td>
+</tr><tr class="source-covered">
+  <td>186</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        Block(Field-&gt;GetPathName(), TEXT(&quot;GameplayAttribute field is unresolved or has unsupported ownership/type&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>187</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    else if (AttributeOwner != TargetOwner || Attribute.AttributeName != Target-&gt;GetName())</pre></td>
+</tr><tr class="source-covered">
+  <td>188</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        Block(Target-&gt;GetPathName(), TEXT(&quot;GameplayAttribute cached identity disagrees with its field&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>189</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    else Object(TargetOwner, Depth + 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-covered">
+  <td>191</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>192</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script == FInstancedStruct::StaticStruct())</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const auto&amp; Value = *static_cast&lt;const FInstancedStruct*&gt;(Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>195</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Value.IsValid()) Struct(Value.GetScriptStruct(), Value.GetMemory(), Depth + 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>198</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script == TBaseStructure&lt;FSoftObjectPath&gt;::Get())</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { Path(*static_cast&lt;const FSoftObjectPath*&gt;(Memory), Depth + 1); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>200</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script == TBaseStructure&lt;FSoftClassPath&gt;::Get())</pre></td>
+</tr><tr class="source-covered">
+  <td>201</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { Path(*static_cast&lt;const FSoftClassPath*&gt;(Memory), Depth + 1); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>202</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script-&gt;StructFlags &amp; STRUCT_AddStructReferencedObjects)</pre></td>
+</tr><tr class="source-covered">
+  <td>203</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { Block(Script-&gt;GetPathName(), TEXT(&quot;Native struct has opaque referenced-object storage&quot;)); return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Script == FGameplayTag::StaticStruct() || Script == FGameplayTagContainer::StaticStruct()</pre></td>
+</tr><tr class="source-covered">
+  <td>205</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                || Script == FGameplayTagQuery::StaticStruct())</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                // Reviewed UE5.8 shapes contain only names, primitive tokens and strings.</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                // Validate exact reflected fields so an unexpected reference-bearing extension fails closed.</pre></td>
+</tr><tr class="source-covered">
+  <td>209</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                int32 Fields = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>210</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                bool bKnown = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>211</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const UScriptStruct* TagType = FGameplayTag::StaticStruct();</pre></td>
+</tr><tr class="source-covered">
+  <td>212</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                int32 TagFields = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>213</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                bool bTagSchema = !(TagType-&gt;StructFlags &amp; STRUCT_AddStructReferencedObjects);</pre></td>
+</tr><tr class="source-covered">
+  <td>214</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                for (TFieldIterator&lt;FProperty&gt; It(TagType); It; ++It)</pre></td>
+</tr><tr class="source-covered">
+  <td>215</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { ++TagFields; bTagSchema &amp;= It-&gt;GetFName() == TEXT(&quot;TagName&quot;)</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    &amp;&amp; It-&gt;ArrayDim == 1 &amp;&amp; !!CastField&lt;FNameProperty&gt;(*It); }</pre></td>
+</tr><tr class="source-covered">
+  <td>217</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                bTagSchema &amp;= TagFields == 1;</pre></td>
+</tr><tr class="source-covered">
+  <td>218</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                for (TFieldIterator&lt;FProperty&gt; It(Script); It; ++It)</pre></td>
+</tr><tr class="source-neutral">
+  <td>219</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>220</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    ++Fields;</pre></td>
+</tr><tr class="source-covered">
+  <td>221</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const FName Name = It-&gt;GetFName();</pre></td>
+</tr><tr class="source-covered">
+  <td>222</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const auto* Array = CastField&lt;FArrayProperty&gt;(*It);</pre></td>
+</tr><tr class="source-covered">
+  <td>223</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const auto* Element = Array ? CastField&lt;FStructProperty&gt;(Array-&gt;Inner) : nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>224</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    const bool bTags = Element &amp;&amp; Element-&gt;Struct == TagType &amp;&amp; bTagSchema;</pre></td>
+</tr><tr class="source-covered">
+  <td>225</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (Script == FGameplayTag::StaticStruct())</pre></td>
+</tr><tr class="source-covered">
+  <td>226</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        bKnown &amp;= Name == TEXT(&quot;TagName&quot;) &amp;&amp; !!CastField&lt;FNameProperty&gt;(*It);</pre></td>
+</tr><tr class="source-covered">
+  <td>227</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    else if (Script == FGameplayTagContainer::StaticStruct())</pre></td>
+</tr><tr class="source-covered">
+  <td>228</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        bKnown &amp;= (Name == TEXT(&quot;GameplayTags&quot;) || Name == TEXT(&quot;ParentTags&quot;)) &amp;&amp; bTags;</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    else</pre></td>
+</tr><tr class="source-covered">
+  <td>230</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        bKnown &amp;= (Name == TEXT(&quot;TokenStreamVersion&quot;) &amp;&amp; !!CastField&lt;FIntProperty&gt;(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                            || (Name == TEXT(&quot;TagDictionary&quot;) &amp;&amp; bTags)</pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                            || (Name == TEXT(&quot;QueryTokenStream&quot;) &amp;&amp; Array &amp;&amp; !!CastField&lt;FByteProperty&gt;(Array-&gt;Inner))</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                            || ((Name == TEXT(&quot;UserDescription&quot;) || Name == TEXT(&quot;AutoDescription&quot;)) &amp;&amp; !!CastField&lt;FStrProperty&gt;(*It));</pre></td>
+</tr><tr class="source-covered">
+  <td>234</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    bKnown &amp;= It-&gt;ArrayDim == 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-covered">
+  <td>236</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const int32 Expected = Script == FGameplayTag::StaticStruct() ? 1</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    : Script == FGameplayTagContainer::StaticStruct() ? 2 : 5;</pre></td>
+</tr><tr class="source-covered">
+  <td>238</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!bKnown || Fields != Expected)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>239</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Block(Script-&gt;GetPathName(), TEXT(&quot;GameplayTag primitive value schema is unsupported&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>240</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else ++Result.ReviewedPrimitiveValueCount;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>241</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>244</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (TFieldIterator&lt;FProperty&gt; It(Type); It &amp;&amp; !bExhausted; ++It)</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            // Only the exact field above was inspected; owner/name and every other field still traverse.</pre></td>
+</tr><tr class="source-covered">
+  <td>247</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (*It == HandledAttributeField) continue;</pre></td>
+</tr><tr class="source-covered">
+  <td>248</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 Index = 0; Index &lt; It-&gt;ArrayDim; ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>250</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                TGuardValue&lt;FString&gt; FieldPath(PropertyPath, PropertyPath + TEXT(&quot;.&quot;) + It-&gt;GetName()</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    + (It-&gt;ArrayDim &gt; 1 ? FString::Printf(TEXT(&quot;[%d]&quot;), Index) : FString()));</pre></td>
+</tr><tr class="source-covered">
+  <td>252</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Property(*It, It-&gt;ContainerPtrToValuePtr&lt;void&gt;(Memory, Index), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>253</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>255</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Property(const FProperty* Type, const void* Memory, int32 Depth)</pre></td>
+</tr><tr class="source-covered">
+  <td>257</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>258</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Step(Depth)) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>259</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Soft = CastField&lt;FSoftObjectProperty&gt;(Type))</pre></td>
+</tr><tr class="source-covered">
+  <td>260</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Path(Soft-&gt;GetPropertyValue(Memory).ToSoftObjectPath(), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>261</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Ref = CastField&lt;FObjectPropertyBase&gt;(Type)) Object(Ref-&gt;GetObjectPropertyValue(Memory), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>262</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Interface = CastField&lt;FInterfaceProperty&gt;(Type)) Object(Interface-&gt;GetPropertyValue(Memory).GetObject(), Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>263</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Value = CastField&lt;FStructProperty&gt;(Type)) Struct(Value-&gt;Struct, Memory, Depth + 1);</pre></td>
+</tr><tr class="source-covered">
+  <td>264</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Array = CastField&lt;FArrayProperty&gt;(Type))</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>266</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FScriptArrayHelper Values(Array, Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>267</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 I = 0; I &lt; Values.Num() &amp;&amp; !bExhausted; ++I)</pre></td>
+</tr><tr class="source-covered">
+  <td>268</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { TGuardValue&lt;FString&gt; Element(PropertyPath, PropertyPath + FString::Printf(TEXT(&quot;[%d]&quot;), I));</pre></td>
+</tr><tr class="source-covered">
+  <td>269</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>              Property(Array-&gt;Inner, Values.GetRawPtr(I), Depth + 1); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>271</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Set = CastField&lt;FSetProperty&gt;(Type))</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>273</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FScriptSetHelper Values(Set, Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>274</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 I = 0; I &lt; Values.GetMaxIndex() &amp;&amp; !bExhausted; ++I)</pre></td>
+</tr><tr class="source-covered">
+  <td>275</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Values.IsValidIndex(I))</pre></td>
+</tr><tr class="source-covered">
+  <td>276</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { TGuardValue&lt;FString&gt; Element(PropertyPath, PropertyPath + FString::Printf(TEXT(&quot;[%d]&quot;), I));</pre></td>
+</tr><tr class="source-covered">
+  <td>277</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                  Property(Set-&gt;ElementProp, Values.GetElementPtr(I), Depth + 1); }</pre></td>
+</tr><tr class="source-covered">
+  <td>278</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>279</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Map = CastField&lt;FMapProperty&gt;(Type))</pre></td>
+</tr><tr class="source-neutral">
+  <td>280</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>281</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FScriptMapHelper Values(Map, Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>282</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 I = 0; I &lt; Values.GetMaxIndex() &amp;&amp; !bExhausted; ++I) if (Values.IsValidIndex(I))</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>284</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const FString EntryPath = PropertyPath + FString::Printf(TEXT(&quot;[%d]&quot;), I);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>285</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { TGuardValue&lt;FString&gt; Key(PropertyPath, EntryPath + TEXT(&quot;.Key&quot;)); Property(Map-&gt;KeyProp, Values.GetKeyPtr(I), Depth + 1); }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>286</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { TGuardValue&lt;FString&gt; MapValuePath(PropertyPath, EntryPath + TEXT(&quot;.Value&quot;)); Property(Map-&gt;ValueProp, Values.GetValuePtr(I), Depth + 1); }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>287</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>288</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>289</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Delegate = CastField&lt;FDelegateProperty&gt;(Type))</pre></td>
+</tr><tr class="source-covered">
+  <td>290</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { if (Delegate-&gt;GetPropertyValue(Memory).IsBound()) Block(Type-&gt;GetPathName(), TEXT(&quot;Bound delegate has opaque executable dependencies&quot;)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>291</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (const auto* Multicast = CastField&lt;FMulticastDelegateProperty&gt;(Type))</pre></td>
+</tr><tr class="source-covered">
+  <td>292</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { const auto* Bindings = Multicast-&gt;GetMulticastDelegate(Memory);</pre></td>
+</tr><tr class="source-covered">
+  <td>293</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>          if (Bindings &amp;&amp; Bindings-&gt;IsBound()) Block(Type-&gt;GetPathName(), TEXT(&quot;Bound multicast delegate has opaque executable dependencies&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (!CastField&lt;FNumericProperty&gt;(Type) &amp;&amp; !CastField&lt;FBoolProperty&gt;(Type)</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            &amp;&amp; !CastField&lt;FEnumProperty&gt;(Type) &amp;&amp; !CastField&lt;FNameProperty&gt;(Type)</pre></td>
+</tr><tr class="source-covered">
+  <td>296</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            &amp;&amp; !CastField&lt;FStrProperty&gt;(Type) &amp;&amp; !CastField&lt;FTextProperty&gt;(Type))</pre></td>
+</tr><tr class="source-covered">
+  <td>297</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Block(Type-&gt;GetPathName(), TEXT(&quot;Unsupported reflected dependency property&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>298</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Item(const UHorizonGameItemInstance&amp; Value, bool bProspectiveLive = false)</pre></td>
+</tr><tr class="source-covered">
+  <td>300</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Value.GetInstanceId().IsValid() &amp;&amp; !Value.GetGameItemData().ItemDefinition.RegistryId.IsValid()</pre></td>
+</tr><tr class="source-covered">
+  <td>302</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            &amp;&amp; Value.GetIntrinsicFragments().IsEmpty() &amp;&amp; !Value.GetContentReservationOperationId().IsValid()) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>303</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;const UObject*&gt; ItemOwner(Owner, &amp;Value);</pre></td>
+</tr><tr class="source-covered">
+  <td>304</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;FGuid&gt; Identity(ItemId, Value.GetInstanceId());</pre></td>
+</tr><tr class="source-covered">
+  <td>305</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;EHorizonRPGContentDependencyKind&gt; ItemKind(Kind, EHorizonRPGContentDependencyKind::InventoryItem);</pre></td>
+</tr><tr class="source-covered">
+  <td>306</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;FString&gt; ItemPath(PropertyPath, TEXT(&quot;Item&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>307</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Value.GetContentReservationOperationId().IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>309</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Block(Value.GetPathName(), TEXT(&quot;Item has a live reservation&quot;), EHorizonRPGContentDependencyKind::Reservation))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>310</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Result.Blockers.Last().OperationId = Value.GetContentReservationOperationId();</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>312</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!bProspectiveLive &amp;&amp; Value.GetGameItemAmount() &lt;= 0 &amp;&amp; !Value.GetContentReservationOperationId().IsValid()) return;</pre></td>
+</tr><tr class="source-covered">
+  <td>313</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto View = FHorizonGameItemInventoryDefinitionResolver::GetDefinitionView(Value.GetGameItemData().ItemDefinition);</pre></td>
+</tr><tr class="source-covered">
+  <td>314</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!View.Row || !FHorizonGameItemInventoryDefinitionResolver::IsCurrent(View))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>315</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Block(Value.GetPathName(), TEXT(&quot;Live item definition cannot be verified&quot;)); return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>316</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;FString&gt; Definition(DefinitionId, View.Provenance.RegistryId.ToString());</pre></td>
+</tr><tr class="source-covered">
+  <td>317</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;FString&gt; Table(SourceTablePath, View.Provenance.TablePath);</pre></td>
+</tr><tr class="source-covered">
+  <td>318</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;uint64&gt; Registration(ProviderRegistrationId, View.Provenance.ProviderRegistrationId);</pre></td>
+</tr><tr class="source-covered">
+  <td>319</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TGuardValue&lt;uint64&gt; Epoch(ProviderEpoch, View.Provenance.ProviderEpoch);</pre></td>
+</tr><tr class="source-covered">
+  <td>320</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Path(FSoftObjectPath(View.Provenance.TablePath), 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>321</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { TGuardValue&lt;FString&gt; Row(PropertyPath, TEXT(&quot;Item.Definition&quot;)); Struct(View.GetRowStruct(), View.Row, 0); }</pre></td>
+</tr><tr class="source-covered">
+  <td>322</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Index = 0; Index &lt; Value.GetIntrinsicFragments().Num(); ++Index)</pre></td>
+</tr><tr class="source-covered">
+  <td>323</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { TGuardValue&lt;FString&gt; Fragment(PropertyPath, FString::Printf(TEXT(&quot;Item.IntrinsicFragments[%d]&quot;), Index));</pre></td>
+</tr><tr class="source-covered">
+  <td>324</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>          Struct(FInstancedStruct::StaticStruct(), &amp;Value.GetIntrinsicFragments()[Index], 0); }</pre></td>
+</tr><tr class="source-covered">
+  <td>325</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Package(Value.GetClass()-&gt;GetOutermost()-&gt;GetFName(), 0);</pre></td>
+</tr><tr class="source-covered">
+  <td>326</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>327</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void Outputs(const FHorizonGameItemActiveEffectHandle&amp; Value)</pre></td>
+</tr><tr class="source-neutral">
+  <td>328</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Struct(FHorizonGameItemActiveEffectHandle::StaticStruct(), &amp;Value, 0); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>329</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>331</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>332</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool FHorizonRPGContentDeactivation::CanAdmitNewWork(FName ProviderRoot, const UObject&amp; Owner,</pre></td>
+</tr><tr class="source-neutral">
+  <td>333</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonGameItemDefinition* Definition, const UClass* CreatedClass, const FInstancedStruct* ProposedFragment)</pre></td>
+</tr><tr class="source-neutral">
+  <td>334</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return InspectNewWork(ProviderRoot, Owner, Definition, CreatedClass, ProposedFragment).Outcome</pre></td>
+</tr><tr class="source-neutral">
+  <td>336</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        == EHorizonRPGContentDeactivationOutcome::Ready;</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>339</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonRPGContentDeactivationResult FHorizonRPGContentDeactivation::InspectNewWork(FName ProviderRoot, const UObject&amp; Owner,</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonGameItemDefinition* Definition, const UClass* CreatedClass, const FInstancedStruct* ProposedFragment)</pre></td>
+</tr><tr class="source-neutral">
+  <td>341</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    using namespace HorizonRPGContentShutdown;</pre></td>
+</tr><tr class="source-neutral">
+  <td>343</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInspection Scan(ProviderRoot);</pre></td>
+</tr><tr class="source-neutral">
+  <td>344</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsInGameThread()) { Scan.Result.bTraversalComplete = false; Scan.Block(TEXT(&quot;Request&quot;), TEXT(&quot;Game thread required&quot;)); return Scan.Result; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>345</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Scan.Owner = &amp;Owner;</pre></td>
+</tr><tr class="source-neutral">
+  <td>346</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bInspectedOwnerItem = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (const auto* Instance = Cast&lt;UHorizonGameItemInstance&gt;(&amp;Owner);</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Instance &amp;&amp; (Instance-&gt;GetGameItemData().ItemDefinition.RegistryId.IsValid()</pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            || Instance-&gt;GetInstanceId().IsValid() || !Instance-&gt;GetIntrinsicFragments().IsEmpty()))</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Scan.Item(*Instance, true); bInspectedOwnerItem = true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (Definition &amp;&amp; Definition-&gt;RegistryId.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>353</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto View = FHorizonGameItemInventoryDefinitionResolver::GetDefinitionView(*Definition);</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!View.Row || !FHorizonGameItemInventoryDefinitionResolver::IsCurrent(View))</pre></td>
+</tr><tr class="source-neutral">
+  <td>355</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(Definition-&gt;RegistryId.ToString(), TEXT(&quot;Proposed definition is unavailable or unverified&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else</pre></td>
+</tr><tr class="source-neutral">
+  <td>357</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Scan.Path(FSoftObjectPath(View.Provenance.TablePath), 0); Scan.Struct(View.GetRowStruct(), View.Row, 0); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    else if (const auto* Item = Cast&lt;UHorizonGameItemInstance&gt;(&amp;Owner))</pre></td>
+</tr><tr class="source-neutral">
+  <td>360</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { if (!bInspectedOwnerItem) Scan.Item(*Item, true); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    else if (const auto* Inventory = Cast&lt;UHorizonInventoryBaseManagerComponent&gt;(&amp;Owner))</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Inventory-&gt;IsInventoryStorageProjectionReady()) Scan.Block(Inventory-&gt;GetPathName(), TEXT(&quot;Inventory projection is incomplete&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>364</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;UHorizonInventoryItemInstance*&gt; Items; Inventory-&gt;GetInventoryStorageMembers(Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto* Member : Items)</pre></td>
+</tr><tr class="source-neutral">
+  <td>366</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (IsValid(Member)) Scan.Item(*Member); else Scan.Block(Inventory-&gt;GetPathName(), TEXT(&quot;Invalid inventory member&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    else Scan.Block(Owner.GetPathName(), TEXT(&quot;Proposed work inputs have unknown coverage&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Scan.Package(Owner.GetClass()-&gt;GetOutermost()-&gt;GetFName(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (CreatedClass) Scan.Object(CreatedClass, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (ProposedFragment) Scan.Struct(FInstancedStruct::StaticStruct(), ProposedFragment, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>372</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Scan.Result.Outcome = Scan.Result.Blockers.IsEmpty() ? EHorizonRPGContentDeactivationOutcome::Ready</pre></td>
+</tr><tr class="source-neutral">
+  <td>373</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        : EHorizonRPGContentDeactivationOutcome::Blocked;</pre></td>
+</tr><tr class="source-neutral">
+  <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Scan.Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonRPGContentDeactivationResult FHorizonRPGContentDeactivation::Inspect(FName ProviderRoot)</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    using namespace HorizonRPGContentShutdown;</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInspection Scan(ProviderRoot);</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsInGameThread() || !ProviderRoot.ToString().StartsWith(TEXT(&quot;/&quot;)) || !ProviderRoot.ToString().EndsWith(TEXT(&quot;/&quot;)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>382</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Scan.Result.bTraversalComplete = false; Scan.Block(TEXT(&quot;Request&quot;), TEXT(&quot;A valid mount root and the game thread are required&quot;)); return Scan.Result; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Must precede resolver/provenance calls: they may refresh native registry caches.</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Work : FHorizonGameItemInventoryDefinitionResolver::GetContentWorkSnapshot())</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = Work.Owner.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>387</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Work.bNativeAcquire)</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>389</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            // Engine runtime-source refresh invalidates the entire registry cache. A base-row</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            // acquire sharing that registry is also unsafe when the DLC source is withdrawn.</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FInspection Native(ProviderRoot); Native.Owner = Work.Owner.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Native.Kind = EHorizonRPGContentDependencyKind::NativeAcquire;</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (const auto&amp; Table : Work.RegistrySourceTables)</pre></td>
+</tr><tr class="source-neutral">
+  <td>394</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Table.GetLongPackageName() == TEXT(&quot;/Engine/Transient&quot;) || Table.GetLongPackageName().StartsWith(TEXT(&quot;/Temp/&quot;)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>395</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Native.Block(Table.ToString(), TEXT(&quot;In-memory native source has no serialized dependency metadata&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>396</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else Native.Path(Table, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>397</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Work.RegistrySourceTables.IsEmpty()) Native.Block(TEXT(&quot;NativeAcquire&quot;), TEXT(&quot;Scheduling-time registry scope is unknown&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>398</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Result.NativeInspectedNodeCount += Native.Result.InspectedNodeCount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>399</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Result.MaxInspectedDepth = FMath::Max(Scan.Result.MaxInspectedDepth, Native.Result.MaxInspectedDepth);</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Result.bCoverageComplete &amp;= Native.Result.bCoverageComplete;</pre></td>
+</tr><tr class="source-neutral">
+  <td>401</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Result.bTraversalBudgetExhausted |= Native.Result.bTraversalBudgetExhausted;</pre></td>
+</tr><tr class="source-neutral">
+  <td>402</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Native.Result.Blockers.IsEmpty())</pre></td>
+</tr><tr class="source-neutral">
+  <td>403</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>404</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Scan.Block(Native.Result.Blockers[0].DependencyPath,</pre></td>
+</tr><tr class="source-neutral">
+  <td>405</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    FString::Printf(TEXT(&quot;Native ticket %llu for %s references this provider&#x27;s cache/source closure or has unknown coverage; local cancellation is not native completion&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>406</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        static_cast&lt;unsigned long long&gt;(Work.Token), *Work.DefinitionId.ToString()),</pre></td>
+</tr><tr class="source-neutral">
+  <td>407</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    EHorizonRPGContentDependencyKind::NativeAcquire))</pre></td>
+</tr><tr class="source-neutral">
+  <td>408</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { Scan.Result.Blockers.Last().NativeTicket = Work.Token;</pre></td>
+</tr><tr class="source-neutral">
+  <td>409</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                  Scan.Result.Blockers.Last().ProviderRegistrationId = Work.ProviderRegistrationId; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>410</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>411</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>412</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else</pre></td>
+</tr><tr class="source-neutral">
+  <td>413</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>414</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const auto* Item = Cast&lt;UHorizonGameItemInstance&gt;(Work.Owner.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>415</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.ItemId = Item ? Item-&gt;GetInstanceId() : FGuid();</pre></td>
+</tr><tr class="source-neutral">
+  <td>416</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const int32 Before = Scan.Result.Blockers.Num();</pre></td>
+</tr><tr class="source-neutral">
+  <td>417</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(Work.DefinitionId.ToString(), TEXT(&quot;Synchronous gameplay work has not published a stable dependency closure&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>418</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                EHorizonRPGContentDependencyKind::Operation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>419</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Scan.Result.Blockers.Num() &gt; Before)</pre></td>
+</tr><tr class="source-neutral">
+  <td>420</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>421</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                TArray&lt;FHorizonGameItemActiveEffectHandle&gt; ActiveOutputs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>422</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                UHorizonGameItemLibrary::GetContentTransitionSnapshot(ActiveOutputs);</pre></td>
+</tr><tr class="source-neutral">
+  <td>423</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                TSet&lt;FGuid&gt; Operations;</pre></td>
+</tr><tr class="source-neutral">
+  <td>424</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                for (const auto&amp; Output : ActiveOutputs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>425</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (Output.AbilitySourceObject == Work.Owner.Get() &amp;&amp; Output.ExecutionRecord.OperationId.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>426</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        Operations.Add(Output.ExecutionRecord.OperationId);</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Operations.Num() == 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>428</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Scan.Result.Blockers.Last().OperationId = Operations.Array()[0];</pre></td>
+</tr><tr class="source-neutral">
+  <td>429</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else if (Operations.IsEmpty() &amp;&amp; Item)</pre></td>
+</tr><tr class="source-neutral">
+  <td>430</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Scan.Result.Blockers.Last().OperationId = Item-&gt;GetContentReservationOperationId();</pre></td>
+</tr><tr class="source-neutral">
+  <td>431</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>432</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>433</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>434</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!Scan.Result.Blockers.IsEmpty())</pre></td>
+</tr><tr class="source-neutral">
+  <td>435</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Scan.Result.bTraversalComplete = false; Scan.Result.Outcome = EHorizonRPGContentDeactivationOutcome::Busy; return Scan.Result; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>436</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (TObjectIterator&lt;UHorizonGameItemInstance&gt; It; It; ++It)</pre></td>
+</tr><tr class="source-neutral">
+  <td>437</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (IsGameplayObject(*It)) Scan.Item(**It);</pre></td>
+</tr><tr class="source-neutral">
+  <td>438</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Scan.ItemId.Invalidate();</pre></td>
+</tr><tr class="source-neutral">
+  <td>439</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (TObjectIterator&lt;UHorizonInventoryBaseManagerComponent&gt; It; It; ++It) if (IsGameplayObject(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>440</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>441</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = *It;</pre></td>
+</tr><tr class="source-neutral">
+  <td>442</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (It-&gt;HasContentTransitionWork() || !It-&gt;IsInventoryStorageProjectionReady())</pre></td>
+</tr><tr class="source-neutral">
+  <td>443</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(It-&gt;GetPathName(), TEXT(&quot;Inventory has preparing, deferred or recovery work&quot;), EHorizonRPGContentDependencyKind::Operation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>444</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;UHorizonInventoryItemInstance*&gt; Members; It-&gt;GetInventoryStorageMembers(Members);</pre></td>
+</tr><tr class="source-neutral">
+  <td>445</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto* Member : Members) if (!IsValid(Member) || Member-&gt;GetOuter() != *It)</pre></td>
+</tr><tr class="source-neutral">
+  <td>446</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(It-&gt;GetPathName(), TEXT(&quot;Canonical inventory custody is incomplete&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>447</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>448</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (TObjectIterator&lt;UHorizonEquipItemManagerComponent&gt; It; It; ++It) if (IsGameplayObject(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>449</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>450</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = *It; Scan.Kind = EHorizonRPGContentDependencyKind::Equipment;</pre></td>
+</tr><tr class="source-neutral">
+  <td>451</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;FHorizonGameItemActiveEffectHandle&gt; Outputs; TArray&lt;TWeakObjectPtr&lt;UHorizonGameItemInstance&gt;&gt; Items;</pre></td>
+</tr><tr class="source-neutral">
+  <td>452</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (It-&gt;GetContentTransitionSnapshot(Outputs, Items))</pre></td>
+</tr><tr class="source-neutral">
+  <td>453</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(It-&gt;GetPathName(), TEXT(&quot;Equipment has preparing or retained recovery work&quot;), EHorizonRPGContentDependencyKind::Recovery);</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto&amp; Handle : It-&gt;GetEquipItemHandleContainer().GetItemsConst())</pre></td>
+</tr><tr class="source-neutral">
+  <td>455</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Struct(FHorizonEquipItemHandle::StaticStruct(), &amp;Handle, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>456</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto&amp; Output : Outputs) Scan.Outputs(Output);</pre></td>
+</tr><tr class="source-neutral">
+  <td>457</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto&amp; Item : Items) if (Item.IsValid()) Scan.Item(*Item.Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>458</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>459</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (TObjectIterator&lt;AHorizonGameItem&gt; It; It; ++It) if (IsGameplayObject(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>460</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>461</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = *It; Scan.Kind = EHorizonRPGContentDependencyKind::Presentation;</pre></td>
+</tr><tr class="source-neutral">
+  <td>462</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (It-&gt;IsContentPresentationPreparing())</pre></td>
+</tr><tr class="source-neutral">
+  <td>463</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(It-&gt;GetPathName(), TEXT(&quot;Presentation is preparing publication&quot;), EHorizonRPGContentDependencyKind::Operation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>464</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Package(It-&gt;GetClass()-&gt;GetOutermost()-&gt;GetFName(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Item = It-&gt;GetContentReferencedItem()) Scan.Item(*Item);</pre></td>
+</tr><tr class="source-neutral">
+  <td>466</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Outputs(It-&gt;GetContentPresentationOutputs());</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>468</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (TObjectIterator&lt;UAbilitySystemComponent&gt; It; It; ++It) if (IsGameplayObject(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>470</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = *It; Scan.Kind = EHorizonRPGContentDependencyKind::Ability;</pre></td>
+</tr><tr class="source-neutral">
+  <td>471</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto&amp; Spec : It-&gt;GetActivatableAbilities())</pre></td>
+</tr><tr class="source-neutral">
+  <td>472</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { Scan.Object(Spec.Ability, 0); Scan.Object(Spec.SourceObject.Get(), 0); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>473</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Kind = EHorizonRPGContentDependencyKind::Effect;</pre></td>
+</tr><tr class="source-neutral">
+  <td>474</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const auto Handle : It-&gt;GetActiveEffects(FGameplayEffectQuery()))</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (const auto* Effect = It-&gt;GetActiveGameplayEffect(Handle))</pre></td>
+</tr><tr class="source-neutral">
+  <td>476</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { Scan.Object(Effect-&gt;Spec.Def, 0); Scan.Object(Effect-&gt;Spec.GetContext().GetSourceObject(), 0); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>477</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Managed = Cast&lt;UHorizonAbilitySystemComponent&gt;(*It))</pre></td>
+</tr><tr class="source-neutral">
+  <td>478</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>479</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            TArray&lt;FHorizonSharedAbilityGrant&gt; Grants;</pre></td>
+</tr><tr class="source-neutral">
+  <td>480</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Managed-&gt;GetContentTransitionSnapshot(Grants))</pre></td>
+</tr><tr class="source-neutral">
+  <td>481</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Scan.Block(It-&gt;GetPathName(), TEXT(&quot;GAS managed execution/retirement has not settled&quot;), EHorizonRPGContentDependencyKind::Recovery);</pre></td>
+</tr><tr class="source-neutral">
+  <td>482</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (const auto&amp; Grant : Grants)</pre></td>
+</tr><tr class="source-neutral">
+  <td>483</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { Scan.Object(Grant.AbilityClass, 0); for (const auto&amp; Lease : Grant.Leases) Scan.Object(Lease.SourceObject.Get(), 0); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>484</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>485</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>486</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FHorizonGameItemActiveEffectHandle&gt; Outputs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>487</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const bool bActionBusy = UHorizonGameItemLibrary::GetContentTransitionSnapshot(Outputs);</pre></td>
+</tr><tr class="source-neutral">
+  <td>488</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Output : Outputs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>489</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>490</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = Output.AbilitySourceObject.Get(); Scan.ItemId.Invalidate();</pre></td>
+</tr><tr class="source-neutral">
+  <td>491</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (const auto* Item = Cast&lt;UHorizonGameItemInstance&gt;(Scan.Owner)) Scan.ItemId = Item-&gt;GetInstanceId();</pre></td>
+</tr><tr class="source-neutral">
+  <td>492</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Output.ExecutionRecord.bRecoveryRequired &amp;&amp; IsValid(Scan.Owner) &amp;&amp; Output.ExecutionRecord.OperationId.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>493</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>494</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const int32 Before = Scan.Result.Blockers.Num();</pre></td>
+</tr><tr class="source-neutral">
+  <td>495</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Scan.Block(TEXT(&quot;ItemActions&quot;), TEXT(&quot;Source-owned action recovery has not settled&quot;), EHorizonRPGContentDependencyKind::Recovery);</pre></td>
+</tr><tr class="source-neutral">
+  <td>496</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Scan.Result.Blockers.Num() &gt; Before)</pre></td>
+</tr><tr class="source-neutral">
+  <td>497</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>498</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Scan.Result.Blockers.Last().OperationId = Output.ExecutionRecord.OperationId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>499</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>500</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>501</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Outputs(Output);</pre></td>
+</tr><tr class="source-neutral">
+  <td>502</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>503</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bActionBusy)</pre></td>
+</tr><tr class="source-neutral">
+  <td>504</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>505</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Owner = nullptr; Scan.ItemId.Invalidate();</pre></td>
+</tr><tr class="source-neutral">
+  <td>506</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Scan.Block(TEXT(&quot;ItemActions&quot;), TEXT(&quot;Action planning, execution or recovery has not settled&quot;), EHorizonRPGContentDependencyKind::Operation);</pre></td>
+</tr><tr class="source-neutral">
+  <td>507</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>508</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Scan.Result.Outcome = Scan.Result.Blockers.IsEmpty() ? EHorizonRPGContentDeactivationOutcome::Ready</pre></td>
+</tr><tr class="source-neutral">
+  <td>509</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        : EHorizonRPGContentDeactivationOutcome::Blocked;</pre></td>
+</tr><tr class="source-neutral">
+  <td>510</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Scan.Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>511</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\RPGFramework\HorizonRPG\Private\Type\HorizonRPGContentDeactivation.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\RPGFramework\HorizonRPG\Private\Type\HorizonRPGContentDeactivation.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\RPGFramework\HorizonRPG\Private\Type\HorizonRPGContentDeactivation.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonrpg-source-rpgframework-74c50273607c.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "shards": [
+    "main",
+    "definition-validation",
+    "dlc-deactivation",
+    "dlc-availability-equipmentpublication",
+    "dlc-availability-factoryconstruction",
+    "dlc-availability-usebeforeconsumption",
+    "dlc-availability-originaldlc01nativelifecycle",
+    "dlc-snapshot",
+    "editor-only"
+  ],
+  "uniqueCases": 769,
+  "requiredUniqueUnion": 769,
+  "neutralMap": "/Game/_HorizonRPGDemoMinimal/Map/MainMenu"
+}

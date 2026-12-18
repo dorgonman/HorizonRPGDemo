@@ -1,0 +1,2300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>`anonymous-namespace&#x27;.FWeightGraphContext Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>`anonymous-namespace&#x27;.FWeightGraphContext</h1>
+        <p>Plugins/HorizonRPG/Source/InventorySystem/HorizonInventory/Private/HorizonInventoryWeightGraph.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 9787.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Plugins/HorizonRPG/Source/InventorySystem</a><span class="sep">/</span><span>`anonymous-namespace&#x27;.FWeightGraphContext</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonRPG/Source/InventorySystem</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">9787.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>// Created by dorgon.chang, All Rights Reserved.</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryWeightGraph.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryWeight.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>namespace</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FMeasuredWeight</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    EHorizonInventoryWeightQueryStatus Status = EHorizonInventoryWeightQueryStatus::Valid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    int64 Units = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    int32 OffendingItem = INDEX_NONE;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>class FWeightGraphContext</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>public:</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FWeightGraphContext(TConstArrayView&lt;FHorizonInventoryWeightGraphContainer&gt; InContainers,</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TConstArrayView&lt;FHorizonInventoryWeightGraphItem&gt; InItems)</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        : Containers(InContainers), Items(InItems)</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightGraphValidation ValidateStructure(const FHorizonInventoryWeightGraphLimits&amp; Limits)</pre></td>
+</tr><tr class="source-covered">
+  <td>25</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>26</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Limits.MaxNodes &lt;= 0 || Limits.MaxDepth &lt; 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>28</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Fail(EHorizonInventoryWeightGraphFailure::InvalidLimits);</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>30</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (static_cast&lt;int64&gt;(Containers.Num()) + Items.Num() &gt; Limits.MaxNodes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>32</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Fail(EHorizonInventoryWeightGraphFailure::NodeLimitExceeded);</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>35</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        DirectItems.SetNum(Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>36</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OwnedContainers.SetNum(Items.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>37</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ParentContainers.Init(INDEX_NONE, Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>38</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Depths.Init(INDEX_NONE, Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>39</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ContainerIndex = 0; ContainerIndex &lt; Containers.Num(); ++ContainerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>41</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryWeightGraphContainer&amp; Container = Containers[ContainerIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>42</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Container.Reference.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>44</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::InvalidContainer, ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>46</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (ContainerIndices.Contains(Container.Reference))</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>48</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::DuplicateContainer, ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>50</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ContainerIndices.Add(Container.Reference, ContainerIndex);</pre></td>
+</tr><tr class="source-covered">
+  <td>51</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Container.Policy.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>53</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::InvalidPolicy, ContainerIndex,</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    INDEX_NONE, EHorizonInventoryWeightQueryStatus::InvalidPolicy);</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>58</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ItemIndex = 0; ItemIndex &lt; Items.Num(); ++ItemIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>60</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryWeightGraphItem&amp; Item = Items[ItemIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>61</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Item.InstanceId.IsValid() || Item.Amount &lt;= 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>63</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::InvalidItem, INDEX_NONE, ItemIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>65</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (ItemIndices.Contains(Item.InstanceId))</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>67</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::DuplicateItem, INDEX_NONE, ItemIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>69</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ItemIndices.Add(Item.InstanceId, ItemIndex);</pre></td>
+</tr><tr class="source-covered">
+  <td>70</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const int32* ContainerIndex = ContainerIndices.Find(Item.PhysicalContainer);</pre></td>
+</tr><tr class="source-covered">
+  <td>71</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!ContainerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>73</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::MissingPhysicalContainer, INDEX_NONE, ItemIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>75</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Item.bContainerOwner &amp;&amp; Item.Amount != 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>77</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::InvalidContainerOwner, *ContainerIndex, ItemIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>79</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            DirectItems[*ContainerIndex].Add(ItemIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>82</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ContainerIndex = 0; ContainerIndex &lt; Containers.Num(); ++ContainerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>84</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryContainerReference&amp; Reference = Containers[ContainerIndex].Reference;</pre></td>
+</tr><tr class="source-covered">
+  <td>85</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Reference.IsRoot())</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                continue;</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>89</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const int32* OwnerIndex = ItemIndices.Find(Reference.OwnerItemInstanceId);</pre></td>
+</tr><tr class="source-covered">
+  <td>90</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!OwnerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>92</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::MissingContainerOwner, ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>94</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryWeightGraphItem&amp; Owner = Items[*OwnerIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>95</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Owner.bContainerOwner || Owner.Amount != 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>97</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                return Fail(EHorizonInventoryWeightGraphFailure::InvalidContainerOwner, ContainerIndex, *OwnerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>99</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ParentContainers[ContainerIndex] = ContainerIndices.FindChecked(Owner.PhysicalContainer);</pre></td>
+</tr><tr class="source-covered">
+  <td>100</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            OwnedContainers[*OwnerIndex].Add(ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        // Every container has at most one parent. Iterative parent walks bound work and avoid stack recursion.</pre></td>
+</tr><tr class="source-covered">
+  <td>104</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;uint8&gt; VisitStates;</pre></td>
+</tr><tr class="source-covered">
+  <td>105</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        VisitStates.Init(0, Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>106</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 StartIndex = 0; StartIndex &lt; Containers.Num(); ++StartIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>108</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Depths[StartIndex] != INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                continue;</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>112</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            TArray&lt;int32&gt; Path;</pre></td>
+</tr><tr class="source-covered">
+  <td>113</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            int32 Cursor = StartIndex;</pre></td>
+</tr><tr class="source-covered">
+  <td>114</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            while (Cursor != INDEX_NONE &amp;&amp; Depths[Cursor] == INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>116</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (VisitStates[Cursor] == 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>118</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    return Fail(EHorizonInventoryWeightGraphFailure::OwnershipCycle, Cursor, INDEX_NONE,</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        EHorizonInventoryWeightQueryStatus::OwnershipCycle);</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                VisitStates[Cursor] = 1;</pre></td>
+</tr><tr class="source-covered">
+  <td>122</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Path.Add(Cursor);</pre></td>
+</tr><tr class="source-covered">
+  <td>123</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Cursor = ParentContainers[Cursor];</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>125</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            int32 Depth = Cursor == INDEX_NONE ? -1 : Depths[Cursor];</pre></td>
+</tr><tr class="source-covered">
+  <td>126</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 PathIndex = Path.Num() - 1; PathIndex &gt;= 0; --PathIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>128</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const int32 ContainerIndex = Path[PathIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>129</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                ++Depth;</pre></td>
+</tr><tr class="source-covered">
+  <td>130</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Depth &gt; Limits.MaxDepth)</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    FHorizonInventoryWeightGraphValidation Result =</pre></td>
+</tr><tr class="source-covered">
+  <td>133</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        Fail(EHorizonInventoryWeightGraphFailure::DepthLimitExceeded, ContainerIndex);</pre></td>
+</tr><tr class="source-covered">
+  <td>134</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    Result.Depth = Depth;</pre></td>
+</tr><tr class="source-covered">
+  <td>135</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-covered">
+  <td>137</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Depths[ContainerIndex] = Depth;</pre></td>
+</tr><tr class="source-covered">
+  <td>138</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                VisitStates[ContainerIndex] = 2;</pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>140</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>141</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return {};</pre></td>
+</tr><tr class="source-covered">
+  <td>142</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightQueryResult Query(const FHorizonInventoryContainerReference&amp; Reference)</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const int32* ContainerIndex = ContainerIndices.Find(Reference);</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!ContainerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FHorizonInventoryWeightQueryResult Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Status = EHorizonInventoryWeightQueryStatus::InvalidOwnership;</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainerKey = Reference.ContainerKey;</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingItemInstanceId = Reference.OwnerItemInstanceId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>154</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Query(*ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightQueryResult Query(int32 ContainerIndex)</pre></td>
+</tr><tr class="source-covered">
+  <td>159</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>160</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FHorizonInventoryWeightGraphContainer&amp; Container = Containers[ContainerIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>161</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonInventoryWeightQueryResult Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>162</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.MaxWeightUnits = Container.Policy.MaxWeightUnits;</pre></td>
+</tr><tr class="source-covered">
+  <td>163</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.bHasLimit = Container.Policy.bEnabled &amp;&amp; Container.Policy.bHasLimit;</pre></td>
+</tr><tr class="source-covered">
+  <td>164</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Container.Policy.bEnabled)</pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Status = EHorizonInventoryWeightQueryStatus::Disabled;</pre></td>
+</tr><tr class="source-covered">
+  <td>167</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>168</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>170</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        BuildPhysicalWeights();</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FMeasuredWeight Total;</pre></td>
+</tr><tr class="source-covered">
+  <td>172</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ItemIndex : DirectItems[ContainerIndex])</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>174</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryWeightGraphItem&amp; Item = Items[ItemIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>175</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Item.bEquipped &amp;&amp; Container.Policy.EquippedWeightPolicy == EHorizonInventoryEquippedWeightPolicy::Exclude)</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                continue;</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>179</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Item.bContainerOwner || Container.Policy.bCountContainerShell)</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>181</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!Accumulate(Total, ItemWeights[ItemIndex], ItemIndex))</pre></td>
+</tr><tr class="source-neutral">
+  <td>182</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    return QueryFailure(Total, ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>186</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Item.bContainerOwner &amp;&amp; Container.Policy.bCountContainerContents)</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>188</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                for (int32 ChildContainer : OwnedContainers[ItemIndex])</pre></td>
+</tr><tr class="source-neutral">
+  <td>189</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>190</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (!Accumulate(Total, PhysicalWeights[ChildContainer], ItemIndex))</pre></td>
+</tr><tr class="source-neutral">
+  <td>191</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    {</pre></td>
+</tr><tr class="source-covered">
+  <td>192</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        return QueryFailure(Total, ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>195</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.CurrentWeightUnits = Total.Units;</pre></td>
+</tr><tr class="source-covered">
+  <td>198</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Result.bHasLimit)</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>200</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.RemainingWeightUnits = FMath::Max&lt;int64&gt;(0, Result.MaxWeightUnits - Total.Units);</pre></td>
+</tr><tr class="source-neutral">
+  <td>201</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>202</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Status = Result.bHasLimit &amp;&amp; Total.Units &gt; Result.MaxWeightUnits</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ? EHorizonInventoryWeightQueryStatus::CapacityExceeded : EHorizonInventoryWeightQueryStatus::Valid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Result.Status == EHorizonInventoryWeightQueryStatus::CapacityExceeded)</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>206</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainerKey = Container.Reference.ContainerKey;</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>208</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>209</td>
+  <td class="blame-cell no-blame">3</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>211</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryWeightGraphContainer&amp; GetContainer(int32 Index) const { return Containers[Index]; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>212</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>private:</pre></td>
+</tr><tr class="source-neutral">
+  <td>214</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightGraphValidation Fail(EHorizonInventoryWeightGraphFailure Failure,</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        int32 ContainerIndex = INDEX_NONE, int32 ItemIndex = INDEX_NONE,</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        EHorizonInventoryWeightQueryStatus Status = EHorizonInventoryWeightQueryStatus::InvalidOwnership) const</pre></td>
+</tr><tr class="source-covered">
+  <td>217</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>218</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonInventoryWeightGraphValidation Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>219</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Failure = Failure;</pre></td>
+</tr><tr class="source-covered">
+  <td>220</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Status = Status;</pre></td>
+</tr><tr class="source-covered">
+  <td>221</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (ContainerIndex != INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>223</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainer = Containers[ContainerIndex].Reference;</pre></td>
+</tr><tr class="source-covered">
+  <td>224</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingItemInstanceId = Result.OffendingContainer.OwnerItemInstanceId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>226</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (ItemIndex != INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>228</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingItemInstanceId = Items[ItemIndex].InstanceId;</pre></td>
+</tr><tr class="source-covered">
+  <td>229</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (ContainerIndex == INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>231</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Result.OffendingContainer = Items[ItemIndex].PhysicalContainer;</pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Weight.Status = Status;</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Weight.OffendingItemInstanceId = Result.OffendingItemInstanceId;</pre></td>
+</tr><tr class="source-covered">
+  <td>236</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Weight.OffendingContainerKey = Result.OffendingContainer.ContainerKey;</pre></td>
+</tr><tr class="source-covered">
+  <td>237</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>238</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    static bool Accumulate(FMeasuredWeight&amp; Total, const FMeasuredWeight&amp; Contribution, int32 ItemIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Contribution.Status != EHorizonInventoryWeightQueryStatus::Valid)</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Total = Contribution;</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        int64 NewTotal = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!FHorizonInventoryWeight::TryAdd(Total.Units, Contribution.Units, NewTotal))</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Total.Status = EHorizonInventoryWeightQueryStatus::ArithmeticOverflow;</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Total.Units = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Total.OffendingItem = ItemIndex;</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>255</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Total.Units = NewTotal;</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    void BuildPhysicalWeights()</pre></td>
+</tr><tr class="source-covered">
+  <td>260</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>261</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (bPhysicalWeightsBuilt)</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>263</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return;</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        bPhysicalWeightsBuilt = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>266</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ItemWeights.SetNum(Items.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>267</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        PhysicalWeights.SetNum(Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>268</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ItemIndex = 0; ItemIndex &lt; Items.Num(); ++ItemIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>270</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FHorizonInventoryWeightGraphItem&amp; Item = Items[ItemIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>271</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FMeasuredWeight&amp; Weight = ItemWeights[ItemIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>272</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Weight.OffendingItem = ItemIndex;</pre></td>
+</tr><tr class="source-covered">
+  <td>273</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Item.bHasUnitWeight)</pre></td>
+</tr><tr class="source-neutral">
+  <td>274</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>275</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Weight.Status = EHorizonInventoryWeightQueryStatus::MissingDefinitionWeight;</pre></td>
+</tr><tr class="source-covered">
+  <td>276</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>277</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            else if (Item.UnitWeightUnits &lt; 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>279</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Weight.Status = EHorizonInventoryWeightQueryStatus::InvalidDefinitionWeight;</pre></td>
+</tr><tr class="source-covered">
+  <td>280</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>281</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            else if (!FHorizonInventoryWeight::TryMultiply(Item.UnitWeightUnits, Item.Amount, Weight.Units))</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>283</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Weight.Status = EHorizonInventoryWeightQueryStatus::ArithmeticOverflow;</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>287</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TArray&lt;int32&gt; BottomUp;</pre></td>
+</tr><tr class="source-covered">
+  <td>288</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        BottomUp.Reserve(Containers.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>289</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Index = 0; Index &lt; Containers.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>290</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>291</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            BottomUp.Add(Index);</pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>293</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        BottomUp.Sort([this](int32 Left, int32 Right)</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Depths[Left] == Depths[Right] ? Left &lt; Right : Depths[Left] &gt; Depths[Right];</pre></td>
+</tr><tr class="source-neutral">
+  <td>296</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        });</pre></td>
+</tr><tr class="source-covered">
+  <td>297</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 ContainerIndex : BottomUp)</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>299</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FMeasuredWeight&amp; Total = PhysicalWeights[ContainerIndex];</pre></td>
+</tr><tr class="source-covered">
+  <td>300</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 ItemIndex : DirectItems[ContainerIndex])</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>302</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!Accumulate(Total, ItemWeights[ItemIndex], ItemIndex))</pre></td>
+</tr><tr class="source-neutral">
+  <td>303</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>304</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>305</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>306</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                bool bSuccess = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>307</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                for (int32 ChildContainer : OwnedContainers[ItemIndex])</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-covered">
+  <td>309</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    if (!Accumulate(Total, PhysicalWeights[ChildContainer], ItemIndex))</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        bSuccess = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>312</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                        break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>314</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!bSuccess)</pre></td>
+</tr><tr class="source-neutral">
+  <td>316</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>317</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    break;</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>319</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>320</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>321</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>322</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>323</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightQueryResult QueryFailure(const FMeasuredWeight&amp; Weight, int32 ContainerIndex) const</pre></td>
+</tr><tr class="source-covered">
+  <td>324</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>325</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonInventoryWeightQueryResult Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>326</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Status = Weight.Status;</pre></td>
+</tr><tr class="source-covered">
+  <td>327</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.MaxWeightUnits = Containers[ContainerIndex].Policy.MaxWeightUnits;</pre></td>
+</tr><tr class="source-covered">
+  <td>328</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.bHasLimit = Containers[ContainerIndex].Policy.bHasLimit;</pre></td>
+</tr><tr class="source-covered">
+  <td>329</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Weight.OffendingItem != INDEX_NONE)</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>331</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingItemInstanceId = Items[Weight.OffendingItem].InstanceId;</pre></td>
+</tr><tr class="source-covered">
+  <td>332</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainerKey = Items[Weight.OffendingItem].PhysicalContainer.ContainerKey;</pre></td>
+</tr><tr class="source-neutral">
+  <td>333</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>334</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>336</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainerKey = Containers[ContainerIndex].Reference.ContainerKey;</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>339</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>341</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphContainer&gt; Containers;</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphItem&gt; Items;</pre></td>
+</tr><tr class="source-neutral">
+  <td>343</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TMap&lt;FHorizonInventoryContainerReference, int32&gt; ContainerIndices;</pre></td>
+</tr><tr class="source-neutral">
+  <td>344</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TMap&lt;FGuid, int32&gt; ItemIndices;</pre></td>
+</tr><tr class="source-neutral">
+  <td>345</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;TArray&lt;int32&gt;&gt; DirectItems;</pre></td>
+</tr><tr class="source-neutral">
+  <td>346</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;TArray&lt;int32&gt;&gt; OwnedContainers;</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;int32&gt; ParentContainers;</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;int32&gt; Depths;</pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FMeasuredWeight&gt; ItemWeights;</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FMeasuredWeight&gt; PhysicalWeights;</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bPhysicalWeightsBuilt = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>353</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>355</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonInventoryWeightQueryResult FHorizonInventoryWeightGraph::Query(</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphContainer&gt; Containers,</pre></td>
+</tr><tr class="source-neutral">
+  <td>357</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphItem&gt; Items,</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryContainerReference&amp; Reference,</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryWeightGraphLimits&amp; Limits)</pre></td>
+</tr><tr class="source-neutral">
+  <td>360</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FWeightGraphContext Context(Containers, Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryWeightGraphValidation Structure = Context.ValidateStructure(Limits);</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Structure.IsValid() ? Context.Query(Reference) : Structure.Weight;</pre></td>
+</tr><tr class="source-neutral">
+  <td>364</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>366</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonInventoryWeightGraphValidation FHorizonInventoryWeightGraph::ValidateGraph(</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphContainer&gt; Containers,</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;FHorizonInventoryWeightGraphItem&gt; Items,</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryWeightGraphLimits&amp; Limits)</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FWeightGraphContext Context(Containers, Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>372</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightGraphValidation Result = Context.ValidateStructure(Limits);</pre></td>
+</tr><tr class="source-neutral">
+  <td>373</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!Result.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 ContainerIndex = 0; ContainerIndex &lt; Containers.Num(); ++ContainerIndex)</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FHorizonInventoryWeightQueryResult Weight = Context.Query(ContainerIndex);</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Weight.IsWithinCapacity())</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>382</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Failure = EHorizonInventoryWeightGraphFailure::WeightRejected;</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Status = Weight.Status;</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingContainer = Context.GetContainer(ContainerIndex).Reference;</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.OffendingItemInstanceId = Weight.OffendingItemInstanceId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Weight = Weight;</pre></td>
+</tr><tr class="source-neutral">
+  <td>387</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>389</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.Weight.Status = EHorizonInventoryWeightQueryStatus::Valid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventory\Private\HorizonInventoryWeightGraph.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventory\Private\HorizonInventoryWeightGraph.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\InventorySystem\HorizonInventory\Private\HorizonInventoryWeightGraph.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

@@ -1,0 +1,4300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UHorizonInventoryBaseManagerComponent Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>UHorizonInventoryBaseManagerComponent</h1>
+        <p>Plugins/HorizonRPG/Source/InventorySystem/HorizonInventory/Private/Component/HorizonInventoryCapacityOperation.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 8508.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Plugins/HorizonRPG/Source/InventorySystem</a><span class="sep">/</span><span>UHorizonInventoryBaseManagerComponent</span></nav>
+
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Plugins/HorizonRPG/Source/InventorySystem</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">8508.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInventoryBaseManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Component/HorizonInventoryOwnedContainerOperation.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryPrivate.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonInventoryItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;HorizonGameItem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Containers/BitArray.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;Misc/ScopeExit.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#include &quot;UObject/StrongObjectPtr.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>namespace</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>constexpr int32 MaximumResizeSlots = 1048576;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FResizeItemInput</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    UHorizonInventoryItemInstance* Item = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TStrongObjectPtr&lt;UHorizonInventoryItemInstance&gt; RetainedItem;</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonGameItemData Data;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FGuid Id;</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FInstancedStruct&gt; Fragments;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInstancedStruct Layout;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FDateTime Created;</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FDateTime Modified;</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    UObject* Outer = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FName Name;</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    UHorizonInventoryBaseManagerComponent* CachedManager = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;int32&gt; CachedSlots;</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bRegistered = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bReserved = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    decltype(UHorizonGameItemInstance::OnGameItemAmountChangedEvent) AmountChanged;</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    decltype(UHorizonGameItemInstance::OnGameItemAmountChangedEventNative) AmountChangedNative;</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>EHorizonInventoryOperationError ResizeWeightError(EHorizonInventoryWeightQueryStatus Status)</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    switch (Status)</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::CapacityExceeded: return EHorizonInventoryOperationError::WeightCapacityExceeded;</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::MissingDefinitionWeight: return EHorizonInventoryOperationError::WeightDefinitionMissing;</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::InvalidDefinitionWeight: return EHorizonInventoryOperationError::WeightDefinitionInvalid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::ArithmeticOverflow: return EHorizonInventoryOperationError::WeightArithmeticOverflow;</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::OwnershipCycle: return EHorizonInventoryOperationError::WeightOwnershipCycle;</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    case EHorizonInventoryWeightQueryStatus::InvalidOwnership: return EHorizonInventoryOperationError::WeightOwnershipInvalid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    default: return EHorizonInventoryOperationError::WeightPolicyInvalid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>struct FHorizonPreparedInventoryResize</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationRequest Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryContainer BeforeContainer;</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryContainer ProjectedContainer;</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInstancedStruct BeforeStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInstancedStruct ExpectedAfterRemovalStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInstancedStruct PreparedStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FInstancedStruct ExpectedAfterResizeStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FIntPoint BeforeGrid;</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightPolicyConfig BeforeWeightPolicy;</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryCountPolicyConfig BeforeCountPolicy;</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;TWeakObjectPtr&lt;UHorizonInventoryItemInstance&gt;&gt; BeforeAdapterItems;</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FResizeItemInput&gt; Inputs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FHorizonInventoryItemDelta&gt; RemovalDeltas;</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult WeightPlan;</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSharedPtr&lt;TSet&lt;TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt;&gt;&gt; AdmittedCreatedManagers;</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TFunction&lt;bool()&gt; AreWeightInputsCurrent;</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TFunction&lt;void()&gt; AbandonUnpublished;</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;TStrongObjectPtr&lt;AHorizonGameItem&gt;&gt; Prepared;</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FHorizonInventoryOwnedContainerRoute&gt; OwnedRoutes;</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FHorizonInventoryOwnedContainerRoute&gt; WeightRoutes;</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSharedPtr&lt;FHorizonInventoryOwnedContainerOperation&gt; OwnedOperation;</pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    AActor* Owner = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bHasEquipmentPlan = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bMutationAttempted = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bCommitted = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bFinished = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    ~FHorizonPreparedInventoryResize()</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!bFinished)</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (AbandonUnpublished) { AbandonUnpublished(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>84</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (OwnedOperation) { OwnedOperation-&gt;Rollback(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (const auto&amp; Actor : Prepared)</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (IsValid(Actor.Get())) { Actor-&gt;Destroy(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::ValidateResizeGeometry(</pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest) const</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::BuildResizeCandidateSlots(</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const UHorizonInventoryItemInstance* InItem, int32 InAnchor, TArray&lt;int32&gt;&amp; OutSlots) const</pre></td>
+</tr><tr class="source-uncovered">
+  <td>102</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>103</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const int32 SlotCount = InRequest.TargetCapacity &gt; 0</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? InRequest.TargetCapacity : InventoryContainer.SlotDatas.Num();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>105</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return FHorizonInventoryLayoutPolicy::BuildSlotPlacement(</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        SlotCount, InAnchor, [](int32) { return true; }, OutSlots);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>107</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::CommitResizeGeometry(</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest)</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    OnSetInventorySlot(InRequest.TargetCapacity);</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonInventoryOperationResult UHorizonInventoryBaseManagerComponent::PreviewResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationResult* InRemovalPlan) const</pre></td>
+</tr><tr class="source-covered">
+  <td>118</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>119</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>120</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.OperationId = InRequest.OperationId;</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.Operation = EHorizonInventoryOperationType::Resize;</pre></td>
+</tr><tr class="source-covered">
+  <td>122</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.BeforeCapacity = GetInventorySlotSize();</pre></td>
+</tr><tr class="source-covered">
+  <td>123</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.AfterCapacity = Result.BeforeCapacity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    auto Reject = [&amp;](EHorizonInventoryOperationError Error)</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Error = Error;</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.ItemDeltas.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>129</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>130</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!CountPolicy.IsValid()) return Reject(EHorizonInventoryOperationError::CapacityPolicyInvalid);</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InRequest.Operation != EHorizonInventoryOperationType::Resize ||</pre></td>
+</tr><tr class="source-covered">
+  <td>132</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InRequest.SourceItem || InRequest.TargetItem || InRequest.TargetInventory ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>133</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !ValidateResizeGeometry(InRequest))</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>135</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Reject(EHorizonInventoryOperationError::InvalidRequest);</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>137</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const int32 SlotCount = InRequest.TargetCapacity &gt; 0</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? InRequest.TargetCapacity : InventoryContainer.SlotDatas.Num();</pre></td>
+</tr><tr class="source-covered">
+  <td>139</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (SlotCount &lt; 0 || SlotCount &gt; MaximumResizeSlots || !HasUniqueContainedItemInstanceIds())</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>141</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Reject(EHorizonInventoryOperationError::InvalidRequest);</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>143</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TBitArray&lt;&gt; Occupied(false, SlotCount);</pre></td>
+</tr><tr class="source-covered">
+  <td>144</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryCapacityPolicy Capacity = InRequest.TargetCapacity &gt; 0</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? FHorizonInventoryCapacityPolicy::Count(CountPolicy.bHasLimit</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ? FMath::Min&lt;int64&gt;(SlotCount, CountPolicy.MaxOccupiedCells) : SlotCount)</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        : (CountPolicy.bHasLimit ? FHorizonInventoryCapacityPolicy::Count(CountPolicy.MaxOccupiedCells)</pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            : FHorizonInventoryCapacityPolicy::Unlimited());</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    int64 Reserved = 0;</pre></td>
+</tr><tr class="source-covered">
+  <td>150</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;UHorizonInventoryItemInstance*&gt; Items;</pre></td>
+</tr><tr class="source-covered">
+  <td>151</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    GetItemInstances(Items); // Unique, ascending first occupied slot; never once per footprint cell.</pre></td>
+</tr><tr class="source-covered">
+  <td>152</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (UHorizonInventoryItemInstance* Item : Items)</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>154</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Item) || Item-&gt;GetGameItemAmount() &lt;= 0 || !HasExactInventoryPlacement(Item) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            !IsInventoryOperationLayoutStateValid(Item))</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>157</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Reject(EHorizonInventoryOperationError::InvalidItem);</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>159</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FHorizonInventoryItemDelta* Removal = InRemovalPlan</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ? InRemovalPlan-&gt;ItemDeltas.FindByPredicate([Item](const FHorizonInventoryItemDelta&amp; Delta)</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { return Delta.Item == Item; }) : nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>162</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Removal &amp;&amp; Removal-&gt;AfterAmount == 0) { continue; }</pre></td>
+</tr><tr class="source-covered">
+  <td>163</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonInventoryItemDelta Delta;</pre></td>
+</tr><tr class="source-covered">
+  <td>164</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Delta.Item = Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>165</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Delta.ItemInstanceId = Item-&gt;GetInstanceId();</pre></td>
+</tr><tr class="source-covered">
+  <td>166</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Delta.BeforeInventory = const_cast&lt;UHorizonInventoryBaseManagerComponent*&gt;(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>167</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Delta.BeforeSlotIDs = GetInventoryItemPlacement(Item).OccupiedSlotIDs;</pre></td>
+</tr><tr class="source-covered">
+  <td>168</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Delta.BeforeAmount = Delta.AfterAmount = Item-&gt;GetGameItemAmount();</pre></td>
+</tr><tr class="source-covered">
+  <td>169</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Removal) { Delta.AfterAmount = Removal-&gt;AfterAmount; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        auto TryAnchor = [&amp;](int32 Anchor)</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            TArray&lt;int32&gt; Candidate;</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Anchor &lt; 0 || Anchor &gt;= SlotCount ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                !BuildResizeCandidateSlots(InRequest, Item, Anchor, Candidate) || Candidate.IsEmpty())</pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            TSet&lt;int32&gt; Unique;</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 Slot : Candidate)</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Slot &lt; 0 || Slot &gt;= SlotCount || Occupied[Slot] || Unique.Contains(Slot)) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                Unique.Add(Slot);</pre></td>
+</tr><tr class="source-neutral">
+  <td>181</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>182</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Capacity.TryReserve(0, Candidate.Num(), Reserved)) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Delta.AfterInventory = Delta.BeforeInventory;</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Delta.AfterSlotIDs = MoveTemp(Candidate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Delta.AfterAnchorSlotID = Anchor;</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 Slot : Delta.AfterSlotIDs) { Occupied[Slot] = true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>188</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        };</pre></td>
+</tr><tr class="source-covered">
+  <td>189</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        bool bPlaced = TryAnchor(GetInventoryOperationPlacementAnchor(Item));</pre></td>
+</tr><tr class="source-covered">
+  <td>190</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Anchor = 0; !bPlaced &amp;&amp; Anchor &lt; SlotCount; ++Anchor)</pre></td>
+</tr><tr class="source-covered">
+  <td>191</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { bPlaced = TryAnchor(Anchor); }</pre></td>
+</tr><tr class="source-covered">
+  <td>192</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!bPlaced)</pre></td>
+</tr><tr class="source-covered">
+  <td>193</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>194</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!InRequest.bDropOverflow) { return Reject(EHorizonInventoryOperationError::InsufficientCapacity); }</pre></td>
+</tr><tr class="source-covered">
+  <td>195</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FHorizonInventoryRemoveItemParam Drop;</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Drop.bDropRemovedItem = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>197</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!CanRemoveItemInstance(Item, Drop))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>198</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return Reject(EHorizonInventoryOperationError::ItemEquipped); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>200</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.ItemDeltas.Add(MoveTemp(Delta));</pre></td>
+</tr><tr class="source-covered">
+  <td>201</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>202</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.AfterCapacity = InRequest.TargetCapacity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.Status = EHorizonInventoryOperationStatus::Planned;</pre></td>
+</tr><tr class="source-covered">
+  <td>204</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>205</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonInventoryOperationResult UHorizonInventoryBaseManagerComponent::ExecuteResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest)</pre></td>
+</tr><tr class="source-covered">
+  <td>209</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>210</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult Result = PreviewResizeOperation(InRequest);</pre></td>
+</tr><tr class="source-covered">
+  <td>211</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    AActor* Owner = GetOwner();</pre></td>
+</tr><tr class="source-covered">
+  <td>212</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsValid(Owner) || !Owner-&gt;HasAuthority())</pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>214</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Status = EHorizonInventoryOperationStatus::Rejected;</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Error = EHorizonInventoryOperationError::NotAuthoritative;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>216</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.ItemDeltas.Reset();</pre></td>
+</tr><tr class="source-covered">
+  <td>217</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>218</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>219</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;UHorizonInventoryBaseManagerComponent*&gt; Managers;</pre></td>
+</tr><tr class="source-covered">
+  <td>220</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Owner-&gt;GetComponents(Managers);</pre></td>
+</tr><tr class="source-covered">
+  <td>221</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Managers.AddUnique(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>222</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Managers.RemoveAll([](const auto* Manager) { return !IsValid(Manager); });</pre></td>
+</tr><tr class="source-covered">
+  <td>223</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Managers.Sort([](const UHorizonInventoryBaseManagerComponent&amp; Left,</pre></td>
+</tr><tr class="source-neutral">
+  <td>224</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const UHorizonInventoryBaseManagerComponent&amp; Right)</pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return Left.GetPathName() &lt; Right.GetPathName(); });</pre></td>
+</tr><tr class="source-covered">
+  <td>226</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto* Manager : Managers)</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>228</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Manager) || Manager-&gt;IsInventoryOperationInProgress())</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>230</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Status = EHorizonInventoryOperationStatus::Rejected;</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.Error = EHorizonInventoryOperationError::OperationInProgress;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>232</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Result.ItemDeltas.Reset();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>233</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>236</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto* Manager : Managers) { ++Manager-&gt;InventoryOperationDepth; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    ON_SCOPE_EXIT</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Index = Managers.Num() - 1; Index &gt;= 0; --Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { --Managers[Index]-&gt;InventoryOperationDepth; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>242</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSharedPtr&lt;FHorizonPreparedInventoryResize&gt; Admission = PrepareResizeOperation(InRequest, Result);</pre></td>
+</tr><tr class="source-covered">
+  <td>243</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!Admission) { return Result; }</pre></td>
+</tr><tr class="source-covered">
+  <td>244</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return CommitPreparedResizeOperation(*Admission);</pre></td>
+</tr><tr class="source-covered">
+  <td>245</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>TSharedPtr&lt;FHorizonPreparedInventoryResize&gt;</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>UHorizonInventoryBaseManagerComponent::PrepareResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult&amp; OutResult,</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationResult* InRemovalPlan,</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonEquipmentOperationResult* InEquipmentPlan,</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationResult* InCompoundPlan)</pre></td>
+</tr><tr class="source-covered">
+  <td>254</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>255</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    OutResult = PreviewResizeOperation(InRequest, InRemovalPlan);</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    auto Reject = [&amp;](EHorizonInventoryOperationError Error)</pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OutResult.Status = EHorizonInventoryOperationStatus::Rejected;</pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OutResult.Error = Error;</pre></td>
+</tr><tr class="source-neutral">
+  <td>260</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OutResult.AfterCapacity = OutResult.BeforeCapacity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>261</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OutResult.ItemDeltas.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return TSharedPtr&lt;FHorizonPreparedInventoryResize&gt;();</pre></td>
+</tr><tr class="source-covered">
+  <td>263</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>264</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (OutResult.Status != EHorizonInventoryOperationStatus::Planned) { return nullptr; }</pre></td>
+</tr><tr class="source-covered">
+  <td>265</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    AActor* Owner = GetOwner();</pre></td>
+</tr><tr class="source-covered">
+  <td>266</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsValid(Owner) || !Owner-&gt;HasAuthority()) { return Reject(EHorizonInventoryOperationError::NotAuthoritative); }</pre></td>
+</tr><tr class="source-covered">
+  <td>267</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSharedPtr&lt;FHorizonPreparedInventoryResize&gt; Admission = MakeShared&lt;FHorizonPreparedInventoryResize&gt;();</pre></td>
+</tr><tr class="source-covered">
+  <td>268</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;AbandonUnpublished = [Manager = TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt;(this),</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        PreparedResize = Admission.Get()]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (auto* Current = Manager.Get()) { Current-&gt;AbortPreparedResizeOperation(*PreparedResize); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>273</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;Request = InRequest;</pre></td>
+</tr><tr class="source-covered">
+  <td>274</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;Result = OutResult;</pre></td>
+</tr><tr class="source-covered">
+  <td>275</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;BeforeContainer = InventoryContainer;</pre></td>
+</tr><tr class="source-covered">
+  <td>276</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;BeforeGrid = GetResizeGridGeometry();</pre></td>
+</tr><tr class="source-covered">
+  <td>277</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;BeforeWeightPolicy = WeightPolicy;</pre></td>
+</tr><tr class="source-covered">
+  <td>278</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;BeforeCountPolicy = CountPolicy;</pre></td>
+</tr><tr class="source-covered">
+  <td>279</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;BeforeAdapterItems = LegacyInventoryPlacementAdapterItems;</pre></td>
+</tr><tr class="source-covered">
+  <td>280</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;Owner = Owner;</pre></td>
+</tr><tr class="source-covered">
+  <td>281</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    CaptureInventoryStorageState(Admission-&gt;BeforeStorage);</pre></td>
+</tr><tr class="source-covered">
+  <td>282</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!IsInventoryStorageProjectionReady() || !Admission-&gt;BeforeStorage.IsValid() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !DoesInventoryStorageStateMatch(Admission-&gt;BeforeStorage))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>284</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(EHorizonInventoryOperationError::StaleAdmission); }</pre></td>
+</tr><tr class="source-covered">
+  <td>285</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;ExpectedAfterRemovalStorage = Admission-&gt;BeforeStorage;</pre></td>
+</tr><tr class="source-covered">
+  <td>286</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InRemovalPlan) { Admission-&gt;RemovalDeltas = InRemovalPlan-&gt;ItemDeltas; }</pre></td>
+</tr><tr class="source-covered">
+  <td>287</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryContainer RemovalProjection = Admission-&gt;BeforeContainer;</pre></td>
+</tr><tr class="source-covered">
+  <td>288</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FHorizonInventoryItemDelta&amp; Delta : Admission-&gt;RemovalDeltas)</pre></td>
+</tr><tr class="source-neutral">
+  <td>289</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>290</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Delta.AfterAmount != 0) { continue; }</pre></td>
+</tr><tr class="source-covered">
+  <td>291</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Slot : Delta.BeforeSlotIDs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>293</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!RemovalProjection.SlotDatas.IsValidIndex(Slot) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                RemovalProjection.SlotDatas[Slot].ItemInstance != Delta.Item)</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return Reject(EHorizonInventoryOperationError::StaleAdmission); }</pre></td>
+</tr><tr class="source-covered">
+  <td>296</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            RemovalProjection.SlotDatas[Slot].ItemInstance = nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>297</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ++RemovalProjection.NumFreeSlot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        // The guarded outer owner removes each complete item once, in this frozen order.</pre></td>
+</tr><tr class="source-covered">
+  <td>300</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FInstancedStruct NextStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!PrepareInventoryStorageStateFrom(Admission-&gt;ExpectedAfterRemovalStorage,</pre></td>
+</tr><tr class="source-covered">
+  <td>302</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            RemovalProjection, Admission-&gt;BeforeGrid, NextStorage) || !NextStorage.IsValid())</pre></td>
+</tr><tr class="source-uncovered">
+  <td>303</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return Reject(EHorizonInventoryOperationError::PreparationFailed); }</pre></td>
+</tr><tr class="source-covered">
+  <td>304</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Admission-&gt;ExpectedAfterRemovalStorage = MoveTemp(NextStorage);</pre></td>
+</tr><tr class="source-covered">
+  <td>305</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>306</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;WeightPlan = InCompoundPlan ? *InCompoundPlan : (InRemovalPlan ? *InRemovalPlan : OutResult);</pre></td>
+</tr><tr class="source-covered">
+  <td>307</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Delta : OutResult.ItemDeltas)</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>309</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (auto* Existing = Admission-&gt;WeightPlan.ItemDeltas.FindByPredicate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            [&amp;Delta](const auto&amp; Candidate) { return Candidate.Item == Delta.Item; }))</pre></td>
+</tr><tr class="source-covered">
+  <td>311</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { *Existing = Delta; }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>312</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else { Admission-&gt;WeightPlan.ItemDeltas.Add(Delta); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>314</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InEquipmentPlan)</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>316</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Admission-&gt;WeightPlan.EquipmentResult = *InEquipmentPlan;</pre></td>
+</tr><tr class="source-covered">
+  <td>317</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Admission-&gt;bHasEquipmentPlan = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>319</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;AdmittedCreatedManagers = MakeShared&lt;TSet&lt;TWeakObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt;&gt;&gt;();</pre></td>
+</tr><tr class="source-covered">
+  <td>320</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;AreWeightInputsCurrent = FreezeInventoryWeightInputs(InRequest, Admission-&gt;AdmittedCreatedManagers);</pre></td>
+</tr><tr class="source-covered">
+  <td>321</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightQueryResult WeightFailure;</pre></td>
+</tr><tr class="source-covered">
+  <td>322</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!Admission-&gt;AreWeightInputsCurrent || !Admission-&gt;AreWeightInputsCurrent())</pre></td>
+</tr><tr class="source-covered">
+  <td>323</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(EHorizonInventoryOperationError::StaleAdmission); }</pre></td>
+</tr><tr class="source-covered">
+  <td>324</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!BuildInventoryOwnedContainerRoutes(InRequest, Admission-&gt;WeightPlan, Admission-&gt;WeightRoutes, WeightFailure) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>325</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !ValidateInventoryWeightProjectionWithRoutes(InRequest, Admission-&gt;WeightPlan, Admission-&gt;WeightRoutes, &amp;WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>326</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(ResizeWeightError(WeightFailure.Status)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>327</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>328</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const int32 SlotCount = InRequest.TargetCapacity &gt; 0</pre></td>
+</tr><tr class="source-neutral">
+  <td>329</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? InRequest.TargetCapacity : InventoryContainer.SlotDatas.Num();</pre></td>
+</tr><tr class="source-covered">
+  <td>330</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;ProjectedContainer.SlotDatas.SetNum(SlotCount);</pre></td>
+</tr><tr class="source-covered">
+  <td>331</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;ProjectedContainer.NumFreeSlot = SlotCount;</pre></td>
+</tr><tr class="source-covered">
+  <td>332</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; SlotCount; ++Index)</pre></td>
+</tr><tr class="source-covered">
+  <td>333</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { Admission-&gt;ProjectedContainer.SlotDatas[Index].SlotID = Index; }</pre></td>
+</tr><tr class="source-covered">
+  <td>334</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FHorizonInventoryItemDelta&amp; Delta : OutResult.ItemDeltas)</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>336</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Slot : Delta.AfterSlotIDs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>338</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Admission-&gt;ProjectedContainer.SlotDatas[Slot].ItemInstance = Delta.Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>339</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            --Admission-&gt;ProjectedContainer.NumFreeSlot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>341</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FResizeItemInput&amp; Input = Admission-&gt;Inputs.AddDefaulted_GetRef();</pre></td>
+</tr><tr class="source-covered">
+  <td>342</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Item = Delta.Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>343</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.RetainedItem.Reset(Delta.Item);</pre></td>
+</tr><tr class="source-covered">
+  <td>344</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Data = Delta.Item-&gt;GetGameItemData();</pre></td>
+</tr><tr class="source-covered">
+  <td>345</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Id = Delta.Item-&gt;GetInstanceId();</pre></td>
+</tr><tr class="source-covered">
+  <td>346</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Fragments = Delta.Item-&gt;GetIntrinsicFragments();</pre></td>
+</tr><tr class="source-covered">
+  <td>347</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        CaptureInventoryOperationLayoutState(Delta.Item, Input.Layout);</pre></td>
+</tr><tr class="source-covered">
+  <td>348</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Created = Delta.Item-&gt;CreatedTime;</pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Modified = Delta.Item-&gt;LastModifiedTime;</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Outer = Delta.Item-&gt;GetOuter();</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.Name = Delta.Item-&gt;GetFName();</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.CachedManager = Delta.Item-&gt;CachedInventoryManager;</pre></td>
+</tr><tr class="source-covered">
+  <td>353</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.CachedSlots = Delta.Item-&gt;CachedOccupiedInventorySlotIDs;</pre></td>
+</tr><tr class="source-covered">
+  <td>354</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.bRegistered = IsReplicatedSubObjectRegistered(Delta.Item);</pre></td>
+</tr><tr class="source-covered">
+  <td>355</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.bReserved = HasInventoryOwnedContainerReservation(Delta.Item);</pre></td>
+</tr><tr class="source-covered">
+  <td>356</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.AmountChanged = Delta.Item-&gt;OnGameItemAmountChangedEvent;</pre></td>
+</tr><tr class="source-covered">
+  <td>357</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Input.AmountChangedNative = Delta.Item-&gt;OnGameItemAmountChangedEventNative;</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!PrepareInventoryStorageStateFrom(Admission-&gt;ExpectedAfterRemovalStorage,</pre></td>
+</tr><tr class="source-covered">
+  <td>360</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Admission-&gt;ProjectedContainer, InRequest.TargetGridSize, Admission-&gt;PreparedStorage) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !Admission-&gt;PreparedStorage.IsValid())</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(EHorizonInventoryOperationError::PreparationFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Retain the comparison token before move-install and any owner effect boundary.</pre></td>
+</tr><tr class="source-covered">
+  <td>364</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;ExpectedAfterResizeStorage = Admission-&gt;PreparedStorage;</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const ERenameFlags TransferFlags = static_cast&lt;ERenameFlags&gt;(REN_DontCreateRedirectors | REN_NonTransactional);</pre></td>
+</tr><tr class="source-covered">
+  <td>366</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FTransform DropTransform = GetDefaultDropTransform();</pre></td>
+</tr><tr class="source-covered">
+  <td>367</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FHorizonInventoryItemDelta&amp; Delta : OutResult.ItemDeltas)</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        AHorizonGameItem* Actor = nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>370</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Delta.AfterInventory)</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>372</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Actor = TryStageFullItemDrop(Delta.Item, DropTransform);</pre></td>
+</tr><tr class="source-covered">
+  <td>373</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Admission-&gt;Prepared.Emplace(Actor);</pre></td>
+</tr><tr class="source-covered">
+  <td>374</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!IsValid(Actor) || !Delta.Item-&gt;Rename(nullptr, Actor,</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                static_cast&lt;ERenameFlags&gt;(TransferFlags | REN_Test)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return Reject(EHorizonInventoryOperationError::PreparationFailed); }</pre></td>
+</tr><tr class="source-covered">
+  <td>377</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FHorizonInventoryOwnedContainerRoute Route;</pre></td>
+</tr><tr class="source-covered">
+  <td>378</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FHorizonInventoryContainerReference WorldReference;</pre></td>
+</tr><tr class="source-covered">
+  <td>379</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            WorldReference.ContainerKey = FName(TEXT(&quot;WorldItem&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>380</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!FHorizonInventoryOwnedContainerOperation::BuildRoute(Delta.Item, Actor,</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                WorldReference, Route, WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>382</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return Reject(ResizeWeightError(WeightFailure.Status)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>383</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!Route.OwnedContainers.IsEmpty()) { Admission-&gt;OwnedRoutes.Add(MoveTemp(Route)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-covered">
+  <td>385</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (bFailFullItemDropAfterStagingForAutomationTest ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                ShouldFailInventoryOperationAfterMutationStepForAutomationTest())</pre></td>
+</tr><tr class="source-covered">
+  <td>387</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            { return Reject(EHorizonInventoryOperationError::PreparationFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
+</tr><tr class="source-covered">
+  <td>389</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>390</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else { Admission-&gt;Prepared.Emplace(nullptr); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>392</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; ActualRoute : Admission-&gt;OwnedRoutes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>394</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (auto* Existing = Admission-&gt;WeightRoutes.FindByPredicate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>395</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            [&amp;ActualRoute](const auto&amp; Route) { return Route.ShellInstanceId == ActualRoute.ShellInstanceId; }))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>396</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { *Existing = ActualRoute; }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>397</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else { Admission-&gt;WeightRoutes.Add(ActualRoute); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>398</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>399</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!ValidateInventoryWeightProjectionWithRoutes(InRequest, Admission-&gt;WeightPlan,</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Admission-&gt;WeightRoutes, &amp;WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>401</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(ResizeWeightError(WeightFailure.Status)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>402</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;OwnedOperation = MakeShared&lt;FHorizonInventoryOwnedContainerOperation&gt;();</pre></td>
+</tr><tr class="source-covered">
+  <td>403</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!Admission-&gt;OwnedOperation-&gt;Prepare(Admission-&gt;OwnedRoutes, WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>404</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(ResizeWeightError(WeightFailure.Status)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>405</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;UHorizonInventoryBaseManagerComponent*&gt; OwnedParticipants;</pre></td>
+</tr><tr class="source-covered">
+  <td>406</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Admission-&gt;OwnedOperation-&gt;GetParticipatingManagers(OwnedParticipants);</pre></td>
+</tr><tr class="source-covered">
+  <td>407</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto* Manager : OwnedParticipants) { Admission-&gt;AdmittedCreatedManagers-&gt;Add(Manager); }</pre></td>
+</tr><tr class="source-covered">
+  <td>408</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!ValidatePreparedResizeOperation(*Admission))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>409</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(EHorizonInventoryOperationError::StaleAdmission); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>410</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-covered">
+  <td>411</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bFailInventoryOperationBeforePublishForAutomationTest)</pre></td>
+</tr><tr class="source-covered">
+  <td>412</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Reject(EHorizonInventoryOperationError::PreparationFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>413</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
+</tr><tr class="source-covered">
+  <td>414</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Admission;</pre></td>
+</tr><tr class="source-covered">
+  <td>415</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>416</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>417</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::GetPreparedResizeParticipatingManagers(</pre></td>
+</tr><tr class="source-neutral">
+  <td>418</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonPreparedInventoryResize&amp; InAdmission,</pre></td>
+</tr><tr class="source-neutral">
+  <td>419</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;UHorizonInventoryBaseManagerComponent*&gt;&amp; OutManagers) const</pre></td>
+</tr><tr class="source-uncovered">
+  <td>420</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>421</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>422</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { InAdmission.OwnedOperation-&gt;GetParticipatingManagers(OutManagers); }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>423</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>424</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>425</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::GetPreparedResizeOwnedContainerRoutes(</pre></td>
+</tr><tr class="source-neutral">
+  <td>426</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonPreparedInventoryResize&amp; InAdmission,</pre></td>
+</tr><tr class="source-neutral">
+  <td>427</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;FHorizonInventoryOwnedContainerRoute&gt;&amp; OutRoutes) const</pre></td>
+</tr><tr class="source-uncovered">
+  <td>428</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>429</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    OutRoutes.Append(InAdmission.OwnedRoutes);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>430</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>431</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>432</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::SetPreparedResizeWeightRoutes(</pre></td>
+</tr><tr class="source-neutral">
+  <td>433</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonPreparedInventoryResize&amp; InAdmission,</pre></td>
+</tr><tr class="source-neutral">
+  <td>434</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const TArray&lt;FHorizonInventoryOwnedContainerRoute&gt;&amp; InRoutes,</pre></td>
+</tr><tr class="source-neutral">
+  <td>435</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TConstArrayView&lt;UHorizonInventoryBaseManagerComponent*&gt; InAdmittedManagers)</pre></td>
+</tr><tr class="source-covered">
+  <td>436</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>437</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    checkf(!InAdmission.bMutationAttempted &amp;&amp; !InAdmission.bFinished,</pre></td>
+</tr><tr class="source-neutral">
+  <td>438</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        TEXT(&quot;Prepared capacity weight routes must be frozen before mutation&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>439</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Route : InRoutes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>440</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>441</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (auto* Existing = InAdmission.WeightRoutes.FindByPredicate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>442</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            [&amp;Route](const auto&amp; Candidate) { return Candidate.ShellInstanceId == Route.ShellInstanceId; }))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>443</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { *Existing = Route; }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>444</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else { InAdmission.WeightRoutes.Add(Route); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>445</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>446</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // A combined owner supplies exact participants from all prepared helpers.</pre></td>
+</tr><tr class="source-neutral">
+  <td>447</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Actor membership remains closed to every other newly created component.</pre></td>
+</tr><tr class="source-covered">
+  <td>448</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto* Manager : InAdmittedManagers)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>449</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { InAdmission.AdmittedCreatedManagers-&gt;Add(Manager); }</pre></td>
+</tr><tr class="source-covered">
+  <td>450</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation) InAdmission.OwnedOperation-&gt;AdmitCompoundManagers(InAdmittedManagers);</pre></td>
+</tr><tr class="source-covered">
+  <td>451</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>452</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>453</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::SealPreparedResizePublication(</pre></td>
+</tr><tr class="source-neutral">
+  <td>454</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonPreparedInventoryResize&amp; InAdmission)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>455</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>456</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return InAdmission.bCommitted &amp;&amp; !InAdmission.bFinished &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>457</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        DoesInventoryStorageStateMatch(InAdmission.ExpectedAfterResizeStorage) &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>458</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        (!InAdmission.OwnedOperation || InAdmission.OwnedOperation-&gt;SealPublication());</pre></td>
+</tr><tr class="source-uncovered">
+  <td>459</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>460</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>461</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::IsPreparedResizeGeometryRestored(</pre></td>
+</tr><tr class="source-neutral">
+  <td>462</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonPreparedInventoryResize&amp; InAdmission) const</pre></td>
+</tr><tr class="source-uncovered">
+  <td>463</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>464</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return !InAdmission.bMutationAttempted &amp;&amp; !InAdmission.bCommitted &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>465</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.Owner == GetOwner() &amp;&amp; InAdmission.Result.BeforeCapacity == GetInventorySlotSize() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>466</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.BeforeGrid == GetResizeGridGeometry() &amp;&amp; CountPolicy == InAdmission.BeforeCountPolicy &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>467</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        DoesInventoryStorageStateMatch(InAdmission.BeforeStorage);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>468</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>469</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>470</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::IsPreparedResizeDirtyStateEquivalent(</pre></td>
+</tr><tr class="source-neutral">
+  <td>471</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonPreparedInventoryResize&amp; InAdmission) const</pre></td>
+</tr><tr class="source-covered">
+  <td>472</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>473</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!InAdmission.bCommitted || !InAdmission.bFinished || !IsValid(InAdmission.Owner) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>474</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.Owner != GetOwner() || !InAdmission.Owner-&gt;HasAuthority() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>475</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.Owner-&gt;IsActorBeingDestroyed() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>476</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        CountPolicy != InAdmission.BeforeCountPolicy || WeightPolicy != InAdmission.BeforeWeightPolicy ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>477</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        GetInventorySlotSize() != InAdmission.Result.BeforeCapacity ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>478</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        GetResizeGridGeometry() != InAdmission.BeforeGrid ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>479</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !DoesInventoryStorageStateMatch(InAdmission.BeforeStorage) ||</pre></td>
+</tr><tr class="source-covered">
+  <td>480</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InventoryContainer.NumFreeSlot != InAdmission.BeforeContainer.NumFreeSlot ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>481</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InventoryContainer.SlotDatas.Num() != InAdmission.BeforeContainer.SlotDatas.Num())</pre></td>
+</tr><tr class="source-covered">
+  <td>482</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>483</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>484</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Compound outputs and reservations need their own observer equivalence proof.</pre></td>
+</tr><tr class="source-neutral">
+  <td>485</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.bHasEquipmentPlan || !InAdmission.RemovalDeltas.IsEmpty() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>486</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !InAdmission.OwnedRoutes.IsEmpty() || !InAdmission.WeightRoutes.IsEmpty() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>487</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        (InAdmission.AdmittedCreatedManagers &amp;&amp; !InAdmission.AdmittedCreatedManagers-&gt;IsEmpty()) ||</pre></td>
+</tr><tr class="source-covered">
+  <td>488</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !InAdmission.AreWeightInputsCurrent || !InAdmission.AreWeightInputsCurrent() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>489</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        LegacyInventoryPlacementAdapterItems.Num() != InAdmission.BeforeAdapterItems.Num())</pre></td>
+</tr><tr class="source-neutral">
+  <td>490</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>491</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Actor : InAdmission.Prepared)</pre></td>
+</tr><tr class="source-neutral">
+  <td>492</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>493</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Actor.Get()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>494</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>495</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Item : InAdmission.BeforeAdapterItems)</pre></td>
+</tr><tr class="source-neutral">
+  <td>496</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>497</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!LegacyInventoryPlacementAdapterItems.Contains(Item)) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>498</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>499</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;const UHorizonInventoryItemInstance*&gt; PreparedItems;</pre></td>
+</tr><tr class="source-covered">
+  <td>500</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    PreparedItems.Reserve(InAdmission.Inputs.Num());</pre></td>
+</tr><tr class="source-covered">
+  <td>501</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FResizeItemInput&amp; Input : InAdmission.Inputs) { PreparedItems.Add(Input.Item); }</pre></td>
+</tr><tr class="source-covered">
+  <td>502</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; InAdmission.BeforeContainer.SlotDatas.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>503</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>504</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto&amp; BeforeSlot = InAdmission.BeforeContainer.SlotDatas[Index];</pre></td>
+</tr><tr class="source-covered">
+  <td>505</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto&amp; CurrentSlot = InventoryContainer.SlotDatas[Index];</pre></td>
+</tr><tr class="source-covered">
+  <td>506</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (CurrentSlot.SlotID != BeforeSlot.SlotID || CurrentSlot.ItemInstance != BeforeSlot.ItemInstance ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>507</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            (CurrentSlot.ItemInstance &amp;&amp; !PreparedItems.Contains(CurrentSlot.ItemInstance)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>508</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>509</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>510</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FResizeItemInput&amp; Input : InAdmission.Inputs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>511</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>512</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const UHorizonInventoryItemInstance* Item = Input.Item;</pre></td>
+</tr><tr class="source-neutral">
+  <td>513</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Item) || Input.bReserved || HasInventoryOwnedContainerReservation(Item) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>514</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetGameItemData() != Input.Data ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>515</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetGameItemDefinition().RegistryId != Input.Data.ItemDefinition.RegistryId ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>516</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetInstanceId() != Input.Id || Item-&gt;GetIntrinsicFragments() != Input.Fragments ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>517</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CreatedTime != Input.Created || Item-&gt;LastModifiedTime != Input.Modified ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>518</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetOuter() != Input.Outer || Item-&gt;GetFName() != Input.Name ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>519</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CachedInventoryManager != Input.CachedManager || Item-&gt;CachedOccupiedInventorySlotIDs != Input.CachedSlots ||</pre></td>
+</tr><tr class="source-covered">
+  <td>520</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            IsReplicatedSubObjectRegistered(Item) != Input.bRegistered ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>521</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            !DoesInventoryOperationLayoutStateMatch(Item, Input.Layout))</pre></td>
+</tr><tr class="source-neutral">
+  <td>522</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>523</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>524</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>525</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>526</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>527</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>bool UHorizonInventoryBaseManagerComponent::ValidatePreparedResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>528</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonPreparedInventoryResize&amp; InAdmission, bool bAfterRemoval, bool bAfterEquipment) const</pre></td>
+</tr><tr class="source-covered">
+  <td>529</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>530</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.bFinished || InAdmission.bMutationAttempted ||</pre></td>
+</tr><tr class="source-covered">
+  <td>531</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !InAdmission.AreWeightInputsCurrent || !InAdmission.AreWeightInputsCurrent())</pre></td>
+</tr><tr class="source-covered">
+  <td>532</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>533</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationResult&amp; Result = InAdmission.Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>534</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FInstancedStruct&amp; ExpectedStorage = bAfterRemoval</pre></td>
+</tr><tr class="source-neutral">
+  <td>535</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? InAdmission.ExpectedAfterRemovalStorage : InAdmission.BeforeStorage;</pre></td>
+</tr><tr class="source-covered">
+  <td>536</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!DoesInventoryStorageStateMatch(ExpectedStorage)) { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>537</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryContainer BeforeContainer = InAdmission.BeforeContainer;</pre></td>
+</tr><tr class="source-covered">
+  <td>538</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bAfterRemoval)</pre></td>
+</tr><tr class="source-neutral">
+  <td>539</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>540</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const FHorizonInventoryItemDelta&amp; Delta : InAdmission.RemovalDeltas)</pre></td>
+</tr><tr class="source-neutral">
+  <td>541</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>542</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Delta.AfterAmount != 0) { continue; }</pre></td>
+</tr><tr class="source-covered">
+  <td>543</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            for (int32 Slot : Delta.BeforeSlotIDs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>544</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-covered">
+  <td>545</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (!BeforeContainer.SlotDatas.IsValidIndex(Slot) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>546</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    BeforeContainer.SlotDatas[Slot].ItemInstance != Delta.Item) { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>547</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                BeforeContainer.SlotDatas[Slot].ItemInstance = nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>548</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                ++BeforeContainer.NumFreeSlot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>549</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>550</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>551</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>552</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    bool bCurrent = IsValid(InAdmission.Owner) &amp;&amp; InAdmission.Owner == GetOwner() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>553</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.Owner-&gt;HasAuthority() &amp;&amp; Result.BeforeCapacity == GetInventorySlotSize() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>554</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.BeforeGrid == GetResizeGridGeometry() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>555</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InventoryContainer.NumFreeSlot == BeforeContainer.NumFreeSlot &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>556</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InventoryContainer.SlotDatas.Num() == BeforeContainer.SlotDatas.Num();</pre></td>
+</tr><tr class="source-covered">
+  <td>557</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; bCurrent &amp;&amp; Index &lt; BeforeContainer.SlotDatas.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>558</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>559</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        bCurrent = InventoryContainer.SlotDatas[Index].SlotID == BeforeContainer.SlotDatas[Index].SlotID &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>560</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            InventoryContainer.SlotDatas[Index].ItemInstance == BeforeContainer.SlotDatas[Index].ItemInstance;</pre></td>
+</tr><tr class="source-neutral">
+  <td>561</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>562</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const FResizeItemInput&amp; Input : InAdmission.Inputs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>563</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>564</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const UHorizonInventoryItemInstance* Item = Input.Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>565</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FHorizonInventoryItemDelta* Removal = bAfterRemoval</pre></td>
+</tr><tr class="source-neutral">
+  <td>566</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ? InAdmission.RemovalDeltas.FindByPredicate([Item](const FHorizonInventoryItemDelta&amp; Delta)</pre></td>
+</tr><tr class="source-neutral">
+  <td>567</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                { return Delta.Item == Item; }) : nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>568</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonGameItemData ExpectedData = Input.Data;</pre></td>
+</tr><tr class="source-covered">
+  <td>569</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Removal) { ExpectedData.Amount = Removal-&gt;AfterAmount; }</pre></td>
+</tr><tr class="source-covered">
+  <td>570</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        bCurrent = bCurrent &amp;&amp; IsValid(Item) &amp;&amp; Item-&gt;GetGameItemData() == ExpectedData &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>571</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetInstanceId() == Input.Id &amp;&amp; Item-&gt;GetIntrinsicFragments() == Input.Fragments &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>572</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CreatedTime == Input.Created &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>573</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            (Removal ? Item-&gt;LastModifiedTime &gt; Input.Modified : Item-&gt;LastModifiedTime == Input.Modified) &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>574</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetOuter() == Input.Outer &amp;&amp; Item-&gt;GetFName() == Input.Name &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>575</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CachedInventoryManager == Input.CachedManager &amp;&amp; Item-&gt;CachedOccupiedInventorySlotIDs == Input.CachedSlots &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>576</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            IsReplicatedSubObjectRegistered(Item) == Input.bRegistered &amp;&amp; DoesInventoryOperationLayoutStateMatch(Item, Input.Layout);</pre></td>
+</tr><tr class="source-neutral">
+  <td>577</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>578</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; bCurrent &amp;&amp; Index &lt; InAdmission.Prepared.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>579</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>580</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Result.ItemDeltas[Index].AfterInventory)</pre></td>
+</tr><tr class="source-neutral">
+  <td>581</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>582</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            FHorizonInventoryRemoveItemParam Drop;</pre></td>
+</tr><tr class="source-neutral">
+  <td>583</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Drop.bDropRemovedItem = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>584</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            bCurrent = IsValid(InAdmission.Prepared[Index].Get()) &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>585</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                !InAdmission.Prepared[Index]-&gt;IsActorBeingDestroyed() &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>586</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                CanRemoveItemInstance(Result.ItemDeltas[Index].Item, Drop);</pre></td>
+</tr><tr class="source-neutral">
+  <td>587</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>588</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>589</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!bCurrent) { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>590</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation &amp;&amp; !InAdmission.OwnedOperation-&gt;ValidatePrepared())</pre></td>
+</tr><tr class="source-neutral">
+  <td>591</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>592</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult WeightPlan = InAdmission.WeightPlan;</pre></td>
+</tr><tr class="source-covered">
+  <td>593</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bAfterEquipment) { WeightPlan.EquipmentResult.Deltas.Reset(); }</pre></td>
+</tr><tr class="source-covered">
+  <td>594</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return ValidateInventoryWeightProjectionWithRoutes(InAdmission.Request, WeightPlan, InAdmission.WeightRoutes);</pre></td>
+</tr><tr class="source-covered">
+  <td>595</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>596</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>597</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>FHorizonInventoryOperationResult UHorizonInventoryBaseManagerComponent::CommitPreparedResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>598</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonPreparedInventoryResize&amp; InAdmission, bool bDeferPublication)</pre></td>
+</tr><tr class="source-covered">
+  <td>599</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>600</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult&amp; Result = InAdmission.Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>601</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const auto Fail = [&amp;](EHorizonInventoryOperationError Error)</pre></td>
+</tr><tr class="source-neutral">
+  <td>602</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>603</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        AbortPreparedResizeOperation(InAdmission);</pre></td>
+</tr><tr class="source-neutral">
+  <td>604</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Status = EHorizonInventoryOperationStatus::RolledBack;</pre></td>
+</tr><tr class="source-neutral">
+  <td>605</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.Error = Error;</pre></td>
+</tr><tr class="source-neutral">
+  <td>606</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.AfterCapacity = Result.BeforeCapacity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>607</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Result.ItemDeltas.Reset();</pre></td>
+</tr><tr class="source-neutral">
+  <td>608</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        return Result;</pre></td>
+</tr><tr class="source-neutral">
+  <td>609</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>610</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!ValidatePreparedResizeOperation(InAdmission, !InAdmission.RemovalDeltas.IsEmpty(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>611</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        InAdmission.bHasEquipmentPlan))</pre></td>
+</tr><tr class="source-covered">
+  <td>612</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Fail(EHorizonInventoryOperationError::StaleAdmission); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>613</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationRequest&amp; InRequest = InAdmission.Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>614</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const ERenameFlags TransferFlags = static_cast&lt;ERenameFlags&gt;(REN_DontCreateRedirectors | REN_NonTransactional);</pre></td>
+</tr><tr class="source-neutral">
+  <td>615</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>616</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // Geometry, cells and overflow actors are fully prepared before any owner effect.</pre></td>
+</tr><tr class="source-covered">
+  <td>617</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InAdmission.bMutationAttempted = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>618</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    CommitResizeGeometry(InRequest);</pre></td>
+</tr><tr class="source-covered">
+  <td>619</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InstallPreparedInventoryStorageState(MoveTemp(InAdmission.PreparedStorage));</pre></td>
+</tr><tr class="source-covered">
+  <td>620</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; Result.ItemDeltas.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>621</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>622</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const FHorizonInventoryItemDelta&amp; Delta = Result.ItemDeltas[Index];</pre></td>
+</tr><tr class="source-neutral">
+  <td>623</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        UHorizonInventoryItemInstance* Item = Delta.Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>624</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!Delta.AfterInventory)</pre></td>
+</tr><tr class="source-neutral">
+  <td>625</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>626</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (IsReplicatedSubObjectRegistered(Item)) { RemoveReplicatedSubObject(Item); }</pre></td>
+</tr><tr class="source-covered">
+  <td>627</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const bool bTransferred = Item-&gt;Rename(nullptr, InAdmission.Prepared[Index].Get(), TransferFlags);</pre></td>
+</tr><tr class="source-covered">
+  <td>628</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (!bTransferred) { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-covered">
+  <td>629</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;OnGameItemAmountChangedEvent.RemoveAll(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>630</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;OnGameItemAmountChangedEventNative.RemoveAll(this);</pre></td>
+</tr><tr class="source-covered">
+  <td>631</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            ClearLegacyInventoryPlacementAdapter(Item);</pre></td>
+</tr><tr class="source-neutral">
+  <td>632</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>633</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (Delta.BeforeSlotIDs != Delta.AfterSlotIDs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>634</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>635</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            const FDateTime Now = FDateTime::Now();</pre></td>
+</tr><tr class="source-covered">
+  <td>636</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;LastModifiedTime = Now &gt; Item-&gt;LastModifiedTime ? Now : Item-&gt;LastModifiedTime + FTimespan(1LL);</pre></td>
+</tr><tr class="source-neutral">
+  <td>637</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>638</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>639</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    // A virtual custody transfer must preserve the admitted physical shell.</pre></td>
+</tr><tr class="source-covered">
+  <td>640</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; InAdmission.Inputs.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>641</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>642</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto&amp; Input = InAdmission.Inputs[Index];</pre></td>
+</tr><tr class="source-covered">
+  <td>643</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto&amp; Delta = Result.ItemDeltas[Index];</pre></td>
+</tr><tr class="source-covered">
+  <td>644</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        const auto* Item = Input.Item;</pre></td>
+</tr><tr class="source-neutral">
+  <td>645</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Item) || Item-&gt;GetGameItemAmount() != Delta.AfterAmount ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>646</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetGameItemDefinition().RegistryId != Input.Data.ItemDefinition.RegistryId ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>647</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetInstanceId() != Input.Id || Item-&gt;GetIntrinsicFragments() != Input.Fragments ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>648</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CreatedTime != Input.Created || Item-&gt;GetFName() != Input.Name ||</pre></td>
+</tr><tr class="source-covered">
+  <td>649</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;GetOuter() != (Delta.AfterInventory ? static_cast&lt;UObject*&gt;(this) : InAdmission.Prepared[Index].Get()) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>650</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            !DoesInventoryOperationLayoutStateMatch(Item, Input.Layout))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>651</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>652</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>653</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryWeightQueryResult WeightFailure;</pre></td>
+</tr><tr class="source-covered">
+  <td>654</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation &amp;&amp; !InAdmission.OwnedOperation-&gt;ValidatePrepared(&amp;WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>655</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-covered">
+  <td>656</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation)</pre></td>
+</tr><tr class="source-neutral">
+  <td>657</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>658</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (InAdmission.bHasEquipmentPlan) { InAdmission.OwnedOperation-&gt;ApplyPreparedNoFail(); }</pre></td>
+</tr><tr class="source-covered">
+  <td>659</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        else if (!InAdmission.OwnedOperation-&gt;Apply(WeightFailure))</pre></td>
+</tr><tr class="source-uncovered">
+  <td>660</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>661</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>662</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;FGuid&gt; AppliedShellIds;</pre></td>
+</tr><tr class="source-covered">
+  <td>663</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto&amp; Route : InAdmission.OwnedRoutes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>664</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>665</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Route.bApplied = true;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>666</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        AppliedShellIds.Add(Route.ShellInstanceId);</pre></td>
+</tr><tr class="source-neutral">
+  <td>667</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>668</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto&amp; Route : InAdmission.WeightRoutes)</pre></td>
+</tr><tr class="source-covered">
+  <td>669</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { if (AppliedShellIds.Contains(Route.ShellInstanceId)) { Route.bApplied = true; } }</pre></td>
+</tr><tr class="source-covered">
+  <td>670</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    RefreshLegacyInventoryPlacementAdapters();</pre></td>
+</tr><tr class="source-covered">
+  <td>671</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonInventoryOperationResult WeightPlan = InAdmission.WeightPlan;</pre></td>
+</tr><tr class="source-covered">
+  <td>672</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.bHasEquipmentPlan) { WeightPlan.EquipmentResult.Deltas.Reset(); }</pre></td>
+</tr><tr class="source-covered">
+  <td>673</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const bool bWeightValid = bDeferPublication</pre></td>
+</tr><tr class="source-neutral">
+  <td>674</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ? ValidateInventoryWeightProjectionWithRoutes(InRequest, WeightPlan, InAdmission.WeightRoutes, &amp;WeightFailure)</pre></td>
+</tr><tr class="source-neutral">
+  <td>675</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        : ValidateCurrentInventoryWeights(&amp;WeightFailure);</pre></td>
+</tr><tr class="source-neutral">
+  <td>676</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!DoesInventoryStorageStateMatch(InAdmission.ExpectedAfterResizeStorage) ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>677</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        !InAdmission.AreWeightInputsCurrent() ||</pre></td>
+</tr><tr class="source-covered">
+  <td>678</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        (InAdmission.OwnedOperation &amp;&amp; !InAdmission.OwnedOperation-&gt;ValidateApplied(&amp;WeightFailure)) || !bWeightValid)</pre></td>
+</tr><tr class="source-covered">
+  <td>679</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>680</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-covered">
+  <td>681</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bFailInventoryOperationBeforePublishForAutomationTest ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>682</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ShouldFailInventoryOperationAfterMutationStepForAutomationTest())</pre></td>
+</tr><tr class="source-neutral">
+  <td>683</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { return Fail(EHorizonInventoryOperationError::CommitFailed); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>684</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>#endif</pre></td>
+</tr><tr class="source-covered">
+  <td>685</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InAdmission.bCommitted = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>686</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.Status = EHorizonInventoryOperationStatus::Committed;</pre></td>
+</tr><tr class="source-neutral">
+  <td>687</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    Result.Error = EHorizonInventoryOperationError::None;</pre></td>
+</tr><tr class="source-covered">
+  <td>688</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (!bDeferPublication) { FinishPreparedResizeOperation(InAdmission); }</pre></td>
+</tr><tr class="source-covered">
+  <td>689</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    return Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>690</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>691</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>692</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::AbortPreparedResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>693</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonPreparedInventoryResize&amp; InAdmission)</pre></td>
+</tr><tr class="source-covered">
+  <td>694</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>695</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    checkf(!InAdmission.bFinished, TEXT(&quot;Published resize cannot be aborted&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>696</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation) { InAdmission.OwnedOperation-&gt;Rollback(); }</pre></td>
+</tr><tr class="source-covered">
+  <td>697</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.bMutationAttempted)</pre></td>
+</tr><tr class="source-neutral">
+  <td>698</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>699</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        FHorizonInventoryOperationRequest RestoreRequest;</pre></td>
+</tr><tr class="source-neutral">
+  <td>700</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        RestoreRequest.Operation = EHorizonInventoryOperationType::Resize;</pre></td>
+</tr><tr class="source-covered">
+  <td>701</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        RestoreRequest.TargetCapacity = InAdmission.Result.BeforeCapacity;</pre></td>
+</tr><tr class="source-neutral">
+  <td>702</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        RestoreRequest.TargetGridSize = InAdmission.BeforeGrid;</pre></td>
+</tr><tr class="source-covered">
+  <td>703</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        CommitResizeGeometry(RestoreRequest);</pre></td>
+</tr><tr class="source-covered">
+  <td>704</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        WeightPolicy = InAdmission.BeforeWeightPolicy;</pre></td>
+</tr><tr class="source-neutral">
+  <td>705</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        CountPolicy = InAdmission.BeforeCountPolicy;</pre></td>
+</tr><tr class="source-covered">
+  <td>706</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        LegacyInventoryPlacementAdapterItems = InAdmission.BeforeAdapterItems;</pre></td>
+</tr><tr class="source-covered">
+  <td>707</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (const FResizeItemInput&amp; Input : InAdmission.Inputs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>708</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>709</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            UHorizonInventoryItemInstance* Item = Input.Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>710</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (Item-&gt;GetOuter() != Input.Outer || Item-&gt;GetFName() != Input.Name)</pre></td>
+</tr><tr class="source-neutral">
+  <td>711</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>712</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                const bool bRestored = Item-&gt;Rename(*Input.Name.ToString(), Input.Outer,</pre></td>
+</tr><tr class="source-neutral">
+  <td>713</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                    static_cast&lt;ERenameFlags&gt;(REN_DontCreateRedirectors | REN_NonTransactional | REN_DoNotDirty));</pre></td>
+</tr><tr class="source-uncovered">
+  <td>714</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                checkf(bRestored, TEXT(&quot;Failed to restore prepared resize item custody&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>715</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-covered">
+  <td>716</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;RestoreInventoryOperationState(Input.Data, Input.Id, Input.Fragments);</pre></td>
+</tr><tr class="source-covered">
+  <td>717</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CreatedTime = Input.Created;</pre></td>
+</tr><tr class="source-neutral">
+  <td>718</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;LastModifiedTime = Input.Modified;</pre></td>
+</tr><tr class="source-covered">
+  <td>719</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            RestoreInventoryOperationLayoutState(Item, Input.Layout);</pre></td>
+</tr><tr class="source-covered">
+  <td>720</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CachedInventoryManager = Input.CachedManager;</pre></td>
+</tr><tr class="source-covered">
+  <td>721</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;CachedOccupiedInventorySlotIDs = Input.CachedSlots;</pre></td>
+</tr><tr class="source-covered">
+  <td>722</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;OnGameItemAmountChangedEvent = Input.AmountChanged;</pre></td>
+</tr><tr class="source-covered">
+  <td>723</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            Item-&gt;OnGameItemAmountChangedEventNative = Input.AmountChangedNative;</pre></td>
+</tr><tr class="source-covered">
+  <td>724</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            if (IsReplicatedSubObjectRegistered(Item) != Input.bRegistered)</pre></td>
+</tr><tr class="source-neutral">
+  <td>725</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>726</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                if (Input.bRegistered) { AddInventoryReplicatedSubObject(Item); }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>727</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>                else { RemoveReplicatedSubObject(Item); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>728</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>729</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>730</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        // Restore accepted item layouts before the complete committed storage/projection.</pre></td>
+</tr><tr class="source-covered">
+  <td>731</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        RestoreInventoryStorageState(InAdmission.BeforeStorage);</pre></td>
+</tr><tr class="source-neutral">
+  <td>732</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>733</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (const auto&amp; Actor : InAdmission.Prepared)</pre></td>
+</tr><tr class="source-covered">
+  <td>734</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { if (IsValid(Actor.Get())) { Actor-&gt;Destroy(); } }</pre></td>
+</tr><tr class="source-covered">
+  <td>735</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TSet&lt;FGuid&gt; AbortedShellIds;</pre></td>
+</tr><tr class="source-covered">
+  <td>736</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto&amp; Route : InAdmission.OwnedRoutes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>737</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>738</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        Route.bApplied = false;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>739</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        AbortedShellIds.Add(Route.ShellInstanceId);</pre></td>
+</tr><tr class="source-neutral">
+  <td>740</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>741</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto&amp; Route : InAdmission.WeightRoutes)</pre></td>
+</tr><tr class="source-uncovered">
+  <td>742</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    { if (AbortedShellIds.Contains(Route.ShellInstanceId)) { Route.bApplied = false; } }</pre></td>
+</tr><tr class="source-covered">
+  <td>743</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InAdmission.bMutationAttempted = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>744</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InAdmission.bCommitted = false;</pre></td>
+</tr><tr class="source-covered">
+  <td>745</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>746</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>747</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>void UHorizonInventoryBaseManagerComponent::FinishPreparedResizeOperation(</pre></td>
+</tr><tr class="source-neutral">
+  <td>748</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    FHorizonPreparedInventoryResize&amp; InAdmission, bool bPublishOperation)</pre></td>
+</tr><tr class="source-covered">
+  <td>749</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>750</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    checkf(InAdmission.bCommitted, TEXT(&quot;Prepared resize must commit before publication&quot;));</pre></td>
+</tr><tr class="source-covered">
+  <td>751</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.bFinished) { return; }</pre></td>
+</tr><tr class="source-covered">
+  <td>752</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;UHorizonInventoryBaseManagerComponent*&gt; Participants;</pre></td>
+</tr><tr class="source-covered">
+  <td>753</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    GetPreparedResizeParticipatingManagers(InAdmission, Participants);</pre></td>
+</tr><tr class="source-covered">
+  <td>754</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    TArray&lt;TStrongObjectPtr&lt;UHorizonInventoryBaseManagerComponent&gt;&gt; PublicationGuards;</pre></td>
+</tr><tr class="source-covered">
+  <td>755</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (auto* Manager : Participants)</pre></td>
+</tr><tr class="source-neutral">
+  <td>756</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>757</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!IsValid(Manager)) { continue; }</pre></td>
+</tr><tr class="source-uncovered">
+  <td>758</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        PublicationGuards.Emplace(Manager);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>759</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        ++Manager-&gt;InventoryOperationDepth;</pre></td>
+</tr><tr class="source-neutral">
+  <td>760</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>761</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    ON_SCOPE_EXIT</pre></td>
+</tr><tr class="source-neutral">
+  <td>762</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>763</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        for (int32 Index = PublicationGuards.Num() - 1; Index &gt;= 0; --Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>764</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        { if (IsValid(PublicationGuards[Index].Get())) --PublicationGuards[Index]-&gt;InventoryOperationDepth; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>765</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>766</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (InAdmission.OwnedOperation) { InAdmission.OwnedOperation-&gt;FinishCommit(); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>767</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    InAdmission.bFinished = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>768</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    const FHorizonInventoryOperationResult&amp; Result = InAdmission.Result;</pre></td>
+</tr><tr class="source-covered">
+  <td>769</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; InAdmission.Prepared.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>770</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>771</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (InAdmission.Prepared[Index])</pre></td>
+</tr><tr class="source-neutral">
+  <td>772</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>773</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            InAdmission.Prepared[Index]-&gt;CommitPreparedDrop(Result.ItemDeltas[Index].Item);</pre></td>
+</tr><tr class="source-covered">
+  <td>774</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            InAdmission.Prepared[Index]-&gt;OnDropItem();</pre></td>
+</tr><tr class="source-neutral">
+  <td>775</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>776</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>777</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    for (int32 Index = 0; Index &lt; InAdmission.Prepared.Num(); ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>778</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>779</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (!InAdmission.Prepared[Index]) { continue; }</pre></td>
+</tr><tr class="source-covered">
+  <td>780</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OnDropItemEvent.Broadcast(InAdmission.Prepared[Index].Get());</pre></td>
+</tr><tr class="source-covered">
+  <td>781</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        OnDropItemEventNative.Broadcast(InAdmission.Prepared[Index].Get());</pre></td>
+</tr><tr class="source-neutral">
+  <td>782</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        // A combined owner publishes its canonical batch instead of legacy removals.</pre></td>
+</tr><tr class="source-covered">
+  <td>783</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        if (bPublishOperation &amp;&amp; bBroadcastOnRemoveItem)</pre></td>
+</tr><tr class="source-neutral">
+  <td>784</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>785</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            OnRemoveItemEvent.Broadcast(Result.ItemDeltas[Index].Item, Result.ItemDeltas[Index].BeforeAmount);</pre></td>
+</tr><tr class="source-covered">
+  <td>786</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>            OnRemoveItemEventNative.Broadcast(Result.ItemDeltas[Index].Item, Result.ItemDeltas[Index].BeforeAmount);</pre></td>
+</tr><tr class="source-neutral">
+  <td>787</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>788</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>789</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    OnSlotSizeChangedEvent.Broadcast(Result.BeforeCapacity, Result.AfterCapacity);</pre></td>
+</tr><tr class="source-covered">
+  <td>790</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    OnSlotSizeChangedEventNative.Broadcast(Result.BeforeCapacity, Result.AfterCapacity);</pre></td>
+</tr><tr class="source-covered">
+  <td>791</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>    if (bPublishOperation) { PublishInventoryOperation(Result, &amp;InAdmission); }</pre></td>
+</tr><tr class="source-covered">
+  <td>792</td>
+  <td class="blame-cell no-blame">2</td>
+  <td class="blame-cell blame">—</td>
+  <td><pre>}</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventory\Private\Component\HorizonInventoryCapacityOperation.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Plugins\HorizonRPG\Source\InventorySystem\HorizonInventory\Private\Component\HorizonInventoryCapacityOperation.cpp</code></li><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\InventorySystem\HorizonInventory\Private\Component\HorizonInventoryCapacityOperation.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/plugins-horizonrpg-source-inventorysystem-1a1d0730aaf9.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

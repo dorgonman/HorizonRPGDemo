@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AHorizonWeightDemoInventoryActor Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               
+    .blame-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .blame-toggle label { font-size: 13px; cursor: pointer; user-select: none; }
+    .source-table .blame { display: none; }
+    .source-table.blame-on .blame { display: table-cell; }
+    .source-table.blame-on .no-blame { display: none; }
+    .blame-cell { font-size: 11px; color: var(--muted); min-width: 140px; max-width: 200px; }
+    .blame-cell span { display: block; }
+    .blame-summary { color: var(--accent); font-size: 11px; }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>AHorizonWeightDemoInventoryActor</h1>
+        <p>Source/HorizonRPGDemo/Private/GameFramework/HorizonWeightDemoInventoryActor.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 7849.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Source/HorizonRPGDemo</a><span class="sep">/</span><span>AHorizonWeightDemoInventoryActor</span></nav>
+<div class="last-mod"><span>Last modified by <strong>dorgon.chang</strong> on 2026-10-06 · <a href="http[redacted-path]" target="_blank" rel="noopener">4da5b59</a></span><span class="last-mod-summary"> — [HorizonRPGDemo][Feature] [Breaking] Add weight demo (HRR-TSK-0011)</span></div>
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Source/HorizonRPGDemo</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">7849.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  <div class="blame-toggle"><input type="checkbox" id="blame-toggle"><label for="blame-toggle">Show git blame</label></div>
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;GameFramework/HorizonWeightDemoInventoryActor.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;Component/HorizonInventoryBaseManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;Component/HorizonInventoryWeightBasedManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;HorizonInventoryItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;DataTable/HorizonGameItemTableRow.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;DataRegistry.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;DataRegistrySubsystem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include &quot;Components/SceneComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>#include UE_INLINE_GENERATED_CPP_BY_NAME(HorizonWeightDemoInventoryActor)</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>AHorizonWeightDemoInventoryActor::AHorizonWeightDemoInventoryActor()</pre></td>
+</tr><tr class="source-uncovered">
+  <td>14</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>15</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    PrimaryActorTick.bCanEverTick = false;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>16</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    RootComponent = CreateDefaultSubobject&lt;USceneComponent&gt;(TEXT(&quot;Root&quot;));</pre></td>
+</tr><tr class="source-uncovered">
+  <td>17</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Inventory = CreateDefaultSubobject&lt;UHorizonInventoryWeightBasedManagerComponent&gt;(TEXT(&quot;Inventory&quot;));</pre></td>
+</tr><tr class="source-uncovered">
+  <td>18</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>void AHorizonWeightDemoInventoryActor::BeginPlay()</pre></td>
+</tr><tr class="source-uncovered">
+  <td>21</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-uncovered">
+  <td>22</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Super::BeginPlay();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>23</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    InitializeInventory();</pre></td>
+</tr><tr class="source-uncovered">
+  <td>24</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>UHorizonInventoryBaseManagerComponent* AHorizonWeightDemoInventoryActor::GetInventory() const</pre></td>
+</tr><tr class="source-covered">
+  <td>27</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>28</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    return Inventory;</pre></td>
+</tr><tr class="source-covered">
+  <td>29</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>FHorizonGameItemDefinition AHorizonWeightDemoInventoryActor::MakeDefinition(FName RowName) const</pre></td>
+</tr><tr class="source-covered">
+  <td>32</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>33</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    FHorizonGameItemDefinition Definition;</pre></td>
+</tr><tr class="source-covered">
+  <td>34</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Definition.RegistryId.RegistryType = LoadedRegistry ? LoadedRegistry-&gt;GetRegistryType() : NAME_None;</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Definition.RegistryId.ItemName = RowName;</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    return Definition;</pre></td>
+</tr><tr class="source-covered">
+  <td>37</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>UHorizonInventoryBaseManagerComponent* AHorizonWeightDemoInventoryActor::FindOwnedInventory(</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    const UHorizonInventoryItemInstance* OwnerItem, FName ContainerKey) const</pre></td>
+</tr><tr class="source-covered">
+  <td>41</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>42</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!IsValid(OwnerItem) || ContainerKey.IsNone()) { return nullptr; }</pre></td>
+</tr><tr class="source-covered">
+  <td>43</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    TArray&lt;UHorizonInventoryBaseManagerComponent*&gt; Managers;</pre></td>
+</tr><tr class="source-covered">
+  <td>44</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    GetComponents(Managers);</pre></td>
+</tr><tr class="source-covered">
+  <td>45</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    UHorizonInventoryBaseManagerComponent* Found = nullptr;</pre></td>
+</tr><tr class="source-covered">
+  <td>46</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    for (UHorizonInventoryBaseManagerComponent* Manager : Managers)</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>48</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (!IsValid(Manager) || !Manager-&gt;IsRegistered() || !Manager-&gt;IsInventoryContainerGraphParticipant())</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            continue;</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>52</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        const auto Reference = Manager-&gt;GetInventoryContainerReference();</pre></td>
+</tr><tr class="source-covered">
+  <td>53</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (Reference.OwnerItemInstanceId == OwnerItem-&gt;GetInstanceId() &amp;&amp; Reference.ContainerKey == ContainerKey)</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>55</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            if (Found || Manager-&gt;IsOwnedContainerStaged()) { return nullptr; }</pre></td>
+</tr><tr class="source-covered">
+  <td>56</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            Found = Manager;</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>59</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    return Found;</pre></td>
+</tr><tr class="source-covered">
+  <td>60</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>bool AHorizonWeightDemoInventoryActor::InitializeInventory()</pre></td>
+</tr><tr class="source-covered">
+  <td>63</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>64</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (bReady) { return true; }</pre></td>
+</tr><tr class="source-covered">
+  <td>65</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (bInitializing) { return false; }</pre></td>
+</tr><tr class="source-covered">
+  <td>66</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    TGuardValue&lt;bool&gt; Initializing(bInitializing, true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    auto Fail = [this](const FString&amp; Message)</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        InitializationError = Message;</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        UE_LOG(LogTemp, Error, TEXT(&quot;Weight Demo %s: %s&quot;), *GetName(), *Message);</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return false;</pre></td>
+</tr><tr class="source-covered">
+  <td>72</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    };</pre></td>
+</tr><tr class="source-covered">
+  <td>73</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!HasAuthority() || !Inventory) { return Fail(TEXT(&quot;An authoritative inventory actor is required.&quot;)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>74</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (Inventory-&gt;GetNumOccupiedInventorySlot() != 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>76</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return Fail(TEXT(&quot;Initialization requires a fresh inventory; reload the map after a failed seed.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>78</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    LoadedRegistry = ItemRegistry.LoadSynchronous();</pre></td>
+</tr><tr class="source-covered">
+  <td>79</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    UDataRegistrySubsystem* Subsystem = UDataRegistrySubsystem::Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!LoadedRegistry || !Subsystem || LoadedRegistry-&gt;GetRegistryType().IsNone() ||</pre></td>
+</tr><tr class="source-covered">
+  <td>81</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        !LoadedRegistry-&gt;GetItemStruct() ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        !LoadedRegistry-&gt;GetItemStruct()-&gt;IsChildOf(FHorizonGameItemTableRow::StaticStruct()))</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>84</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return Fail(TEXT(&quot;The authored item registry is missing or has the wrong row struct.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>86</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (Subsystem-&gt;GetRegistryForType(LoadedRegistry-&gt;GetRegistryType()) != LoadedRegistry &amp;&amp;</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        !Subsystem-&gt;LoadRegistryPath(ItemRegistry.ToSoftObjectPath()))</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>89</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return Fail(TEXT(&quot;The authored item registry could not be initialized.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>91</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (Subsystem-&gt;GetRegistryForType(LoadedRegistry-&gt;GetRegistryType()) != LoadedRegistry)</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>93</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return Fail(TEXT(&quot;The registry type resolves to a different asset.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>95</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (InitialItems.IsEmpty()) { return Fail(TEXT(&quot;This map actor has no authored seed items.&quot;)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>96</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    for (const auto&amp; Seed : InitialItems)</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>98</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (Seed.Amount &lt;= 0 || !MakeDefinition(Seed.RowName).GetGameItemTableRow())</pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>100</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            return Fail(FString::Printf(TEXT(&quot;Authored seed row &#x27;%s&#x27; is unavailable.&quot;), *Seed.RowName.ToString()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>102</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        for (const auto&amp; Content : Seed.Contents)</pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>104</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            if (Content.ContainerKey.IsNone() || Content.Amount &lt;= 0 ||</pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>                !MakeDefinition(Content.RowName).GetGameItemTableRow())</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>107</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>                return Fail(TEXT(&quot;An authored child-container seed is invalid or unavailable.&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>111</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Inventory-&gt;InitInventorySlot(0, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    FHorizonInventoryWeightPolicyConfig Policy;</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Policy.bEnabled = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Policy.bHasLimit = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>115</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Policy.MaxWeightUnits = MaxWeightUnits;</pre></td>
+</tr><tr class="source-covered">
+  <td>116</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    LastOperation = Inventory-&gt;SetInventoryWeightPolicyWithResult(Policy);</pre></td>
+</tr><tr class="source-covered">
+  <td>117</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!LastOperation.IsCommitted()) { return Fail(TEXT(&quot;The authored weight budget was rejected.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>119</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    for (const auto&amp; Seed : InitialItems)</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-covered">
+  <td>121</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        FHorizonInventoryOperationRequest Request;</pre></td>
+</tr><tr class="source-covered">
+  <td>122</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        Request.Operation = EHorizonInventoryOperationType::Add;</pre></td>
+</tr><tr class="source-covered">
+  <td>123</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        Request.ItemDefinition = MakeDefinition(Seed.RowName);</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        Request.Amount = Seed.Amount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        Request.AmountPolicy = EHorizonInventoryAmountPolicy::AllOrNothing;</pre></td>
+</tr><tr class="source-covered">
+  <td>126</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation = Inventory-&gt;ExecuteInventoryOperation(Request);</pre></td>
+</tr><tr class="source-covered">
+  <td>127</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (!LastOperation.IsCommitted())</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>129</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            return Fail(FString::Printf(TEXT(&quot;Public Add rejected &#x27;%s&#x27;: %s.&quot;), *Seed.RowName.ToString(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>                *StaticEnum&lt;EHorizonInventoryOperationError&gt;()-&gt;GetNameStringByValue(int64(LastOperation.Error))));</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-covered">
+  <td>132</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (Seed.Contents.IsEmpty()) { continue; }</pre></td>
+</tr><tr class="source-covered">
+  <td>133</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        const auto* Added = LastOperation.ItemDeltas.FindByPredicate([this](const auto&amp; Delta)</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            return Delta.AfterInventory == Inventory &amp;&amp; Delta.BeforeAmount == 0 &amp;&amp; Delta.AfterAmount == 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        });</pre></td>
+</tr><tr class="source-covered">
+  <td>137</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        if (!Added || !Added-&gt;Item) { return Fail(TEXT(&quot;The seeded bag did not publish one physical item.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        UHorizonInventoryItemInstance* OwnerItem = Added-&gt;Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>139</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        for (const auto&amp; Content : Seed.Contents)</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-covered">
+  <td>141</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            UHorizonInventoryBaseManagerComponent* Child = FindOwnedInventory(OwnerItem, Content.ContainerKey);</pre></td>
+</tr><tr class="source-covered">
+  <td>142</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            if (!Child) { return Fail(TEXT(&quot;Public Add did not publish the bag&#x27;s declared child container.&quot;)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>143</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            FHorizonInventoryOperationRequest Fill;</pre></td>
+</tr><tr class="source-covered">
+  <td>144</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            Fill.Operation = EHorizonInventoryOperationType::Add;</pre></td>
+</tr><tr class="source-covered">
+  <td>145</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            Fill.ItemDefinition = MakeDefinition(Content.RowName);</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            Fill.Amount = Content.Amount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            Fill.AmountPolicy = EHorizonInventoryAmountPolicy::AllOrNothing;</pre></td>
+</tr><tr class="source-covered">
+  <td>148</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            LastOperation = Child-&gt;ExecuteInventoryOperation(Fill);</pre></td>
+</tr><tr class="source-covered">
+  <td>149</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>            if (!LastOperation.IsCommitted()) { return Fail(TEXT(&quot;Public Add rejected the authored bag contents.&quot;)); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>152</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    const auto Query = Inventory-&gt;QueryInventoryWeight();</pre></td>
+</tr><tr class="source-covered">
+  <td>153</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!Query.IsWithinCapacity()) { return Fail(TEXT(&quot;The completed authored seed has an invalid weight query.&quot;)); }</pre></td>
+</tr><tr class="source-covered">
+  <td>154</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    InitializationError.Reset();</pre></td>
+</tr><tr class="source-covered">
+  <td>155</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    bReady = true;</pre></td>
+</tr><tr class="source-covered">
+  <td>156</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    return true;</pre></td>
+</tr><tr class="source-covered">
+  <td>157</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>FHorizonInventoryOperationResult AHorizonWeightDemoInventoryActor::TransferItem(</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    UHorizonInventoryItemInstance* Item, AHorizonWeightDemoInventoryActor* Target, int32 Amount)</pre></td>
+</tr><tr class="source-covered">
+  <td>161</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-covered">
+  <td>162</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    if (!bReady || !IsValid(Target) || !Target-&gt;IsReady() || Target == this)</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-uncovered">
+  <td>164</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation = FHorizonInventoryOperationResult{};</pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation.Operation = EHorizonInventoryOperationType::Transfer;</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation.Error = EHorizonInventoryOperationError::InvalidRequest;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>167</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation.RequestedAmount = Amount;</pre></td>
+</tr><tr class="source-uncovered">
+  <td>168</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        LastOperation.RemainderAmount = Amount;</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>        return LastOperation;</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-covered">
+  <td>171</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    FHorizonInventoryOperationRequest Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Request.Operation = EHorizonInventoryOperationType::Transfer;</pre></td>
+</tr><tr class="source-covered">
+  <td>173</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Request.SourceItem = Item;</pre></td>
+</tr><tr class="source-covered">
+  <td>174</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Request.TargetInventory = Target-&gt;GetInventory();</pre></td>
+</tr><tr class="source-covered">
+  <td>175</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Request.Amount = Amount;</pre></td>
+</tr><tr class="source-covered">
+  <td>176</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    Request.AmountPolicy = EHorizonInventoryAmountPolicy::AllOrNothing;</pre></td>
+</tr><tr class="source-covered">
+  <td>177</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    LastOperation = Inventory-&gt;ExecuteInventoryOperation(Request);</pre></td>
+</tr><tr class="source-uncovered">
+  <td>178</td>
+  <td class="blame-cell no-blame">0</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>    return LastOperation;</pre></td>
+</tr><tr class="source-covered">
+  <td>179</td>
+  <td class="blame-cell no-blame">1</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-06</span><span class="blame-summary">[HorizonRPGDemo][Feature] [Breaking] Add</span></td>
+  <td><pre>}</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\GameFramework\HorizonWeightDemoInventoryActor.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\GameFramework\HorizonWeightDemoInventoryActor.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

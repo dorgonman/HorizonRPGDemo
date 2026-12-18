@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "contractId": "kano-report-site-v1",
   "title": "Win64-Standalone Development Standalone Report",
-  "generatedAt": "2026-06-18T10:04:25Z",
+  "generatedAt": "2026-12-18T14:14:44Z",
   "reportRoot": "StandaloneTestReport",
   "cards": [
     {
@@ -58,17 +58,16 @@
       "id": "native-coverage-html",
       "title": "Native OpenCppCoverage HTML",
       "kind": "native-html",
-      "status": "present",
+      "status": "missing",
       "required": false,
-      "sourcePath": "Coverage/HorizonRPGDemoTest/native-html/index.html",
+      "sourcePath": "Coverage/<TestName>/native-html/index.html",
       "sourceFormat": "html",
       "evidenceRole": "supporting-report",
       "linkPolicy": {
         "relative": true,
-        "targetExists": true,
+        "targetExists": false,
         "publishWhenMissing": false
-      },
-      "href": "Coverage/HorizonRPGDemoTest/native-html/index.html"
+      }
     },
     {
       "id": "raw-gauntlet-report",

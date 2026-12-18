@@ -1,0 +1,13 @@
+classes=810
+expected_modules=
+expected_sources=
+line_elements=35628
+lines_covered=24008
+lines_valid=35628
+methods=3898
+missing_modules=
+missing_sources=
+packages=1
+path=V:\Package\Intermediate\BuildArtifacts\BuildPackage\Win64\main\5.9.0.380\Development\StandaloneTestReport\Coverage\HorizonRPGDemoTest\cobertura.xml
+reason=expected-coverage-present
+status=usable

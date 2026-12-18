@@ -1,0 +1,2364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>static void `anonymous namespace&#x27; Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               
+    .blame-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .blame-toggle label { font-size: 13px; cursor: pointer; user-select: none; }
+    .source-table .blame { display: none; }
+    .source-table.blame-on .blame { display: table-cell; }
+    .source-table.blame-on .no-blame { display: none; }
+    .blame-cell { font-size: 11px; color: var(--muted); min-width: 140px; max-width: 200px; }
+    .blame-cell span { display: block; }
+    .blame-summary { color: var(--accent); font-size: 11px; }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>static void `anonymous namespace&#x27;</h1>
+        <p>Source/HorizonRPGDemo/Private/Test/HorizonOrderedItemActions.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 10000.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Source/HorizonRPGDemo</a><span class="sep">/</span><span>static void `anonymous namespace&#x27;</span></nav>
+<div class="last-mod"><span>Last modified by <strong>dorgon.chang</strong> on 2026-10-19 · <a href="http[redacted-path]" target="_blank" rel="noopener">1b610d4</a></span><span class="last-mod-summary"> — [Demo][Refactor][Breaking] Adopt normalized definitions (HRR-FTR-0003)</span></div>
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Source/HorizonRPGDemo</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">10000.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  <div class="blame-toggle"><input type="checkbox" id="blame-toggle"><label for="blame-toggle">Show git blame</label></div>
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>// Runtime consumer evidence also runs against cooked content in packaged Gauntlet.</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonRPGDemoHealthAdmissionAction.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>#include &quot;HorizonRPGDemoLibrary.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>#include &quot;DataTable/HorizonInventoryWeightTableRowFragment.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;AbilitySystemComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Component/HorizonInventoryGridBasedManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;DataTable/HorizonGameItemTableRow.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Engine/Engine.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Engine/World.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;GameFramework/HorizonRPGDemoCharacter.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonGameItem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonGameItemLibrary.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonInventoryConsumableOperation.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonInventoryGridBasedItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;HorizonRPGDemoAttributeSet.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Serialization/MemoryReader.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Serialization/MemoryWriter.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Serialization/ObjectAndNameAsStringProxyArchive.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#include &quot;Type/HorizonGameItemData.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>namespace</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>const TCHAR* PotionTablePath = TEXT(&quot;/Game/_HorizonRPGDemo/_Subsystem/GameItem/DataTable/DT_ConsumeItem_Potion&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>class FDemoPotionFixture</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>public:</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    bool Initialize(int32 Amount = 3)</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Table = LoadObject&lt;UDataTable&gt;(nullptr, PotionTablePath);</pre></td>
+</tr><tr class="source-neutral">
+  <td>35</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!Table || !Table-&gt;FindRow&lt;FHorizonGameItemTableRow&gt;(TEXT(&quot;HealingPotion01&quot;), TEXT(&quot;DemoPotionTest&quot;)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>37</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        World = UWorld::CreateWorld(EWorldType::Game, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!World || !GEngine) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        GEngine-&gt;CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(World);</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        World-&gt;InitializeActorsForPlay(FURL{});</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        World-&gt;BeginPlay();</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Target = World-&gt;SpawnActor&lt;AHorizonRPGDemoCharacter&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!Target || !Target-&gt;HasAuthority()) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        AbilitySystem = Target-&gt;GetAbilitySystemComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!AbilitySystem) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        AbilitySystem-&gt;InitAbilityActorInfo(Target, Target);</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Attributes = Target-&gt;GetOrCreateRPGDemoAttributeSet();</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!Attributes) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        AbilitySystem-&gt;SetNumericAttributeBase(UHorizonRPGDemoAttributeSet::GetMaxHealthAttribute(), 100.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        AbilitySystem-&gt;SetNumericAttributeBase(UHorizonRPGDemoAttributeSet::GetHealthAttribute(), 40.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Attributes-&gt;SetAlive(true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Inventory = NewObject&lt;UHorizonInventoryGridBasedManagerComponent&gt;(Target);</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Target-&gt;AddInstanceComponent(Inventory);</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Inventory-&gt;RegisterComponent();</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Inventory-&gt;InitInventoryGrid(FHorizonInventoryGridBasedGridSize(4, 4), false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemDefinition Definition;</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Definition.RegistryId.ItemName = TEXT(&quot;HealingPotion01&quot;);</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Item = Cast&lt;UHorizonInventoryGridBasedItemInstance&gt;(Inventory-&gt;CreateInventoryItemInstance(</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonInventoryGridBasedItemInstance::StaticClass(), Definition, false));</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!Item) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Item-&gt;SetGameItemAmount(Amount);</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!Inventory-&gt;AddItemInstanceAtSlotID(0, Item)) { return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Request.OperationId = FGuid::NewGuid();</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Request.SourceItem = Item;</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Request.ItemTarget.SetObject(Target);</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Request.ItemTarget.SetInterface(Target);</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Request.Quantity = 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    ~FDemoPotionFixture()</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!World) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        World-&gt;EndPlay(EEndPlayReason::Quit);</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (GEngine) { GEngine-&gt;DestroyWorldContext(World); }</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        World-&gt;DestroyWorld(false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UWorld* World = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UDataTable* Table = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    AHorizonRPGDemoCharacter* Target = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>84</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UAbilitySystemComponent* AbilitySystem = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UHorizonRPGDemoAttributeSet* Attributes = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UHorizonInventoryGridBasedManagerComponent* Inventory = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    UHorizonInventoryGridBasedItemInstance* Item = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    FHorizonInventoryConsumableOperationRequest Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>92</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonCanonicalPriceDemoTest,</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    &quot;Plugin.HorizonRPGDemo.DefinitionNormalization.CanonicalPrice&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>94</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>bool FHorizonCanonicalPriceDemoTest::RunTest(const FString&amp; Parameters)</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TArray&lt;FInstancedStruct&gt; Fragments;</pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Missing optional price returns zero&quot;), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    FHorizonRPGDemoGameItemTableRowFragment Price;</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Price.ItemPrice = 73.0f;</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.Add(FInstancedStruct::Make(Price));</pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Unique canonical price is retained&quot;), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 73.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    FHorizonRPGDemoGameItemTableRowFragment Cast;</pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestTrue(TEXT(&quot;Single-entry casting utility remains available&quot;), UHorizonRPGDemoLibrary::GetItemFragment(Fragments[0], Cast));</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Casting retains the same authored value&quot;), Cast.ItemPrice, 73.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Price.ItemPrice = 41.0f;</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.Add(FInstancedStruct::Make(Price));</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Duplicate singleton prices do not select precedence&quot;), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;First conflicting value is unchanged&quot;), Fragments[0].Get&lt;FHorizonRPGDemoGameItemTableRowFragment&gt;().ItemPrice, 73.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Second conflicting value is unchanged&quot;), Fragments[1].Get&lt;FHorizonRPGDemoGameItemTableRowFragment&gt;().ItemPrice, 41.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.SetNum(1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.AddDefaulted();</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Malformed empty entry rejects the collection&quot;), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.SetNum(1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    Fragments.Add(FInstancedStruct::Make&lt;FHorizonInventoryWeightTableRowFragment&gt;());</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Inventory data cannot enter the custom-fragment family&quot;), UHorizonRPGDemoLibrary::GetItemPrice(Fragments), 0.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    TestEqual(TEXT(&quot;Invalid family rejection leaves both entries intact&quot;), Fragments.Num(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>    return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>121</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-19</span><span class="blame-summary">[Demo][Refactor][Breaking] Adopt normali</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>BEGIN_DEFINE_SPEC(FHorizonOrderedItemActionsDemoSpec,</pre></td>
+</tr><tr class="source-neutral">
+  <td>123</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    &quot;Project.HorizonRPGDemo.ItemAction.OrderedCompositePotion&quot;,</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    EAutomationTestFlags::ProductFilter | EAutomationTestFlags_ApplicationContextMask)</pre></td>
+</tr><tr class="source-covered">
+  <td>125</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>END_DEFINE_SPEC(FHorizonOrderedItemActionsDemoSpec)</pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>void FHorizonOrderedItemActionsDemoSpec::Define()</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;loads the authored external admission then GAS sequence and preserves serialization order&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        UDataTable* Table = LoadObject&lt;UDataTable&gt;(nullptr, PotionTablePath);</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FHorizonGameItemTableRow* Row = Table ? Table-&gt;FindRow&lt;FHorizonGameItemTableRow&gt;(</pre></td>
+</tr><tr class="source-neutral">
+  <td>133</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TEXT(&quot;HealingPotion01&quot;), TEXT(&quot;OrderedPotionSerialization&quot;)) : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestNotNull(TEXT(&quot;Shipped HealingPotion01 row loads&quot;), Row)) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestEqual(TEXT(&quot;Shipped potion has two real authored steps&quot;), Row-&gt;ActionSequence.Num(), 2)) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;First step is the external project health contract&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>137</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Row-&gt;ActionSequence[0].ActionType == UHorizonRPGDemoHealthAdmissionAction::StaticClass());</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;First step has exact project parameters&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Row-&gt;ActionSequence[0].Parameters.GetScriptStruct() == FHorizonRPGDemoHealthAdmissionParameters::StaticStruct());</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Final step is core GAS&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>141</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Row-&gt;ActionSequence[1].ActionType == UHorizonGameItemUseAction_ApplyGAS::StaticClass());</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto* Gas = Row-&gt;ActionSequence[1].Parameters.GetPtr&lt;FHorizonGameItemGASActionParameters&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Final GAS preserves the shipped healing effect&quot;), Gas &amp;&amp; Gas-&gt;AbilityEffectDatas.Num() == 1</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            &amp;&amp; Gas-&gt;AbilityEffectDatas[0].EffectClassPath.ToString().Contains(TEXT(&quot;GE_ConsumeItem_Potion_Heal&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemTableRow Saved = *Row;</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TArray&lt;uint8&gt; Bytes;</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FMemoryWriter Writer(Bytes);</pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FObjectAndNameAsStringProxyArchive SaveArchive(Writer, false);</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemTableRow::StaticStruct()-&gt;SerializeItem(SaveArchive, &amp;Saved, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemTableRow Restored;</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FMemoryReader Reader(Bytes);</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FObjectAndNameAsStringProxyArchive LoadArchive(Reader, true);</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemTableRow::StaticStruct()-&gt;SerializeItem(LoadArchive, &amp;Restored, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>154</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Restored step count&quot;), Restored.ActionSequence.Num(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (Restored.ActionSequence.Num() == 2)</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            for (int32 Index = 0; Index &lt; 2; ++Index)</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                TestTrue(TEXT(&quot;Author-defined position and typed payload survive serialization&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    Restored.ActionSequence[Index].ActionType == Row-&gt;ActionSequence[Index].ActionType</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    &amp;&amp; Restored.ActionSequence[Index].Parameters == Row-&gt;ActionSequence[Index].Parameters);</pre></td>
+</tr><tr class="source-neutral">
+  <td>162</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>164</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;uses the public inventory entry and heals once while reserving quantity through reentry&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>167</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>168</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FDemoPotionFixture Fixture;</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Authoritative Demo potion fixture initializes&quot;), Fixture.Initialize())) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 SuccessEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 AmountEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 HealthEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 PublishedSourceAmount = INDEX_NONE;</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        float PublishedHealth = -1.0f;</pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        EHorizonGameItemActionOutcome ReentryOutcome = EHorizonGameItemActionOutcome::Committed;</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;OnUseItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;Fixture, &amp;SuccessEvents, &amp;PublishedSourceAmount, &amp;PublishedHealth](</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                bool Success, int32 Slot, const FHorizonGameItemDefinition&amp; Definition)</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                if (Success)</pre></td>
+</tr><tr class="source-neutral">
+  <td>181</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>182</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    ++SuccessEvents;</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    PublishedSourceAmount = Fixture.Item-&gt;GetGameItemAmount();</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    PublishedHealth = Fixture.Attributes-&gt;GetHealth();</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                }</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            });</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Item-&gt;OnGameItemAmountChangedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>188</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;AmountEvents](int32 Before, int32 After) { ++AmountEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>189</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle HealthDelegate = Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>191</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                [&amp;Fixture, &amp;HealthEvents, &amp;ReentryOutcome](const FOnAttributeChangeData&amp; Data)</pre></td>
+</tr><tr class="source-neutral">
+  <td>192</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                {</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    ++HealthEvents;</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    ReentryOutcome = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request).Outcome;</pre></td>
+</tr><tr class="source-neutral">
+  <td>195</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    // Source setters are protected while the same operation owns its reservation.</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                    Fixture.Item-&gt;SetGameItemAmount(99);</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                });</pre></td>
+</tr><tr class="source-neutral">
+  <td>198</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Result = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>200</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).Remove(HealthDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>201</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Public composite operation commits&quot;), Result.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>202</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Real shipped potion heals ten health&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Quantity finalizes once after both steps&quot;), Fixture.Item-&gt;GetGameItemAmount(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One source amount event&quot;), AmountEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One health callback&quot;), HealthEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One formal successful use event&quot;), SuccessEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Formal success observes finalized quantity&quot;), PublishedSourceAmount, 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Formal success observes completed healing&quot;), PublishedHealth, 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>209</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;In-flight callback cannot report success&quot;), ReentryOutcome, EHorizonGameItemActionOutcome::Rejected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Execution record confirms final consumption&quot;), Result.ActiveEffectHandle.ExecutionRecord.bConsumed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>211</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Both authored steps are represented&quot;), Result.ActiveEffectHandle.ExecutionRecord.ActionSteps.Num(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>212</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        for (const auto&amp; Step : Result.ActiveEffectHandle.ExecutionRecord.ActionSteps)</pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>214</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestTrue(TEXT(&quot;Each authored step validated and executed&quot;), Step.bValidated &amp;&amp; Step.bExecuted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Duplicate = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>217</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Terminal duplicate returns the committed receipt&quot;), Duplicate.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>218</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate does not heal again&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>219</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate does not consume again&quot;), Fixture.Item-&gt;GetGameItemAmount(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>220</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate publishes no new event&quot;), SuccessEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>221</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonInventoryConsumableOperationResult Retained;</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Public receipt readback exists&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>223</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Fixture.Inventory-&gt;GetConsumableItemOperationResult(Fixture.Request.OperationId, Retained));</pre></td>
+</tr><tr class="source-neutral">
+  <td>224</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Retained receipt is committed&quot;), Retained.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>226</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;rejects a full-health target before GAS quantity or successful use publication&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>228</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FDemoPotionFixture Fixture;</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Demo potion fixture initializes&quot;), Fixture.Initialize())) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.AbilitySystem-&gt;SetNumericAttributeBase(UHorizonRPGDemoAttributeSet::GetHealthAttribute(), 100.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 UseEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 AmountEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 HealthEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;OnUseItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>236</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;UseEvents](bool Success, int32 Slot, const FHorizonGameItemDefinition&amp; Definition) { ++UseEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Item-&gt;OnGameItemAmountChangedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;AmountEvents](int32 Before, int32 After) { ++AmountEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle HealthDelegate = Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                [&amp;HealthEvents](const FOnAttributeChangeData&amp; Data) { ++HealthEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Result = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).Remove(HealthDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Meaningful project validation rejects&quot;), Result.Outcome, EHorizonGameItemActionOutcome::Rejected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Failure explains full target health&quot;), Result.Reason.Contains(TEXT(&quot;full health&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No healing effect applied&quot;), Fixture.Attributes-&gt;GetHealth(), 100.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No source quantity deduction&quot;), Fixture.Item-&gt;GetGameItemAmount(), 3);</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No formal use event&quot;), UseEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No source amount event&quot;), AmountEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No health callback&quot;), HealthEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Rejected operation never starts mutation&quot;), Result.ActiveEffectHandle.ExecutionRecord.bStarted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Rejected operation never marks consumption&quot;), Result.ActiveEffectHandle.ExecutionRecord.bConsumed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>255</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;prepares full-stack removal before final irreversible healing&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FDemoPotionFixture Fixture;</pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Single-item Demo potion fixture initializes&quot;), Fixture.Initialize(1))) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>260</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Result = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>261</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Full-stack operation commits&quot;), Result.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Final healing occurred&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>263</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Source quantity finalizes to zero&quot;), Fixture.Item-&gt;GetGameItemAmount(), 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Prepared full-stack removal retires inventory custody&quot;), Fixture.Inventory-&gt;ContainItemInstance(Fixture.Item));</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Duplicate = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>266</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Removed source retains duplicate receipt&quot;), Duplicate.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>267</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Removed source is not healed twice&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>268</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;rejects direct consumable use from a real committed public inventory drop&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FDemoPotionFixture Fixture;</pre></td>
+</tr><tr class="source-neutral">
+  <td>273</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Two-item Demo potion fixture initializes&quot;), Fixture.Initialize(2))) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>274</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        // The shipped potion has no actor class. Use the existing class-resolution</pre></td>
+</tr><tr class="source-neutral">
+  <td>275</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        // test seam, while the public drop still performs preparation and custody commit.</pre></td>
+</tr><tr class="source-neutral">
+  <td>276</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;SetFullItemDropActorClassForAutomationTest(AHorizonGameItem::StaticClass());</pre></td>
+</tr><tr class="source-neutral">
+  <td>277</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        AHorizonGameItem* Dropped = nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 DropEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>279</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle DropDelegate = Fixture.Inventory-&gt;OnDropItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>280</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;Dropped, &amp;DropEvents](AHorizonGameItem* Actor) { Dropped = Actor; ++DropEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>281</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const bool bDropped = Fixture.Inventory-&gt;DropItemInstance(Fixture.Item);</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;OnDropItemEventNative.Remove(DropDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Public inventory drop commits&quot;), bDropped)</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            || !TestNotNull(TEXT(&quot;Committed drop publishes the real actor&quot;), Dropped)) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One committed drop event&quot;), DropEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Dropped actor is authoritative&quot;), Dropped-&gt;HasAuthority());</pre></td>
+</tr><tr class="source-neutral">
+  <td>287</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Dropped actor completed preparation&quot;), Dropped-&gt;IsPreparingDrop());</pre></td>
+</tr><tr class="source-neutral">
+  <td>288</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Dropped actor owns the canonical potion source&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>289</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Dropped-&gt;GetGameItemInstance() == Fixture.Item &amp;&amp; Fixture.Item-&gt;GetOuter() == Dropped);</pre></td>
+</tr><tr class="source-neutral">
+  <td>290</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Committed drop removes inventory custody&quot;), Fixture.Inventory-&gt;ContainItemInstance(Fixture.Item));</pre></td>
+</tr><tr class="source-neutral">
+  <td>291</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Drop preserves both potions&quot;), Fixture.Item-&gt;GetGameItemAmount(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>292</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>293</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 UseEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>294</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 AmountEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>295</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 HealthEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>296</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle UseDelegate = Fixture.Inventory-&gt;OnUseItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>297</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;UseEvents](bool Success, int32 Slot, const FHorizonGameItemDefinition&amp; Definition) { ++UseEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>298</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle AmountDelegate = Fixture.Item-&gt;OnGameItemAmountChangedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>299</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;AmountEvents](int32 Before, int32 After) { ++AmountEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>300</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle HealthDelegate = Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>301</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>302</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                [&amp;HealthEvents](const FOnAttributeChangeData&amp; Data) { ++HealthEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>303</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TScriptInterface&lt;IHorizonGameItemContextInterface&gt; ActorOwner;</pre></td>
+</tr><tr class="source-neutral">
+  <td>304</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        ActorOwner.SetObject(Dropped);</pre></td>
+</tr><tr class="source-neutral">
+  <td>305</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        ActorOwner.SetInterface(Dropped);</pre></td>
+</tr><tr class="source-neutral">
+  <td>306</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FHorizonGameItemDefinition Definition = Fixture.Item-&gt;GetGameItemDefinition();</pre></td>
+</tr><tr class="source-neutral">
+  <td>307</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Committed consumable actor cannot advertise unreserved use&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>308</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Dropped-&gt;CanUseItem(Fixture.Request.ItemTarget));</pre></td>
+</tr><tr class="source-neutral">
+  <td>309</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Actor use rejects before any consumable action&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>310</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Dropped-&gt;UseItem(Fixture.Request.ItemTarget), EHorizonGameItemActionOutcome::Rejected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>311</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemActiveEffectHandle BlueprintResult;</pre></td>
+</tr><tr class="source-neutral">
+  <td>312</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Blueprint library use cannot bypass dropped-source consumption&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>313</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonGameItemLibrary::UseItem(ActorOwner, Definition, Fixture.Request.ItemTarget, BlueprintResult));</pre></td>
+</tr><tr class="source-neutral">
+  <td>314</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemActiveEffectHandle SourceResult;</pre></td>
+</tr><tr class="source-neutral">
+  <td>315</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Explicit dropped source cannot bypass its resource owner&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>316</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonGameItemLibrary::UseItemWithSource(</pre></td>
+</tr><tr class="source-neutral">
+  <td>317</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                ActorOwner, Definition, Fixture.Request.ItemTarget, Fixture.Item, SourceResult));</pre></td>
+</tr><tr class="source-neutral">
+  <td>318</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        for (const auto* Result : {&amp;BlueprintResult, &amp;SourceResult})</pre></td>
+</tr><tr class="source-neutral">
+  <td>319</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>320</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestEqual(TEXT(&quot;Direct dropped-source receipt is rejected&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>321</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Result-&gt;ExecutionRecord.Outcome, EHorizonGameItemActionOutcome::Rejected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>322</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestTrue(TEXT(&quot;Rejection diagnoses the prepared quantity reservation&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>323</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Result-&gt;ExecutionRecord.FailureReason.Contains(TEXT(&quot;prepared quantity reservation&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>324</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestFalse(TEXT(&quot;Direct dropped-source rejection never starts mutation&quot;), Result-&gt;ExecutionRecord.bStarted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>325</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestFalse(TEXT(&quot;Direct dropped-source rejection never marks consumption&quot;), Result-&gt;ExecutionRecord.bConsumed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>326</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>327</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Direct drop use applies no free healing&quot;), Fixture.Attributes-&gt;GetHealth(), 40.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>328</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Rejected direct use preserves both dropped potions&quot;), Fixture.Item-&gt;GetGameItemAmount(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>329</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No direct-drop health callback&quot;), HealthEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>330</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No direct-drop quantity event&quot;), AmountEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>331</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No direct-drop use publication&quot;), UseEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>332</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>333</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).Remove(HealthDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>334</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Item-&gt;OnGameItemAmountChangedEventNative.Remove(AmountDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>335</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;OnUseItemEventNative.Remove(UseDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>336</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>337</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>338</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    It(&quot;rejects direct library consumption while the public inventory operation still commits once&quot;, [this]()</pre></td>
+</tr><tr class="source-neutral">
+  <td>339</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>340</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FDemoPotionFixture Fixture;</pre></td>
+</tr><tr class="source-neutral">
+  <td>341</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        if (!TestTrue(TEXT(&quot;Two-item inventory potion fixture initializes&quot;), Fixture.Initialize(2))) { return; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>342</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 UseEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>343</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 AmountEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>344</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        int32 HealthEvents = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>345</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle UseDelegate = Fixture.Inventory-&gt;OnUseItemEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>346</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;UseEvents](bool Success, int32 Slot, const FHorizonGameItemDefinition&amp; Definition) { ++UseEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>347</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle AmountDelegate = Fixture.Item-&gt;OnGameItemAmountChangedEventNative.AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>348</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            [&amp;AmountEvents](int32 Before, int32 After) { ++AmountEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>349</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FDelegateHandle HealthDelegate = Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>350</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).AddLambda(</pre></td>
+</tr><tr class="source-neutral">
+  <td>351</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                [&amp;HealthEvents](const FOnAttributeChangeData&amp; Data) { ++HealthEvents; });</pre></td>
+</tr><tr class="source-neutral">
+  <td>352</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const FHorizonGameItemDefinition Definition = Fixture.Item-&gt;GetGameItemDefinition();</pre></td>
+</tr><tr class="source-neutral">
+  <td>353</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Library admission requires the inventory reservation owner&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>354</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonGameItemLibrary::CanUseItem(Fixture.Request.ItemTarget, Definition, Fixture.Request.ItemTarget));</pre></td>
+</tr><tr class="source-neutral">
+  <td>355</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemActiveEffectHandle BlueprintResult;</pre></td>
+</tr><tr class="source-neutral">
+  <td>356</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Blueprint library use rejects unreserved consumable execution&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>357</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonGameItemLibrary::UseItem(</pre></td>
+</tr><tr class="source-neutral">
+  <td>358</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Fixture.Request.ItemTarget, Definition, Fixture.Request.ItemTarget, BlueprintResult));</pre></td>
+</tr><tr class="source-neutral">
+  <td>359</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        FHorizonGameItemActiveEffectHandle SourceResult;</pre></td>
+</tr><tr class="source-neutral">
+  <td>360</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestFalse(TEXT(&quot;Actual inventory source does not grant a consumption capability&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>361</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonGameItemLibrary::UseItemWithSource(Fixture.Request.ItemTarget,</pre></td>
+</tr><tr class="source-neutral">
+  <td>362</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Definition, Fixture.Request.ItemTarget, Fixture.Item, SourceResult));</pre></td>
+</tr><tr class="source-neutral">
+  <td>363</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        for (const auto* Result : {&amp;BlueprintResult, &amp;SourceResult})</pre></td>
+</tr><tr class="source-neutral">
+  <td>364</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>365</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestEqual(TEXT(&quot;Direct inventory-source receipt is rejected&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>366</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Result-&gt;ExecutionRecord.Outcome, EHorizonGameItemActionOutcome::Rejected);</pre></td>
+</tr><tr class="source-neutral">
+  <td>367</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestTrue(TEXT(&quot;Rejection diagnoses the prepared quantity reservation&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>368</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>                Result-&gt;ExecutionRecord.FailureReason.Contains(TEXT(&quot;prepared quantity reservation&quot;)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>369</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestFalse(TEXT(&quot;Direct inventory-source rejection never starts mutation&quot;), Result-&gt;ExecutionRecord.bStarted);</pre></td>
+</tr><tr class="source-neutral">
+  <td>370</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            TestFalse(TEXT(&quot;Direct inventory-source rejection never marks consumption&quot;), Result-&gt;ExecutionRecord.bConsumed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>371</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>372</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Rejected library calls apply no free healing&quot;), Fixture.Attributes-&gt;GetHealth(), 40.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>373</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Rejected library calls preserve source quantity&quot;), Fixture.Item-&gt;GetGameItemAmount(), 2);</pre></td>
+</tr><tr class="source-neutral">
+  <td>374</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Rejected library calls preserve inventory custody&quot;), Fixture.Inventory-&gt;ContainItemInstance(Fixture.Item));</pre></td>
+</tr><tr class="source-neutral">
+  <td>375</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No rejected-call health callback&quot;), HealthEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>376</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No rejected-call quantity event&quot;), AmountEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>377</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;No rejected-call use publication&quot;), UseEvents, 0);</pre></td>
+</tr><tr class="source-neutral">
+  <td>378</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>379</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Result = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>380</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Reserved public inventory operation still commits&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>381</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Result.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>382</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestTrue(TEXT(&quot;Public inventory receipt confirms consumption&quot;), Result.ActiveEffectHandle.ExecutionRecord.bConsumed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>383</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Public inventory use heals exactly once&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>384</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Public inventory use consumes exactly one potion&quot;), Fixture.Item-&gt;GetGameItemAmount(), 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>385</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One public inventory health callback&quot;), HealthEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>386</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One public inventory quantity event&quot;), AmountEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>387</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;One public inventory use publication&quot;), UseEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>388</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        const auto Duplicate = Fixture.Inventory-&gt;ExecuteConsumableItemOperation(Fixture.Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>389</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Public inventory duplicate retains committed receipt&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>390</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            Duplicate.Outcome, EHorizonGameItemActionOutcome::Committed);</pre></td>
+</tr><tr class="source-neutral">
+  <td>391</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate retains once-only healing&quot;), Fixture.Attributes-&gt;GetHealth(), 50.0f);</pre></td>
+</tr><tr class="source-neutral">
+  <td>392</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate retains once-only quantity deduction&quot;), Fixture.Item-&gt;GetGameItemAmount(), 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>393</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate adds no health callback&quot;), HealthEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>394</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate adds no quantity event&quot;), AmountEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>395</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        TestEqual(TEXT(&quot;Duplicate adds no use publication&quot;), UseEvents, 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>396</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.AbilitySystem-&gt;GetGameplayAttributeValueChangeDelegate(</pre></td>
+</tr><tr class="source-neutral">
+  <td>397</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>            UHorizonRPGDemoAttributeSet::GetHealthAttribute()).Remove(HealthDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>398</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Item-&gt;OnGameItemAmountChangedEventNative.Remove(AmountDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>399</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>        Fixture.Inventory-&gt;OnUseItemEventNative.Remove(UseDelegate);</pre></td>
+</tr><tr class="source-neutral">
+  <td>400</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>    });</pre></td>
+</tr><tr class="source-neutral">
+  <td>401</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>402</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>403</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-01</span><span class="blame-summary">[HorizonRPGDemo][Feature] Author ordered</span></td>
+  <td><pre>#endif</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\Test\HorizonOrderedItemActions.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\Test\HorizonOrderedItemActions.spec.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>

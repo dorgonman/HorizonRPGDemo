@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>static void `anonymous namespace&#x27; Coverage</title>
+  <style>
+:root {
+  color-scheme: light dark;
+  --bg: #0b1020;
+  --panel: color-mix(in srgb, canvas 92%, #5b7fff 8%);
+  --panel-strong: color-mix(in srgb, canvas 84%, #5b7fff 16%);
+  --text: canvastext;
+  --muted: color-mix(in srgb, canvastext 68%, transparent);
+  --border: color-mix(in srgb, canvastext 12%, transparent);
+  --accent: #6a8cff;
+  --accent-soft: color-mix(in srgb, #6a8cff 20%, transparent);
+  --good: #1f8f4e;
+  --warn: #b98500;
+  --bad: #c13232;
+  --shadow: 0 18px 44px rgba(8, 12, 24, 0.14);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(106, 140, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, canvas 97%, #0b1020 3%), canvas 20%);
+}
+
+a { color: var(--accent); }
+code, pre { font-family: Consolas, SFMono-Regular, monospace; }
+code {
+  font-size: 0.95em;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px 48px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.08;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: var(--muted);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 90%, #6a8cff 10%);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.muted { color: var(--muted); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.card .label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card .value {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card .value.compact {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.card .detail {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.link-card {
+  display: block;
+  padding: 16px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, canvas 88%, #6a8cff 12%);
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.link-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, canvas 84%, #6a8cff 16%);
+}
+
+.link-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.link-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.coverage-report-table {
+  table-layout: fixed;
+}
+
+.coverage-report-table col.file-col { width: 62%; }
+.coverage-report-table col.name-col { width: 26%; }
+.coverage-report-table col.line-col { width: 6%; }
+.coverage-report-table col.branch-col { width: 6%; }
+
+.coverage-report-table td code {
+  display: block;
+  max-width: 100%;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: color-mix(in srgb, canvas 82%, #6a8cff 18%);
+  font-size: 13px;
+}
+
+tbody tr:hover td {
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.metric-good { color: var(--good); }
+.metric-warn { color: var(--warn); }
+.metric-bad { color: var(--bad); }
+.metric-na { color: var(--muted); }
+
+.report-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, canvas 92%, #6a8cff 8%);
+}
+
+.report-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.report-card ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumbs .sep {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 24px 16px 36px; }
+  .section { padding: 16px; }
+  th, td { padding: 9px 10px; }
+}
+.source-table td pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+               .source-covered td { background: rgba(31, 143, 78, 0.20); }
+               .source-uncovered td { background: rgba(193, 50, 50, 0.18); }
+               .source-covered td:nth-child(2) { color: #1f8f4e; font-weight: 700; }
+               .source-uncovered td:nth-child(2) { color: #c13232; font-weight: 700; }
+               .last-mod { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+               .last-mod-summary { color: var(--accent); }
+               
+    .blame-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .blame-toggle label { font-size: 13px; cursor: pointer; user-select: none; }
+    .source-table .blame { display: none; }
+    .source-table.blame-on .blame { display: table-cell; }
+    .source-table.blame-on .no-blame { display: none; }
+    .blame-cell { font-size: 11px; color: var(--muted); min-width: 140px; max-width: 200px; }
+    .blame-cell span { display: block; }
+    .blame-summary { color: var(--accent); font-size: 11px; }
+    </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kano C++ Test Reports</p>
+        <h1>static void `anonymous namespace&#x27;</h1>
+        <p>Source/HorizonRPGDemo/Private/Test/HorizonDemoDLCShutdown.spec.cpp · Per-file coverage drilldown with source embedded at report generation time when resolvable.</p>
+      </div>
+      <div class="chip-row"><span class="chip">Line: 10000.00%</span><span class="chip">Branch: N/A</span></div>
+    </header>
+    
+<nav class="breadcrumbs"><a href="../index.html">Coverage</a><span class="sep">/</span><a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Source/HorizonRPGDemo</a><span class="sep">/</span><span>static void `anonymous namespace&#x27;</span></nav>
+<div class="last-mod"><span>Last modified by <strong>dorgon.chang</strong> on 2026-10-25 · <a href="http[redacted-path]" target="_blank" rel="noopener">b9497b6</a></span><span class="last-mod-summary"> — [Demo][Feature] Prove finite original-scene DLC shutdown (HRR-TSK-0032)</span></div>
+<section class="section">
+  <h2>File overview</h2>
+  <div class="card-grid">
+    <div class="card"><span class="label">Module</span><div class="value compact">Source/HorizonRPGDemo</div></div>
+    <div class="card"><span class="label">Line coverage</span><div class="value metric-good">10000.00%</div></div>
+    <div class="card"><span class="label">Branch coverage</span><div class="value metric-na">N/A</div></div>
+  </div>
+</section>
+<section class="section">
+  <h2>Line hits</h2>
+  <div class="blame-toggle"><input type="checkbox" id="blame-toggle"><label for="blame-toggle">Show git blame</label></div>
+  <table class="source-table" id="source-table">
+    <thead><tr><th>Line</th><th class="no-blame">Hits</th><th class="blame">Blame</th><th>Code</th></tr></thead>
+    <tbody><tr class="source-neutral">
+  <td>1</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>// Opt-in caller proof in the original scene. The guard performs no retirement.</pre></td>
+</tr><tr class="source-neutral">
+  <td>2</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#if WITH_DEV_AUTOMATION_TESTS</pre></td>
+</tr><tr class="source-neutral">
+  <td>3</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;AbilitySystemComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>4</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Blueprint/UserWidget.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>5</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Component/HorizonInventoryBaseManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>6</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Component/HorizonInventorySlotBasedManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>7</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Components/Button.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>8</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Containers/Ticker.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>9</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Engine/Engine.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>10</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Engine/GameViewportClient.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>11</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Engine/World.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>12</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;EngineUtils.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>13</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;HAL/FileManager.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>14</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameFeaturesSubsystem.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>15</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameFeatureTypes.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>16</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameFramework/PlayerController.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>17</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameFramework/PlayerState.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>18</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameFramework/HorizonRPGDemoCharacter.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>19</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;GameplayEffect.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>20</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;HorizonDemoDLCSessionLibrary.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>21</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;HorizonEquipItemManagerComponent.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>22</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;HorizonInventoryItemInstance.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>23</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;HorizonInventoryOperation.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>24</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Misc/CommandLine.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>25</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Misc/AutomationTest.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>26</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Misc/FileHelper.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>27</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Misc/Parse.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>28</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Misc/Paths.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>29</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Type/HorizonGameItemInventoryDefinition.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>30</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Type/HorizonGameItemLogicalSnapshot.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>31</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;Type/HorizonInventoryLogicalSnapshot.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>32</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;UObject/UObjectIterator.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>33</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#include &quot;UObject/StrongObjectPtr.h&quot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>34</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-covered">
+  <td>35</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>IMPLEMENT_SIMPLE_AUTOMATION_TEST(FHorizonDemoDLCUnknownNativeDefault,</pre></td>
+</tr><tr class="source-neutral">
+  <td>36</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    &quot;Plugin.HorizonRPGDemo.DLCDeactivation.OpaqueNativeDefaultControl&quot;,</pre></td>
+</tr><tr class="source-covered">
+  <td>37</td>
+  <td class="blame-cell no-blame">8</td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    EAutomationTestFlags::ClientContext | EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)</pre></td>
+</tr><tr class="source-neutral">
+  <td>38</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>bool FHorizonDemoDLCUnknownNativeDefault::RunTest(const FString&amp;)</pre></td>
+</tr><tr class="source-neutral">
+  <td>39</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>40</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    if (!TestNotNull(TEXT(&quot;Actual native character defaults are loaded by this caller fixture&quot;), GetDefault&lt;AHorizonRPGDemoCharacter&gt;())) return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>41</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TStrongObjectPtr&lt;UHorizonInventoryItemInstance&gt; Owner(NewObject&lt;UHorizonInventoryItemInstance&gt;());</pre></td>
+</tr><tr class="source-neutral">
+  <td>42</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    const auto Result = FHorizonRPGContentDeactivation::InspectNewWork(TEXT(&quot;/HorizonRPGDemoDLC01/&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>43</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        *Owner, nullptr, AHorizonRPGDemoCharacter::StaticClass());</pre></td>
+</tr><tr class="source-neutral">
+  <td>44</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TestTrue(TEXT(&quot;An explicit actor-default dependency retains genuinely opaque root-motion refusal&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>45</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Result.Outcome == EHorizonRPGContentDeactivationOutcome::Blocked &amp;&amp; !Result.bCoverageComplete</pre></td>
+</tr><tr class="source-neutral">
+  <td>46</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        &amp;&amp; Result.Blockers.ContainsByPredicate([](const auto&amp; Blocker)</pre></td>
+</tr><tr class="source-neutral">
+  <td>47</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            { return Blocker.DependencyPath == TEXT(&quot;/Script/Engine.RootMotionSourceGroup&quot;)</pre></td>
+</tr><tr class="source-neutral">
+  <td>48</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                &amp;&amp; Blocker.Reason.Contains(TEXT(&quot;opaque referenced-object&quot;)); }));</pre></td>
+</tr><tr class="source-neutral">
+  <td>49</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>50</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>51</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>52</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>namespace HorizonDemoDLCShutdown</pre></td>
+</tr><tr class="source-neutral">
+  <td>53</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>54</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>class FRun</pre></td>
+</tr><tr class="source-neutral">
+  <td>55</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>56</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>public:</pre></td>
+</tr><tr class="source-neutral">
+  <td>57</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    FString Output, Mode, URL;</pre></td>
+</tr><tr class="source-neutral">
+  <td>58</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    int32 Phase = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>59</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    uint64 ReleasedFrame = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>60</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    uint64 InactiveFrame = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>61</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    double Deadline = FPlatformTime::Seconds() + 180.0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>62</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TWeakObjectPtr&lt;UWorld&gt; Scene;</pre></td>
+</tr><tr class="source-neutral">
+  <td>63</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TWeakObjectPtr&lt;UHorizonInventorySlotBasedManagerComponent&gt; Inventory;</pre></td>
+</tr><tr class="source-neutral">
+  <td>64</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TWeakObjectPtr&lt;UHorizonEquipItemManagerComponent&gt; Equipment;</pre></td>
+</tr><tr class="source-neutral">
+  <td>65</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TWeakObjectPtr&lt;UHorizonInventoryItemInstance&gt; Item;</pre></td>
+</tr><tr class="source-neutral">
+  <td>66</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TWeakObjectPtr&lt;UHorizonInventoryItemInstance&gt; BaseItem;</pre></td>
+</tr><tr class="source-neutral">
+  <td>67</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    FGuid BaseId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>68</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    TArray&lt;int32&gt; BasePlacement;</pre></td>
+</tr><tr class="source-neutral">
+  <td>69</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    FGuid Pending;</pre></td>
+</tr><tr class="source-neutral">
+  <td>70</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    bool bOutputFailed = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>71</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre></pre></td>
+</tr><tr class="source-neutral">
+  <td>72</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    void Record(const FString&amp; Row)</pre></td>
+</tr><tr class="source-neutral">
+  <td>73</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>74</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        UE_LOG(LogTemp, Display, TEXT(&quot;DLC32|%s&quot;), *Row);</pre></td>
+</tr><tr class="source-neutral">
+  <td>75</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (!FFileHelper::SaveStringToFile(Row + TEXT(&quot;\n&quot;), *Output,</pre></td>
+</tr><tr class="source-neutral">
+  <td>76</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &amp;IFileManager::Get(), FILEWRITE_Append))</pre></td>
+</tr><tr class="source-neutral">
+  <td>77</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            bOutputFailed = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>78</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>79</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    bool Finish(bool bPass, const TCHAR* Reason)</pre></td>
+</tr><tr class="source-neutral">
+  <td>80</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>81</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        bPass &amp;= !bOutputFailed;</pre></td>
+</tr><tr class="source-neutral">
+  <td>82</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Record(FString::Printf(TEXT(&quot;RESULT|Pass=%d|Reason=%s|OriginalScene=1|OperatorInput=0&quot;), int32(bPass), Reason));</pre></td>
+</tr><tr class="source-neutral">
+  <td>83</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        FPlatformMisc::RequestExitWithStatus(false, bPass &amp;&amp; !bOutputFailed ? 0 : 1);</pre></td>
+</tr><tr class="source-neutral">
+  <td>84</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>85</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>86</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    void Diagnostics(const TCHAR* Stage, const FHorizonRPGContentDeactivationResult&amp; Result)</pre></td>
+</tr><tr class="source-neutral">
+  <td>87</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>88</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Record(FString::Printf(TEXT(&quot;SCAN|Stage=%s|Outcome=%d|Nodes=%d|NativeNodes=%lld|MemoReuse=%d|PrimitiveLeaves=%d|Depth=%d|TraversalComplete=%d|CoverageComplete=%d|Exhausted=%d|Total=%d|Returned=%d|Truncated=%d&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>89</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Stage, int32(Result.Outcome), Result.InspectedNodeCount, static_cast&lt;long long&gt;(Result.NativeInspectedNodeCount),</pre></td>
+</tr><tr class="source-neutral">
+  <td>90</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Result.ReusedObjectValueCount, Result.ReviewedPrimitiveValueCount, Result.MaxInspectedDepth,</pre></td>
+</tr><tr class="source-neutral">
+  <td>91</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            int32(Result.bTraversalComplete), int32(Result.bCoverageComplete), int32(Result.bTraversalBudgetExhausted),</pre></td>
+</tr><tr class="source-neutral">
+  <td>92</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Result.TotalBlockerCount, Result.Blockers.Num(), int32(Result.bBlockersTruncated)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>93</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        for (const auto&amp; B : Result.Blockers)</pre></td>
+</tr><tr class="source-neutral">
+  <td>94</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Record(FString::Printf(TEXT(&quot;BLOCK|Stage=%s|Kind=%d|Owner=%s|Referenced=%s|Property=%s|Dependency=%s|Item=%s|Definition=%s|Source=%s|Registration=%llu|Epoch=%llu|Reason=%s&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>95</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                Stage, int32(B.Kind), *B.ObjectPath, *B.ReferencedObjectPath, *B.PropertyPath, *B.DependencyPath,</pre></td>
+</tr><tr class="source-neutral">
+  <td>96</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                *B.ItemInstanceId.ToString(), *B.DefinitionId, *B.SourceTablePath,</pre></td>
+</tr><tr class="source-neutral">
+  <td>97</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                static_cast&lt;unsigned long long&gt;(B.ProviderRegistrationId), static_cast&lt;unsigned long long&gt;(B.ProviderEpoch), *B.Reason));</pre></td>
+</tr><tr class="source-neutral">
+  <td>98</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>99</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    FString Projection(UWorld&amp; World, bool&amp; bComplete)</pre></td>
+</tr><tr class="source-neutral">
+  <td>100</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>101</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        TArray&lt;FString&gt; Lines; bComplete = true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>102</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        for (TActorIterator&lt;AActor&gt; It(&amp;World); It; ++It)</pre></td>
+</tr><tr class="source-neutral">
+  <td>103</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>104</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            TArray&lt;UHorizonInventoryBaseManagerComponent*&gt; Managers; It-&gt;GetComponents(Managers);</pre></td>
+</tr><tr class="source-neutral">
+  <td>105</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            for (auto* Manager : Managers)</pre></td>
+</tr><tr class="source-neutral">
+  <td>106</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>107</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                FHorizonInventoryLogicalSnapshot Snapshot;</pre></td>
+</tr><tr class="source-neutral">
+  <td>108</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                const bool bCaptured = Manager-&gt;CaptureLogicalSnapshot(TEXT(&quot;Dlc32Projection&quot;), Snapshot);</pre></td>
+</tr><tr class="source-neutral">
+  <td>109</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                bComplete &amp;= bCaptured;</pre></td>
+</tr><tr class="source-neutral">
+  <td>110</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                FString Text; FHorizonInventoryLogicalSnapshot::StaticStruct()-&gt;ExportText(Text, &amp;Snapshot, nullptr, nullptr, PPF_None, nullptr);</pre></td>
+</tr><tr class="source-neutral">
+  <td>111</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                Lines.Add(Manager-&gt;GetPathName() + TEXT(&quot;|&quot;) + Text);</pre></td>
+</tr><tr class="source-neutral">
+  <td>112</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                TArray&lt;UHorizonInventoryItemInstance*&gt; Items; Manager-&gt;GetItemInstances(Items);</pre></td>
+</tr><tr class="source-neutral">
+  <td>113</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                for (const auto* Value : Items) if (Value)</pre></td>
+</tr><tr class="source-neutral">
+  <td>114</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    Lines.Add(FString::Printf(TEXT(&quot;Item|%s|%s|%d|Outer=%s|Custody=%s&quot;), *Value-&gt;GetInstanceId().ToString(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>115</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                        *Value-&gt;GetGameItemDefinition().RegistryId.ToString(), Value-&gt;GetGameItemAmount(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>116</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                        *GetPathNameSafe(Value-&gt;GetOuter()), *GetPathNameSafe(Value-&gt;GetInventoryManager())));</pre></td>
+</tr><tr class="source-neutral">
+  <td>117</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>118</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            TArray&lt;UHorizonEquipItemManagerComponent*&gt; Loadouts; It-&gt;GetComponents(Loadouts);</pre></td>
+</tr><tr class="source-neutral">
+  <td>119</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            for (auto* Loadout : Loadouts) for (const auto&amp; Handle : Loadout-&gt;GetEquipItemHandlesConst())</pre></td>
+</tr><tr class="source-neutral">
+  <td>120</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                Lines.Add(FString::Printf(TEXT(&quot;Equipment|%s|%s|State=%d&quot;), *Loadout-&gt;GetPathName(), *GetPathNameSafe(Handle.GameItemInstance), int32(Handle.State)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>121</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            TArray&lt;UAbilitySystemComponent*&gt; ASCs; It-&gt;GetComponents(ASCs);</pre></td>
+</tr><tr class="source-neutral">
+  <td>122</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            for (auto* ASC : ASCs)</pre></td>
+</tr><tr class="source-neutral">
+  <td>123</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            {</pre></td>
+</tr><tr class="source-neutral">
+  <td>124</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                for (const auto&amp; Spec : ASC-&gt;GetActivatableAbilities())</pre></td>
+</tr><tr class="source-neutral">
+  <td>125</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    Lines.Add(FString::Printf(TEXT(&quot;Ability|%s|%s|%s|%d&quot;), *ASC-&gt;GetPathName(), *GetPathNameSafe(Spec.Ability), *GetPathNameSafe(Spec.SourceObject.Get()), Spec.Level));</pre></td>
+</tr><tr class="source-neutral">
+  <td>126</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                for (const auto Handle : ASC-&gt;GetActiveEffects(FGameplayEffectQuery())) if (const auto* Effect = ASC-&gt;GetActiveGameplayEffect(Handle))</pre></td>
+</tr><tr class="source-neutral">
+  <td>127</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    Lines.Add(FString::Printf(TEXT(&quot;Effect|%s|%s|%s|%.9g|%d&quot;), *ASC-&gt;GetPathName(), *GetPathNameSafe(Effect-&gt;Spec.Def),</pre></td>
+</tr><tr class="source-neutral">
+  <td>128</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                        *GetPathNameSafe(Effect-&gt;Spec.GetContext().GetSourceObject()), Effect-&gt;Spec.GetLevel(), Effect-&gt;Spec.GetStackCount()));</pre></td>
+</tr><tr class="source-neutral">
+  <td>129</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                TArray&lt;FGameplayAttribute&gt; Attributes; ASC-&gt;GetAllAttributes(Attributes);</pre></td>
+</tr><tr class="source-neutral">
+  <td>130</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                for (const auto&amp; Attribute : Attributes)</pre></td>
+</tr><tr class="source-neutral">
+  <td>131</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    Lines.Add(FString::Printf(TEXT(&quot;Attribute|%s|%s|%.9g|%.9g&quot;), *ASC-&gt;GetPathName(), *Attribute.GetName(),</pre></td>
+</tr><tr class="source-neutral">
+  <td>132</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                        ASC-&gt;GetNumericAttributeBase(Attribute), ASC-&gt;GetNumericAttribute(Attribute)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>133</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            }</pre></td>
+</tr><tr class="source-neutral">
+  <td>134</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>135</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Lines.Sort(); return FString::Join(Lines, TEXT(&quot;\n&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>136</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>137</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    UHorizonInventoryItemInstance* Add(const TCHAR* Row)</pre></td>
+</tr><tr class="source-neutral">
+  <td>138</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>139</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        FHorizonInventoryOperationRequest Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>140</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.OperationId = FGuid::NewGuid(); Request.Operation = EHorizonInventoryOperationType::Add;</pre></td>
+</tr><tr class="source-neutral">
+  <td>141</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.ItemDefinition.RegistryId = FDataRegistryId(FName(TEXT(&quot;DR_GameItem&quot;)), FName(Row));</pre></td>
+</tr><tr class="source-neutral">
+  <td>142</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.Amount = 1; Request.bPreferExistingStacks = false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>143</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.TargetAnchorSlotID = Inventory-&gt;FindFirstFreeInventorySlotID();</pre></td>
+</tr><tr class="source-neutral">
+  <td>144</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        const auto Result = Inventory-&gt;SubmitInventoryOperation(Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>145</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Record(FString::Printf(TEXT(&quot;ADD|Row=%s|Status=%d|Error=%d|Accepted=%d&quot;), Row, int32(Result.Status), int32(Result.Error), Result.AcceptedAmount));</pre></td>
+</tr><tr class="source-neutral">
+  <td>146</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        return Result.IsCommitted() &amp;&amp; Result.ItemDeltas.Num() == 1 ? Result.ItemDeltas[0].Item.Get() : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>147</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>148</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    bool CheckBase(const TCHAR* Stage)</pre></td>
+</tr><tr class="source-neutral">
+  <td>149</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>150</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        const bool bPreserved = BaseItem.IsValid() &amp;&amp; Inventory.IsValid() &amp;&amp; BaseItem-&gt;GetInstanceId() == BaseId</pre></td>
+</tr><tr class="source-neutral">
+  <td>151</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            &amp;&amp; BaseItem-&gt;GetGameItemAmount() == 1 &amp;&amp; BaseItem-&gt;GetInventoryManager() == Inventory.Get()</pre></td>
+</tr><tr class="source-neutral">
+  <td>152</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            &amp;&amp; BaseItem-&gt;GetOuter() == Inventory.Get() &amp;&amp; Inventory-&gt;ContainItemInstance(BaseItem.Get())</pre></td>
+</tr><tr class="source-neutral">
+  <td>153</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            &amp;&amp; Inventory-&gt;GetInventoryItemPlacement(BaseItem.Get()).OccupiedSlotIDs == BasePlacement;</pre></td>
+</tr><tr class="source-neutral">
+  <td>154</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Record(FString::Printf(TEXT(&quot;BASE|Stage=%s|InstanceId=%s|Preserved=%d&quot;), Stage, *BaseId.ToString(), int32(bPreserved)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>155</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        return bPreserved;</pre></td>
+</tr><tr class="source-neutral">
+  <td>156</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>157</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    bool Equip(EHorizonInventoryOperationType Operation, EHorizonEquipmentOperationKind Kind)</pre></td>
+</tr><tr class="source-neutral">
+  <td>158</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>159</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        FHorizonInventoryOperationRequest Request;</pre></td>
+</tr><tr class="source-neutral">
+  <td>160</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.OperationId = FGuid::NewGuid(); Request.Operation = Operation;</pre></td>
+</tr><tr class="source-neutral">
+  <td>161</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.SourceItem = Item.Get(); Request.Amount = 1; Request.EquipmentRequest.OperationId = Request.OperationId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>162</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.EquipmentRequest.Kind = Kind; Request.EquipmentRequest.EquipmentManager = Equipment.Get();</pre></td>
+</tr><tr class="source-neutral">
+  <td>163</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Request.EquipmentRequest.Item = Item.Get(); Request.EquipmentRequest.TargetState = EHorizonEquipItemState::Active;</pre></td>
+</tr><tr class="source-neutral">
+  <td>164</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        const auto Result = Inventory-&gt;SubmitInventoryOperation(Request);</pre></td>
+</tr><tr class="source-neutral">
+  <td>165</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Record(FString::Printf(TEXT(&quot;EQUIPMENT|Kind=%d|Status=%d|Error=%d&quot;), int32(Kind), int32(Result.Status), int32(Result.Error)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>166</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        return Result.IsCommitted();</pre></td>
+</tr><tr class="source-neutral">
+  <td>167</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>168</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    bool Tick()</pre></td>
+</tr><tr class="source-neutral">
+  <td>169</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>170</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (bOutputFailed) return Finish(false, TEXT(&quot;EvidenceWriteFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>171</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (FPlatformTime::Seconds() &gt; Deadline) return Finish(false, TEXT(&quot;Deadline&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>172</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        UWorld* World = GEngine &amp;&amp; GEngine-&gt;GameViewport ? GEngine-&gt;GameViewport-&gt;GetWorld() : nullptr;</pre></td>
+</tr><tr class="source-neutral">
+  <td>173</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (!World || !World-&gt;IsGameWorld() || !World-&gt;HasBegunPlay()) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>174</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        auto* Player = World-&gt;GetFirstPlayerController();</pre></td>
+</tr><tr class="source-neutral">
+  <td>175</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (!Player || !Player-&gt;HasAuthority() || World-&gt;GetNetMode() != NM_Standalone) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>176</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 0)</pre></td>
+</tr><tr class="source-neutral">
+  <td>177</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>178</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (World-&gt;GetPackage()-&gt;GetName() != TEXT(&quot;/Game/_HorizonRPGDemoMinimal/Map/MainMenu&quot;)) return Finish(false, TEXT(&quot;NotOriginalDefaultEntry&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>179</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            for (TObjectIterator&lt;UUserWidget&gt; It; It; ++It) if (It-&gt;GetWorld() == World &amp;&amp; It-&gt;IsInViewport())</pre></td>
+</tr><tr class="source-neutral">
+  <td>180</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                if (It-&gt;GetClass()-&gt;GetPathName() == TEXT(&quot;/Game/_HorizonRPGDemoMinimal/UI/Widget/WBP_MainMenu.WBP_MainMenu_C&quot;))</pre></td>
+</tr><tr class="source-neutral">
+  <td>181</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    if (auto* Button = Cast&lt;UButton&gt;(It-&gt;GetWidgetFromName(TEXT(&quot;Button_NewGame&quot;))))</pre></td>
+</tr><tr class="source-neutral">
+  <td>182</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                    { Phase = 1; Record(TEXT(&quot;ENTRY|OriginalNewGameDelegate=1|NewWorld=0|OperatorInput=0&quot;)); Button-&gt;OnClicked.Broadcast(); return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>183</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>184</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>185</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (World-&gt;GetPackage()-&gt;GetName() == TEXT(&quot;/Game/_HorizonRPGDemoMinimal/Map/MainMenu&quot;)) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>186</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (World-&gt;GetPackage()-&gt;GetName() != TEXT(&quot;/Game/_HorizonRPGDemo/_Gameplay/RPGDemo/Map/RPGDemo_Main&quot;)) return Finish(false, TEXT(&quot;NotOriginalScene&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>187</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 1)</pre></td>
+</tr><tr class="source-neutral">
+  <td>188</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>189</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Player-&gt;PlayerState || !Player-&gt;GetPawn()) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>190</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Inventory = Player-&gt;PlayerState-&gt;FindComponentByClass&lt;UHorizonInventorySlotBasedManagerComponent&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>191</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Equipment = Player-&gt;GetPawn()-&gt;FindComponentByClass&lt;UHorizonEquipItemManagerComponent&gt;();</pre></td>
+</tr><tr class="source-neutral">
+  <td>192</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Inventory.IsValid() || !Equipment.IsValid()) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>193</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Scene = World; FString Detail;</pre></td>
+</tr><tr class="source-neutral">
+  <td>194</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!UGameFeaturesSubsystem::Get().GetPluginURLByName(TEXT(&quot;HorizonRPGDemoDLC01&quot;), URL)</pre></td>
+</tr><tr class="source-neutral">
+  <td>195</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                || !UHorizonDemoDLCSessionLibrary::RequestDLCActivation(World, Detail)) return Finish(false, TEXT(&quot;ActivationRejected&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>196</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Phase = 2; return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>197</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>198</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Scene.Get() != World) return Finish(false, TEXT(&quot;UnexpectedWorldReplacement&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>199</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 2 || Phase == 6)</pre></td>
+</tr><tr class="source-neutral">
+  <td>200</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>201</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            FString Detail; if (!UHorizonDemoDLCSessionLibrary::IsOriginalDLCReady(World, Detail)) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>202</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (Phase == 6) return Finish(CheckBase(TEXT(&quot;Reactivated&quot;)) &amp;&amp; Add(TEXT(&quot;DLC01_Weapon01&quot;)) &amp;&amp; Add(TEXT(&quot;HealingPotion01&quot;)), TEXT(&quot;ReactivatedFreshPublicOperations&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>203</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            BaseItem = Add(TEXT(&quot;HealingPotion01&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>204</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!BaseItem.IsValid()) return Finish(false, TEXT(&quot;BaseAddFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>205</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            BaseId = BaseItem-&gt;GetInstanceId(); BasePlacement = Inventory-&gt;GetInventoryItemPlacement(BaseItem.Get()).OccupiedSlotIDs;</pre></td>
+</tr><tr class="source-neutral">
+  <td>206</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Item = Add(TEXT(&quot;DLC01_Weapon01&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>207</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Item.IsValid() || !Equip(EHorizonInventoryOperationType::Equip, EHorizonEquipmentOperationKind::Equip)) return Finish(false, TEXT(&quot;OriginalDLCEquipFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>208</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Phase = 3; return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>209</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>210</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 3)</pre></td>
+</tr><tr class="source-neutral">
+  <td>211</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>212</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            bool bBefore, bAfter; const FString Before = Projection(*World, bBefore);</pre></td>
+</tr><tr class="source-neutral">
+  <td>213</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            uint64 BeforeRegistration = 0, AfterRegistration = 0;</pre></td>
+</tr><tr class="source-neutral">
+  <td>214</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const FSoftObjectPath Table(TEXT(&quot;/HorizonRPGDemoDLC01/DT_Item_DLC01.DT_Item_DLC01&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>215</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const auto BeforeProvider = FHorizonGameItemInventoryDefinitionResolver::GetProviderAvailability(Table, &amp;BeforeRegistration);</pre></td>
+</tr><tr class="source-neutral">
+  <td>216</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const auto Refused = UHorizonDemoDLCSessionLibrary::RequestDLCDeactivation(World);</pre></td>
+</tr><tr class="source-neutral">
+  <td>217</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const auto AfterProvider = FHorizonGameItemInventoryDefinitionResolver::GetProviderAvailability(Table, &amp;AfterRegistration);</pre></td>
+</tr><tr class="source-neutral">
+  <td>218</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const bool bProviderPreserved = BeforeRegistration != 0 &amp;&amp; BeforeRegistration == AfterRegistration</pre></td>
+</tr><tr class="source-neutral">
+  <td>219</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                &amp;&amp; BeforeProvider.bAvailable &amp;&amp; AfterProvider.bAvailable &amp;&amp; BeforeProvider.ProviderEpoch == AfterProvider.ProviderEpoch;</pre></td>
+</tr><tr class="source-neutral">
+  <td>220</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const FString After = Projection(*World, bAfter);</pre></td>
+</tr><tr class="source-neutral">
+  <td>221</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!FFileHelper::SaveStringToFile(Before, *(Output + TEXT(&quot;.occupied.before.txt&quot;)))</pre></td>
+</tr><tr class="source-neutral">
+  <td>222</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                || !FFileHelper::SaveStringToFile(After, *(Output + TEXT(&quot;.occupied.after.txt&quot;))))</pre></td>
+</tr><tr class="source-neutral">
+  <td>223</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                return Finish(false, TEXT(&quot;ProjectionWriteFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>224</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Diagnostics(TEXT(&quot;Occupied&quot;), Refused);</pre></td>
+</tr><tr class="source-neutral">
+  <td>225</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Record(FString::Printf(TEXT(&quot;REFUSAL|Complete=%d|Equal=%d|NativeState=%d&quot;), int32(bBefore &amp;&amp; bAfter), int32(Before == After), int32(UGameFeaturesSubsystem::Get().GetPluginState(URL))));</pre></td>
+</tr><tr class="source-neutral">
+  <td>226</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Record(FString::Printf(TEXT(&quot;PROVIDER|BeforeRegistration=%llu|AfterRegistration=%llu|BeforeEpoch=%llu|AfterEpoch=%llu|Preserved=%d&quot;),</pre></td>
+</tr><tr class="source-neutral">
+  <td>227</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                static_cast&lt;unsigned long long&gt;(BeforeRegistration), static_cast&lt;unsigned long long&gt;(AfterRegistration),</pre></td>
+</tr><tr class="source-neutral">
+  <td>228</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                static_cast&lt;unsigned long long&gt;(BeforeProvider.ProviderEpoch), static_cast&lt;unsigned long long&gt;(AfterProvider.ProviderEpoch), int32(bProviderPreserved)));</pre></td>
+</tr><tr class="source-neutral">
+  <td>229</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (Refused.Outcome != EHorizonRPGContentDeactivationOutcome::Blocked || !bBefore || !bAfter || Before != After</pre></td>
+</tr><tr class="source-neutral">
+  <td>230</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                || !bProviderPreserved || UGameFeaturesSubsystem::Get().GetPluginState(URL) != EGameFeaturePluginState::Active) return Finish(false, TEXT(&quot;OccupiedRefusalInvariant&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>231</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            UHorizonDemoDLCSessionLibrary::ReleaseDLCDeactivationResult(Refused.RequestId);</pre></td>
+</tr><tr class="source-neutral">
+  <td>232</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Equip(EHorizonInventoryOperationType::Unequip, EHorizonEquipmentOperationKind::Unequip)) return Finish(false, TEXT(&quot;PublicUnequipFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>233</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            FHorizonInventoryOperationRequest Remove;</pre></td>
+</tr><tr class="source-neutral">
+  <td>234</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Remove.OperationId = FGuid::NewGuid(); Remove.Operation = EHorizonInventoryOperationType::Remove; Remove.SourceItem = Item.Get(); Remove.Amount = 1;</pre></td>
+</tr><tr class="source-neutral">
+  <td>235</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Inventory-&gt;SubmitInventoryOperation(Remove).IsCommitted()) return Finish(false, TEXT(&quot;PublicRemovalFailed&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>236</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Record(TEXT(&quot;RELEASE|PublicUnequipAndRemoveCommitted=1|GuardDidNotCleanup=1&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>237</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            ReleasedFrame = GFrameCounter; Phase = 4; return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>238</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>239</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 4)</pre></td>
+</tr><tr class="source-neutral">
+  <td>240</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>241</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (GFrameCounter &lt; ReleasedFrame + 8 || !FHorizonGameItemInventoryDefinitionResolver::GetContentWorkSnapshot().IsEmpty()) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>242</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!CheckBase(TEXT(&quot;Released&quot;))) return Finish(false, TEXT(&quot;BaseChangedDuringRetirement&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>243</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const auto Requested = UHorizonDemoDLCSessionLibrary::RequestDLCDeactivation(World);</pre></td>
+</tr><tr class="source-neutral">
+  <td>244</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Diagnostics(TEXT(&quot;Released&quot;), Requested); Pending = Requested.RequestId;</pre></td>
+</tr><tr class="source-neutral">
+  <td>245</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (Requested.Outcome != EHorizonRPGContentDeactivationOutcome::Pending &amp;&amp; Requested.Outcome != EHorizonRPGContentDeactivationOutcome::Completed)</pre></td>
+</tr><tr class="source-neutral">
+  <td>246</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                return Finish(false, TEXT(&quot;ReleasedSceneStillBlocked&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>247</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Phase = 5; return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>248</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>249</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Phase == 5)</pre></td>
+</tr><tr class="source-neutral">
+  <td>250</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        {</pre></td>
+</tr><tr class="source-neutral">
+  <td>251</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            const auto Result = UHorizonDemoDLCSessionLibrary::GetDLCDeactivationResult(Pending);</pre></td>
+</tr><tr class="source-neutral">
+  <td>252</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Result.bEngineSettled) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>253</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Record(FString::Printf(TEXT(&quot;NATIVE|Outcome=%d|NativeOutcome=%d|Settled=%d|State=%d&quot;), int32(Result.Outcome),</pre></td>
+</tr><tr class="source-neutral">
+  <td>254</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                int32(Result.NativeOutcome), int32(Result.bEngineSettled), int32(UGameFeaturesSubsystem::Get().GetPluginState(URL))));</pre></td>
+</tr><tr class="source-neutral">
+  <td>255</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (Result.Outcome != EHorizonRPGContentDeactivationOutcome::Completed</pre></td>
+</tr><tr class="source-neutral">
+  <td>256</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                || Result.NativeOutcome != EHorizonRPGContentDeactivationOutcome::Completed</pre></td>
+</tr><tr class="source-neutral">
+  <td>257</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                || UGameFeaturesSubsystem::Get().GetPluginState(URL) != EGameFeaturePluginState::Loaded)</pre></td>
+</tr><tr class="source-neutral">
+  <td>258</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>                return Finish(false, TEXT(&quot;NativeInactiveNotProved&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>259</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!InactiveFrame) { InactiveFrame = GFrameCounter; return true; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>260</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (GFrameCounter &lt; InactiveFrame + 2) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>261</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!CheckBase(TEXT(&quot;StableInactive&quot;))) return Finish(false, TEXT(&quot;BaseChangedWhileInactive&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>262</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            if (!Add(TEXT(&quot;HealingPotion01&quot;))) return Finish(false, TEXT(&quot;BaseUnavailableWhileInactive&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>263</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            UHorizonDemoDLCSessionLibrary::ReleaseDLCDeactivationResult(Pending);</pre></td>
+</tr><tr class="source-neutral">
+  <td>264</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            FString Detail; if (!UHorizonDemoDLCSessionLibrary::RequestDLCActivation(World, Detail)) return Finish(false, TEXT(&quot;ReactivationRejected&quot;));</pre></td>
+</tr><tr class="source-neutral">
+  <td>265</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            Phase = 6; return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>266</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        }</pre></td>
+</tr><tr class="source-neutral">
+  <td>267</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>268</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>269</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>};</pre></td>
+</tr><tr class="source-neutral">
+  <td>270</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>static TUniquePtr&lt;FRun&gt; Run;</pre></td>
+</tr><tr class="source-neutral">
+  <td>271</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>static bool Tick(float)</pre></td>
+</tr><tr class="source-neutral">
+  <td>272</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>{</pre></td>
+</tr><tr class="source-neutral">
+  <td>273</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    if (!Run)</pre></td>
+</tr><tr class="source-neutral">
+  <td>274</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    {</pre></td>
+</tr><tr class="source-neutral">
+  <td>275</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        FString Mode, Output;</pre></td>
+</tr><tr class="source-neutral">
+  <td>276</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (!FParse::Value(FCommandLine::Get(), TEXT(&quot;HrrDlcShutdown=&quot;), Mode)) return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>277</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        if (Mode != TEXT(&quot;OriginalScene&quot;) || !FParse::Value(FCommandLine::Get(), TEXT(&quot;HrrDlcShutdownOutput=&quot;), Output) || FPaths::IsRelative(Output)</pre></td>
+</tr><tr class="source-neutral">
+  <td>278</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>            || IFileManager::Get().FileExists(*Output))</pre></td>
+</tr><tr class="source-neutral">
+  <td>279</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        { UE_LOG(LogTemp, Error, TEXT(&quot;DLC32|RESULT|Pass=0|Reason=InvalidOutput&quot;)); FPlatformMisc::RequestExitWithStatus(false, 1); return false; }</pre></td>
+</tr><tr class="source-neutral">
+  <td>280</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>        Run = MakeUnique&lt;FRun&gt;(); Run-&gt;Mode = Mode; Run-&gt;Output = Output;</pre></td>
+</tr><tr class="source-neutral">
+  <td>281</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    }</pre></td>
+</tr><tr class="source-neutral">
+  <td>282</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    if (Run-&gt;Tick()) return true;</pre></td>
+</tr><tr class="source-neutral">
+  <td>283</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>    Run.Reset(); return false;</pre></td>
+</tr><tr class="source-neutral">
+  <td>284</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>285</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>static FTSTicker::FDelegateHandle Ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&amp;Tick));</pre></td>
+</tr><tr class="source-neutral">
+  <td>286</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>}</pre></td>
+</tr><tr class="source-neutral">
+  <td>287</td>
+  <td class="blame-cell no-blame"></td>
+  <td class="blame-cell blame"><span><a href="http[redacted-path]" target="_blank" rel="noopener"></a></span><span>dorgon.chang</span><span>2026-10-25</span><span class="blame-summary">[Demo][Feature] Prove finite original-sc</span></td>
+  <td><pre>#endif</pre></td>
+</tr></tbody>
+  </table>
+</section>
+
+<section class="section">
+  <h2>Source lookup</h2>
+  <p>Status: <strong>embedded</strong></p>
+  <p>Resolved path hint: <code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\Test\HorizonDemoDLCShutdown.spec.cpp</code></p>
+  <details><summary>Tried paths</summary><ul><li><code>E:\jenkins_ws\HorizonPlugin\HorizonRPGDemo\Package\Source\HorizonRPGDemo\Private\Test\HorizonDemoDLCShutdown.spec.cpp</code></li></ul></details>
+</section>
+<p class="footer"><a href="../index.html">Back to coverage index</a> · <a href="../modules/source-horizonrpgdemo-db8ff2e593c2.html">Back to module</a></p>
+
+  </main>
+  <script>const t=document.getElementById("source-table"),b=document.getElementById("blame-toggle");b&&b.addEventListener("change",()=>t.classList.toggle("blame-on",b.checked));</script>
+</body>
+</html>
