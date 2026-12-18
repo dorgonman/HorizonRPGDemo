@@ -118,7 +118,6 @@ horizon_rpg_strip_execcmds() {
     printf '%s\n' "${stripped}"
 }
 
-# Run the whole shard suite and publish the single canonical CI report.
 # Register one Windows AppCompat HIGHDPIAWARE layer (HKCU, per-user).
 horizon_rpg_register_dpi_compat_layer_for_path() {
     local win_path="${1}"
@@ -138,11 +137,14 @@ horizon_rpg_register_dpi_compat_layer_for_path() {
 # shard failed before automation started (Build/Development #164).
 # Exporting __COMPAT_LAYER is not honoured through UAT/Gauntlet (Build/Development
 # #166), and the AppCompat Layers value is keyed by the exact executable path
-# used in CreateProcess. Gauntlet launches the client through the engine-drive
-# junction (E:\EpicGames\Installed\UE_5.9\HorizonRPGDemo\...), not through
-# PROJECT_ROOT (V:\Package\...), so register both path forms.
+# used in CreateProcess. Gauntlet does NOT launch the exe from the artifact
+# directory or the engine-drive project junction: the client log's "Base
+# Directory" shows it runs through the per-run adapter link
+#   E:\EpicGames\Installed\UE_5.9\HorizonRPGDemo\Intermediate\
+#       BuildUpstreamInput\GauntletBuildRoot\Windows\HorizonRPGDemo\Binaries\Win64\
+# so that adapter path (as well as the artifact/junction forms) must carry the layer.
 horizon_rpg_register_dpi_compat_layer() {
-    local artifact_root exe rel_path project_rel junction_exe win_path
+    local artifact_root exe rel_path project_rel junction_exe win_path adapter_link
     local -a exe_files=()
 
     artifact_root="$(build_abs_path "${PROJECT_ROOT}/Intermediate/BuildArtifacts/BuildPackage")"
@@ -165,6 +167,15 @@ horizon_rpg_register_dpi_compat_layer() {
         project_rel="Intermediate/BuildArtifacts/BuildPackage/${rel_path}"
         junction_exe="${UNREAL_ENGINE_ROOT%/}/${PROJECT_NAME}/${project_rel}"
         win_path="$(cygpath -w "${junction_exe}" 2>/dev/null || printf '%s' "${junction_exe}")"
+        horizon_rpg_register_dpi_compat_layer_for_path "${win_path}"
+    done
+
+    [[ -n "${UNREAL_ENGINE_ROOT:-}" ]] || return 0
+    adapter_link="${UNREAL_ENGINE_ROOT%/}/${PROJECT_NAME}/Intermediate/BuildUpstreamInput/GauntletBuildRoot/Windows"
+    for win_path in \
+        "${adapter_link}/${PROJECT_NAME}/Binaries/Win64/HorizonRPGDemo.exe" \
+        "${adapter_link}/HorizonRPGDemo.exe"; do
+        win_path="$(cygpath -w "${win_path}" 2>/dev/null || printf '%s' "${win_path}")"
         horizon_rpg_register_dpi_compat_layer_for_path "${win_path}"
     done
     return 0
