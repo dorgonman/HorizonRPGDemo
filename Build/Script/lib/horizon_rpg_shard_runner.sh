@@ -119,6 +119,58 @@ horizon_rpg_strip_execcmds() {
 }
 
 # Run the whole shard suite and publish the single canonical CI report.
+# Register one Windows AppCompat HIGHDPIAWARE layer (HKCU, per-user).
+horizon_rpg_register_dpi_compat_layer_for_path() {
+    local win_path="${1}"
+    if powershell.exe -NoProfile -NonInteractive -Command "Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers' -Name '${win_path}' -Value '~ HIGHDPIAWARE' -Type String" >/dev/null 2>&1; then
+        build_log "DPI compatibility: HIGHDPIAWARE layer registered for ${win_path}"
+    else
+        build_log "DPI compatibility: unable to register HIGHDPIAWARE layer for ${win_path}"
+    fi
+}
+
+# Make the built Windows client DPI-aware through the HIGHDPIAWARE layer.
+#
+# WHY: the client aborts in PlatformPreInit with "The current resolution is too
+# low to run this game." when GetSystemMetrics() returns less than 640x480. On
+# this Jenkins node the disconnected RDP session exposes a 1320x2766 virtual
+# display at 250% scaling, which a DPI-unaware process sees as 528x1106 -> every
+# shard failed before automation started (Build/Development #164).
+# Exporting __COMPAT_LAYER is not honoured through UAT/Gauntlet (Build/Development
+# #166), and the AppCompat Layers value is keyed by the exact executable path
+# used in CreateProcess. Gauntlet launches the client through the engine-drive
+# junction (E:\EpicGames\Installed\UE_5.9\HorizonRPGDemo\...), not through
+# PROJECT_ROOT (V:\Package\...), so register both path forms.
+horizon_rpg_register_dpi_compat_layer() {
+    local artifact_root exe rel_path project_rel junction_exe win_path
+    local -a exe_files=()
+
+    artifact_root="$(build_abs_path "${PROJECT_ROOT}/Intermediate/BuildArtifacts/BuildPackage")"
+    while IFS= read -r exe; do
+        [[ -n "${exe}" ]] || continue
+        exe_files+=("${exe}")
+    done < <(find "${artifact_root}" -type f -name 'HorizonRPGDemo.exe' 2>/dev/null | sort)
+
+    if [[ "${#exe_files[@]}" -eq 0 ]]; then
+        build_log "DPI compatibility: no built HorizonRPGDemo.exe found under ${artifact_root}."
+        return 0
+    fi
+
+    for exe in "${exe_files[@]}"; do
+        rel_path="${exe#"${artifact_root}"/}"
+        win_path="$(cygpath -w "${exe}" 2>/dev/null || printf '%s' "${exe}")"
+        horizon_rpg_register_dpi_compat_layer_for_path "${win_path}"
+
+        [[ -n "${UNREAL_ENGINE_ROOT:-}" ]] || continue
+        project_rel="Intermediate/BuildArtifacts/BuildPackage/${rel_path}"
+        junction_exe="${UNREAL_ENGINE_ROOT%/}/${PROJECT_NAME}/${project_rel}"
+        win_path="$(cygpath -w "${junction_exe}" 2>/dev/null || printf '%s' "${junction_exe}")"
+        horizon_rpg_register_dpi_compat_layer_for_path "${win_path}"
+    done
+    return 0
+}
+
+# Run the whole shard suite and publish the single canonical CI report.
 horizon_rpg_run_shard_suite() {
     local manifest inherited_extra inherited_additional
     local canonical_report_root shard_workspace_root coverage_report_directory
@@ -137,19 +189,10 @@ horizon_rpg_run_shard_suite() {
 
     build_prepare_context || return $?
 
-    # The Windows client aborts in PlatformPreInit with "The current resolution
-    # is too low to run this game." when GetSystemMetrics() returns less than
-    # 640x480. On the Jenkins node the disconnected RDP session exposes a
-    # 1320x2766 virtual display at 250% scaling, which a DPI-unaware process
-    # sees as 528x1106 -> every shard failed before automation started
-    # (HorizonRPGDemo Build/Development #164). HIGHDPIAWARE makes the client
-    # DPI-aware so the same session reports the physical 1320x2766 instead.
-    # Prefer the compatibility layer only; never change the session's display
-    # or scaling settings from the build.
-    case " ${__COMPAT_LAYER:-} " in
-        *" HIGHDPIAWARE "*) ;;
-        *) export __COMPAT_LAYER="${__COMPAT_LAYER:+${__COMPAT_LAYER} }HIGHDPIAWARE" ;;
-    esac
+    # Make the built client DPI-aware so the disconnected RDP session's
+    # DPI-virtualised screen metrics no longer trip the engine's minimum
+    # resolution gate. Never change the session's display or scaling settings.
+    horizon_rpg_register_dpi_compat_layer
 
     canonical_report_root="${KANOBUILD_TEST_REPORT_ROOT_DIRECTORY:-$(build_test_report_root_directory "${KANOBUILD_GAUNTLET_TARGET_PLATFORM:-${TARGET_PLATFORM}}" "Standalone")}"
     canonical_report_root="$(build_abs_path "${canonical_report_root}")"
