@@ -36,7 +36,7 @@ Open `/Game/_HorizonRPGWeightDemo/Map/L_WeightDemo` and Play. The existing MainM
 For a packaged build, launch `HorizonRPGDemo.exe /Game/_HorizonRPGWeightDemo/Map/L_WeightDemo`.
 
 The two panels show real inventories on separate actors, including current, maximum and remaining weight.
-Press **B** to transfer a filled 5.25 kg canvas bag into the target: its total becomes **5.75 / 6 kg**.
+Press **B** to transfer a filled 5,250 g canvas bag into the target: its total becomes **5,750 / 6,000 g**.
 Press **1** to attempt a 1 kg transfer and see `WeightCapacityExceeded` without changing either inventory.
 Press **Q** to transfer 0.25 kg and reach exactly **6 / 6 kg**, with zero remaining capacity.
 The same actions have mouse buttons. Select a row in either inventory and use **Enter / Transfer selected** to
@@ -214,6 +214,5 @@ void AHorizonRPGCharacter::DoLevelUpAction(const FHorizonAbilityEffectModCallbac
 -----------------------
 User Guide 4: HorizonAbilitySystemComponent and EnhancedInput
 -----------------------
-
 
 
