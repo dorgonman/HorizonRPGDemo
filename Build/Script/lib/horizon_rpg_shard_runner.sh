@@ -339,6 +339,7 @@ horizon_rpg_run_shard_suite() {
 horizon_rpg_merge_shard_coverage() {
     local canonical_report_root coverage_report_directory shard_workspace_root
     local key shard_coverage merged_cobertura merger python_cmd cobertura_entry
+    local coverage_run_helper coverage_product coverage_revision coverage_run_id coverage_usability_status
     local -a cobertura_inputs=()
 
     canonical_report_root="${1}"
@@ -367,6 +368,22 @@ horizon_rpg_merge_shard_coverage() {
 
     mkdir -p "${coverage_report_directory}"
     merged_cobertura="${coverage_report_directory}/cobertura.xml"
+
+    # The merged payload is a new coverage invocation of its own: the shard
+    # invocations' KANOBUILD_COVERAGE_CURRENT_RUN_* tokens live only inside their
+    # subshells, and the canonical directory has no manifest until this merge.
+    # Open a fresh current-run manifest BEFORE writing the merged outputs so the
+    # shared report publication gate verifies the merged payload instead of
+    # failing with "current-run provenance is missing, unusable, or changed"
+    # (HorizonRPGDemo Build/Development #162).
+    coverage_run_helper="$(build_script_root)/reports/verify/coverage_run.py"
+    coverage_product="${PROJECT_NAME:-$(basename "$(build_project_root)")}"
+    coverage_revision="${PROJECT_REVISION_NAME:-$(build_project_revision)}:$(build_project_revision_hash)"
+    export KANOBUILD_COVERAGE_HISTORY_ROOT="${KANOBUILD_COVERAGE_HISTORY_ROOT:-$(build_project_root)/Saved/KanoBuild/CoverageEvidence}"
+    coverage_run_id="$(build_python "${coverage_run_helper}" start "${coverage_report_directory}" "" "${coverage_product}" "${coverage_revision}")" || return 0
+    export KANOBUILD_COVERAGE_CURRENT_RUN_ID="${coverage_run_id}"
+    export KANOBUILD_COVERAGE_CURRENT_RUN_ROOT="${coverage_report_directory}"
+
     python_cmd="$(build_python_command)"
     if ! "${python_cmd}" "${merger}" --output "${merged_cobertura}" "${cobertura_inputs[@]}"; then
         build_log "Coverage merge: merging failed; the canonical coverage payload is absent."
@@ -375,6 +392,15 @@ horizon_rpg_merge_shard_coverage() {
 
     build_generate_coverage_summary "${merged_cobertura}" "${coverage_report_directory}/summary.txt" || true
     build_generate_coverage_html_report "${merged_cobertura}" "${coverage_report_directory}/report-html" || true
+
+    coverage_usability_status=0
+    build_python "${coverage_run_helper}" input "${coverage_report_directory}" \
+        "${coverage_run_id}" "${coverage_product}" "${coverage_revision}" || coverage_usability_status=67
+    if [[ "${coverage_usability_status}" -eq 0 ]]; then
+        build_validate_coverage_usability "${merged_cobertura}" "${coverage_report_directory}" || coverage_usability_status=67
+    fi
+    build_python "${coverage_run_helper}" finish "${coverage_report_directory}" \
+        "${coverage_run_id}" "${coverage_product}" "${coverage_revision}" "${coverage_usability_status}" || true
 
     # The shared pipeline asserts one canonical payload. The shard lane publishes its
     # merged payload under the canonical report root, and the pipeline can resolve its
