@@ -137,6 +137,20 @@ horizon_rpg_run_shard_suite() {
 
     build_prepare_context || return $?
 
+    # The Windows client aborts in PlatformPreInit with "The current resolution
+    # is too low to run this game." when GetSystemMetrics() returns less than
+    # 640x480. On the Jenkins node the disconnected RDP session exposes a
+    # 1320x2766 virtual display at 250% scaling, which a DPI-unaware process
+    # sees as 528x1106 -> every shard failed before automation started
+    # (HorizonRPGDemo Build/Development #164). HIGHDPIAWARE makes the client
+    # DPI-aware so the same session reports the physical 1320x2766 instead.
+    # Prefer the compatibility layer only; never change the session's display
+    # or scaling settings from the build.
+    case " ${__COMPAT_LAYER:-} " in
+        *" HIGHDPIAWARE "*) ;;
+        *) export __COMPAT_LAYER="${__COMPAT_LAYER:+${__COMPAT_LAYER} }HIGHDPIAWARE" ;;
+    esac
+
     canonical_report_root="${KANOBUILD_TEST_REPORT_ROOT_DIRECTORY:-$(build_test_report_root_directory "${KANOBUILD_GAUNTLET_TARGET_PLATFORM:-${TARGET_PLATFORM}}" "Standalone")}"
     canonical_report_root="$(build_abs_path "${canonical_report_root}")"
 
