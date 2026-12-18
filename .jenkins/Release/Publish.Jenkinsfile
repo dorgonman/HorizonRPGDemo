@@ -1,8 +1,103 @@
 // .jenkins/Release/Publish.Jenkinsfile — release publish entrypoint.
 // Consumes upstream artifacts, syncs public GitHub mirror, publishes NuGet,
 // and builds/publishes the public GitHub Pages site.
+// Non-UI consumers must supply an explicit generic release profile; a CNAME
+// override alone fails closed in the shared library (ReleaseProfileResolver).
 @Library('kano-jenkins-unreal-pipeline-library') _
 
 unrealReleaseDeployPipeline(
-  githubPagesCname: 'ue-horizonrpgplugin.kanohorizonia.com'
+  releaseProfile: [
+    name: 'generic',
+    projectName: 'HorizonRPGDemo',
+    upstreamJob: 'HorizonPlugin/HorizonRPGDemo/Build/Development',
+    ugsBuildJob: 'HorizonPlugin/HorizonRPGDemo/Build/UGSBuild',
+    defaults: [
+      UPSTREAM_JOB_TYPE: 'Development',
+      MARKETPLACE_UPLOAD_ACTION: 'DRY_RUN',
+      GITHUB_RELEASE_ACTION: 'SKIP',
+      bUseSpecificUpstreamBuild: false,
+      UPSTREAM_BUILD_NUMBER: '',
+      NUGET_FEED_URL: 'https://api.nuget.org/v3/index.json',
+      NUGET_CREDENTIAL_ID: 'NUGET_ORG_API_KEY',
+      bDeployNuGetPackage: true,
+      bPublishGitHubPages: true,
+      bSyncToGitHub: true,
+      bCreateGitHubRelease: false,
+      bGitHubReleaseNotesOnly: true,
+      bStageMarketplacePluginPackage: true,
+      bUploadMarketplacePluginPackage: false,
+      bMarketplacePluginUploadDryRun: true,
+      bConfirmMarketplacePluginUpload: false,
+      MARKETPLACE_PLUGIN_NAME: 'HorizonRPG',
+      MARKETPLACE_RCLONE_REMOTE: '',
+      MARKETPLACE_RCLONE_BASE_FOLDER: '',
+      MARKETPLACE_RCLONE_NODE_LABEL: '',
+      RELEASE_VERSION: '',
+      RELEASE_TAG: '',
+      EXPECTED_UNREAL_ENGINE_VERSION: '5.9.0',
+      RELEASE_NOTES_FILE: 'docs/releases/5.9.0.md',
+      GITHUB_RELEASE_REPOSITORY: 'dorgonman/HorizonRPGDemo',
+      GITHUB_RELEASE_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      bReleaseDraft: true,
+      bReleasePrerelease: false,
+      bForceUpdateReleaseTag: false,
+      bReplaceExistingGitHubRelease: false,
+      PUBLIC_RELEASE_ASSET_SUFFIXES: '.tar,.tar.gz,.tgz,.zip,.nupkg,.msi,.pkg,.dmg',
+      GITHUB_SYNC_REPO_URL: 'https://github.com/dorgonman/HorizonRPGDemo.git',
+      GITHUB_SYNC_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+      GITHUB_PAGES_REPO_URL: 'https://github.com/dorgonman/HorizonRPGDemo.git',
+      QUARTZ_REPO_URL: 'https://github.com/jackyzha0/quartz.git',
+      QUARTZ_VERSION: 'v4.4.0',
+      GITHUB_PAGES_BRANCH: 'gh-pages',
+      GITHUB_PAGES_CNAME: 'ue-horizonrpgplugin.kanohorizonia.com',
+      GITHUB_PAGES_SITE_DIR: '.',
+      GITHUB_PAGES_CREDENTIAL_ID: 'GITHUB_PAGES_TOKEN',
+    ],
+    site: [
+      reportDirName: 'automation-test-result',
+      resultStaticFolder: 'HorizonRPGDemoTest',
+      title: 'HorizonRPGDemo Technical Release',
+      heading: 'HorizonRPGDemo Technical Release',
+      description: 'Horizon RPG is an integrated RPG framework for Unreal Engine: item definitions, Gameplay Ability System integration, equipment, slot-based and grid-based inventories with weight and capacity, and DLC content lifecycle.',
+      packageUrl: 'https://www.nuget.org/packages/HorizonRPGDemo/',
+      repoUrl: 'https://github.com/dorgonman/HorizonRPGDemo',
+      engineVersion: '5.9',
+      featuresColumnHeading: 'What this demo validates',
+      packageLinkDescription: 'Public package feed for the demo release.',
+      features: [
+        [
+          area: 'Item system (HorizonGameItem)',
+          description: 'DataTable-driven GameItem definitions, item actions and fragments; UseItem triggers Gameplay Effects through the Gameplay Ability System.',
+        ],
+        [
+          area: 'Ability system (HorizonAbility)',
+          description: 'GAS extensions: AttributeSet initialization helpers, extra GameplayEffect initialization methods and GameplayAbilityTargetActor implementations.',
+        ],
+        [
+          area: 'Inventory system (HorizonInventory)',
+          description: 'Slot-based and grid-based inventories with layout composition, weight and capacity accounting, stack splitting and merging, and atomic transactions.',
+        ],
+        [
+          area: 'Equipment and animation',
+          description: 'HorizonEquipItem and HorizonAnimation modules connect equipped items to characters and GAS-driven abilities.',
+        ],
+        [
+          area: 'DLC content lifecycle',
+          description: 'Guarded cooperative deactivation, logical snapshot validation and dependency inspection for optional DLC content.',
+        ],
+        [
+          area: 'Release automation',
+          description: 'Jenkins publishes docs, tests, coverage, NuGet, GitHub mirror and GitHub Pages in one release pipeline.',
+        ],
+      ],
+      integrationCode: 'PublicDependencyModuleNames.AddRange(new string[] { "HorizonRPG", "HorizonGameItem", "HorizonAbility", "HorizonInventory" });',
+      integrationHint: 'Read the README for GameItem, Ability and Inventory setup; the demo includes the weight showcase and DLC snapshot contracts.',
+      reportPublicBaseUrl: 'https://ue-horizonrpgplugin.kanohorizonia.com',
+      quartzPageTitle: 'HorizonRPGDemo Release',
+      quartzBaseUrl: 'ue-horizonrpgplugin.kanohorizonia.com',
+      pagesCommitAuthorName: 'Kano Horizon CI',
+      pagesCommitAuthorEmail: 'ci@horizon-studio.net',
+      pagesCommitMessage: 'docs: publish HorizonRPGDemo release reports',
+    ],
+  ]
 )
