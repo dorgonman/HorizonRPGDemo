@@ -1,15 +1,15 @@
 {
   "outputs": {
     "cobertura.xml": "c735379ff04b7e78987cdcffa0f246ac26a76f379f3c1e527e6d3261c9d73d41",
-    "coverage-usability.txt": "629495dc9ec69bbc7d3d3eb321fde68a74f6eda50a467245447acaf8e559f0a9",
-    "report-html/index.html": "312985b9a9169d02369ebb3a3252f22ace9c0571f07bb6132b80cc1d8bf1a148",
+    "coverage-usability.txt": "4e40340a05d2fcc527fe8019b733de6eb5e408bbb6a101c1a65e859b06678739",
+    "report-html/index.html": "9a551f0a310df3a584ef05733509f654680b65f0528583d5461ae9214aa46bcb",
     "summary.txt": "2000168b0056d59715e690efd2dcc9eb2f722c4a904859b1ea4ea7f4b375a438"
   },
   "product": "HorizonRPGDemo",
   "reason": "expected-coverage-present",
-  "revision": "380:53c495f",
-  "run_id": "1608a24c2984488bb85dc23630d72a3b",
+  "revision": "382:062ff0a",
+  "run_id": "59abf2d4b72146aab4ff1f1834488ab4",
   "schema": "kanobuild.coverage-run.v1",
-  "started_ns": 1797602924715025700,
+  "started_ns": 1798250146811180900,
   "status": "usable"
 }

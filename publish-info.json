@@ -1,6 +1,8 @@
 {
-  "publishDisplayName": "[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9",
-  "releaseVersion": "[build-pages] deploy-HorizonRPGDemo.5.9.0.379.nupkg-9",
-  "publishedAtUtc": "2026-12-18 15:25:53 UTC",
-  "publishedAtIso8601": "2026-12-18T15:25:53Z"
+  "packageId": "HorizonRPGDemo",
+  "packageVersion": "5.9.0.382",
+  "publishDisplayName": "[build-pages] deploy-HorizonRPGDemo.5.9.0.382.nupkg-12",
+  "publishedAtIso8601": "2026-12-26T12:26:09Z",
+  "publishedAtUtc": "2026-12-26 12:26:09 UTC",
+  "releaseVersion": "[build-pages] deploy-HorizonRPGDemo.5.9.0.382.nupkg-12"
 }
